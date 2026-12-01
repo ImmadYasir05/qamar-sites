@@ -56,3 +56,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `fudgecravingss-v2/` — Fudgecravingss v2 (Orisen style modern version, Liverpool Sydney brownies)
 - `matcha-mood/` — Matcha Mood (DFW mobile matcha cart, weddings, birthdays, graduations, pop ups; Orisen style)
 - `khadijas-delights/` — Khadija's Delights (Queens NYC homemade halal bakery, vintage piped heart and tiered cakes, pick up only; Orisen style, placeholders)
+- `bloom-haus/` — Bloom Haus (Fairfield Heights, Western Sydney florist, custom bouquets and arrangements, event florals, Sydney wide delivery, rush fee calendar; Orisen style, placeholders)
