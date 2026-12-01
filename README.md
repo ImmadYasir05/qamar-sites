@@ -58,3 +58,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `khadijas-delights/` — Khadija's Delights (Queens NYC homemade halal bakery, vintage piped heart and tiered cakes, pick up only; Orisen style, placeholders)
 - `bloom-haus/` — Bloom Haus (Fairfield Heights, Western Sydney florist, custom bouquets and arrangements, event florals, Sydney wide delivery, rush fee calendar; Orisen style, placeholders)
 - `gatherings-by-noha/` — Gatherings by Noha (NJ and NY event planning and floral design, katb kitabs, Sunnah tables, intimate celebrations; Orisen style, placeholders)
+- `nourah-flores/` — Nōurah Flōres (London scented forever flowers, custom bouquets picked by you, collection, delivery and shipping; Orisen style, placeholders)
