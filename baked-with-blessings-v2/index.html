@@ -71,7 +71,10 @@ h2{font-size:clamp(38px,5.6vw,68px);margin:18px 0 18px}
 .hero .sub{margin:0 auto;font-size:19px}
 .hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:36px 0 18px}
 .hero small{color:var(--faint);font-size:13px}
-.reel{margin-top:70px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.reel{margin-top:70px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.reel.dragging,.rrow.dragging{cursor:grabbing}
+.reel .track,.rrow .track{will-change:transform;transform:translate3d(0,0,0)}
+.reel img,.rrow img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
 .reel .track{display:flex;gap:18px;width:max-content;padding-bottom:4px}
 .reel::-webkit-scrollbar,.rrow::-webkit-scrollbar{display:none}
 .reel figure{position:relative;width:280px;aspect-ratio:3/4;border-radius:24px;overflow:hidden;flex:none;background:var(--blush)}
@@ -191,7 +194,7 @@ h2{font-size:clamp(38px,5.6vw,68px);margin:18px 0 18px}
 @media(max-width:860px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px;gap:12px}.gal .w2{grid-column:span 2}.gal .mw2{grid-column:span 2;grid-row:span 2}}
 
 /* reviews */
-.rrow{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);margin-top:16px}
+.rrow{overflow:hidden;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);margin-top:16px}
 .rrow .track{display:flex;gap:16px;width:max-content}
 .rcard{width:360px;flex:none;padding:26px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
 .rcard .stars{color:var(--wine);letter-spacing:2px;font-size:14px;margin-bottom:12px}
@@ -555,14 +558,21 @@ const rc=a=>a.map(r=>`<div class="rcard"><div class="stars">★★★★★</div
 const a1=rc(R.slice(0,3).concat(R.slice(3,4))),a2=rc(R.slice(3).concat(R.slice(0,1)));
 $('#r1').innerHTML=a1+a1;$('#r2').innerHTML=a2+a2;
 
-/* auto-scrolling rows that can also be swiped */
-const drift=(el,speed)=>{let hold=false,t,last=0,x=0;const half=()=>el.scrollWidth/2;
- const pause=()=>{hold=true;clearTimeout(t)},resume=()=>{clearTimeout(t);t=setTimeout(()=>{hold=false;x=el.scrollLeft},1800)};
- el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pause()});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')resume()});
- el.addEventListener('touchstart',pause,{passive:true});el.addEventListener('touchend',resume,{passive:true});el.addEventListener('wheel',()=>{pause();resume()},{passive:true});
- el.addEventListener('scroll',()=>{if(hold){const h=half();if(el.scrollLeft>=h)el.scrollLeft-=h;else if(el.scrollLeft<=0)el.scrollLeft+=h}},{passive:true});
- if(speed<0)x=el.scrollLeft=half()/2;
- const step=ts=>{const dt=last?Math.min(ts-last,50):16;last=ts;if(!hold&&!reduce){const h=half();x+=speed*dt/16;if(x>=h)x-=h;if(x<0)x+=h;el.scrollLeft=x}requestAnimationFrame(step)};requestAnimationFrame(step)};
+/* auto-sliding rows: moved with GPU transforms; finger/mouse drags them directly, with a little glide on release */
+const drift=(el,speed)=>{const tr=el.querySelector('.track');if(!tr)return;let x=0,v=0,drag=false,sx=0,sy=0,sxv=0,lx=0,lt=0,moved=false,hover=false,last=0,lock=null;
+ const half=()=>tr.scrollWidth/2,wrap=()=>{const h=half();if(!h)return;x%=h;if(x>0)x-=h},paint=()=>{tr.style.transform='translate3d('+x+'px,0,0)'};
+ if(speed<0){x=-half()/2}
+ el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag=true;moved=false;lock=null;sx=e.clientX;sy=e.clientY;sxv=x;lx=e.clientX;lt=performance.now();v=0});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(lock===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;lock=Math.abs(dx)>Math.abs(dy)?'x':'y';if(lock==='x'){el.classList.add('dragging');try{el.setPointerCapture(e.pointerId)}catch(_){}}}
+  if(lock!=='x')return;moved=true;const now=performance.now();v=(e.clientX-lx)/Math.max(now-lt,1)*16;lx=e.clientX;lt=now;x=sxv+dx;wrap();paint()});
+ const end=()=>{if(!drag)return;drag=false;el.classList.remove('dragging');if(lock!=='x')v=0};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>{drag=false;el.classList.remove('dragging');v=0});
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;end()}});
+ el.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+ const step=ts=>{const dt=last?Math.min(ts-last,50):16;last=ts;
+  if(!drag){if(Math.abs(v)>.05){x+=v*dt/16;v*=Math.pow(.94,dt/16)}else{v=0;if(!hover&&!reduce)x-=speed*dt/16}wrap();paint()}
+  requestAnimationFrame(step)};requestAnimationFrame(step)};
 addEventListener('load',()=>{drift($('.reel'),.5);drift($('#r1').parentElement,.45);drift($('#r2').parentElement,-.45)});
 
 /* menu */
