@@ -60,3 +60,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `gatherings-by-noha/` — Gatherings by Noha (NJ and NY event planning and floral design, katb kitabs, Sunnah tables, intimate celebrations; Orisen style, placeholders)
 - `nourah-flores/` — Nōurah Flōres (London scented forever flowers, custom bouquets picked by you, collection, delivery and shipping; Orisen style, placeholders)
 - `kubra-sweets/` — Kubra Sweets and Delicacies by Inaya (DMV halal luxury wedding cakes, dessert tables, live carts, 15 dessert cup flavors)
+- `sahra-and-soul/` — Sahra&Soul (women's strength and wellness collective, DMV and worldwide retreats)
