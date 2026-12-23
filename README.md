@@ -64,3 +64,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `zeyen-designs/` — zēyen designs (Virginia event and social stationery: match tins, place cards, die cut tags, keepsakes; Orisen style, illustrated, no photos)
 - `shaheda-tawakalyar/` — Shaheda Tawakalyar (Virginia REALTOR®, eXp Realty, The Haghgoo Team; luxury real estate, JamesEdition and Orisen style, Fredericksburg and Stafford market stats, guides, contact form; placeholders)
 - `raias-cafe/` — Raia's Cafe (Palestinian owned wellness coffee cart, Fairfax VA area; clean, mold free, organic coffee, matcha and mocktails for pop ups, private and corporate events; booking form; Orisen style, illustrated, no photos)
+- `petman-law/` — Petman Law (Natalie Manoukian, Esq.; California family law, Los Angeles County, launching January 2027; practice areas, about, approach, custody explainer, guides, consultation form; Orisen style, no photos)
