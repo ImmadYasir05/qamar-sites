@@ -128,10 +128,10 @@ body.menu-open .menu .mfoot{opacity:1}
 .hero .bg.b2{opacity:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(201,168,108,.22),transparent 60%),radial-gradient(ellipse 70% 70% at 85% 0%,#264233 0%,transparent 60%),linear-gradient(180deg,#16241C,#1A2A21 60%,#1C1510)}
 .hero .bg.b3{opacity:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(226,203,160,.30),transparent 60%),radial-gradient(ellipse 70% 70% at 50% 0%,#4A3424 0%,transparent 60%),linear-gradient(180deg,#2B1F16,#1C1510 70%)}
 .hero .grain{position:absolute;inset:0;z-index:-1;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:150px 24px 0}
+.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:128px 24px 0}
 .hero .eyebrow{color:var(--gold2);justify-content:center}
 .hero .eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
-.h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(50px,8.4vw,118px);line-height:.98;letter-spacing:-.015em}
+.h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(50px,7.6vw,106px);line-height:.98;letter-spacing:-.015em}
 .h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
 .h1 em{color:var(--gold)}
@@ -215,7 +215,7 @@ body.drawn .house .lit:nth-of-type(3n){animation-delay:1.5s}
 .portrait .frame{position:absolute;inset:-14px -14px 14px 14px;border:1px solid rgba(91,63,44,.3);border-radius:254px 254px 28px 28px;z-index:-1}
 .badge{position:absolute;right:-34px;bottom:46px;width:132px;height:132px}
 .badge svg.ring{width:100%;height:100%;animation:spin 22s linear infinite}
-.badge text{font-size:10.4px;letter-spacing:.26em;fill:var(--brown);font-family:'Jost';font-weight:500;text-transform:uppercase}
+.badge text{font-size:12.5px;letter-spacing:.44em;fill:var(--brown);font-family:'Jost';font-weight:500;text-transform:uppercase}
 .badge .core{position:absolute;inset:34px;border-radius:50%;background:var(--forest);display:grid;place-items:center;color:var(--gold2);box-shadow:0 14px 34px rgba(30,49,39,.35)}
 .badge .core svg{width:28px;height:28px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -891,7 +891,7 @@ footer .blurb{margin-top:18px;color:var(--muted);font-size:15px;max-width:300px}
           <div class="f full"><textarea id="fm" name="message" placeholder=" "></textarea><label for="fm">Tell me a little about your move</label><span class="err"></span></div>
         </div>
         <div class="fsub">
-          <small>Your details go only to Shaheda, to reply to you.</small>
+          <small>Your details are only used to reply to you.</small>
           <button class="btn b-gold" type="submit" id="sendBtn">Send message <span class="ar">→</span></button>
         </div>
       </form>
@@ -982,9 +982,9 @@ footer .blurb{margin-top:18px;color:var(--muted);font-size:15px;max-width:300px}
     var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
     hdr.classList.toggle('scrolled', y > 40);
-    if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('hide', y > 500 && y > lastY + 4);
-    if (y < lastY - 4 || y < 500) hdr.classList.remove('hide');
-    lastY = y;
+    if (!document.body.classList.contains('menu-open') && y > 500 && y > lastY + 6) hdr.classList.add('hide');
+    if (y < lastY - 6 || y < 500) hdr.classList.remove('hide');
+    if (Math.abs(y - lastY) > 6 || y < 500) lastY = y;
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -1069,7 +1069,7 @@ footer .blurb{margin-top:18px;color:var(--muted);font-size:15px;max-width:300px}
   }
   capEl.style.position = 'relative';
   function tick(now){
-    var p = Math.min((now - t0) / DUR, 1);
+    var p = Math.max(0, Math.min((now - t0) / DUR, 1));
     $('i', bars[cur]).style.transform = 'scaleX(' + p + ')';
     if (p >= 1) show((cur + 1) % caps.length);
     raf = requestAnimationFrame(tick);
@@ -1097,7 +1097,7 @@ footer .blurb{margin-top:18px;color:var(--muted);font-size:15px;max-width:300px}
   function run(el){
     var to = +el.dataset.to, st = performance.now(), D = 1800;
     if (reduce){ el.textContent = fmt(to, el); return }
-    (function f(n){ var p = Math.min((n - st) / D, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, el); if (p < 1) requestAnimationFrame(f) })(st);
+    (function f(n){ var p = Math.max(0, Math.min((n - st) / D, 1)), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, el); if (p < 1) requestAnimationFrame(f) })(st);
   }
   if ('IntersectionObserver' in window){
     var co = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ run(e.target); co.unobserve(e.target) } }) }, {threshold:.6});
