@@ -63,3 +63,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `sahra-and-soul/` — Sahra&Soul (women's strength and wellness collective, DMV and worldwide retreats)
 - `zeyen-designs/` — zēyen designs (Virginia event and social stationery: match tins, place cards, die cut tags, keepsakes; Orisen style, illustrated, no photos)
 - `shaheda-tawakalyar/` — Shaheda Tawakalyar (Virginia REALTOR®, eXp Realty, The Haghgoo Team; luxury real estate, JamesEdition and Orisen style, Fredericksburg and Stafford market stats, guides, contact form; placeholders)
+- `raias-cafe/` — Raia's Cafe (Palestinian owned wellness coffee cart, Fairfax VA area; clean, mold free, organic coffee, matcha and mocktails for pop ups, private and corporate events; booking form; Orisen style, illustrated, no photos)
