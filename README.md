@@ -62,3 +62,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `kubra-sweets/` — Kubra Sweets and Delicacies by Inaya (DMV halal luxury wedding cakes, dessert tables, live carts, 15 dessert cup flavors)
 - `sahra-and-soul/` — Sahra&Soul (women's strength and wellness collective, DMV and worldwide retreats)
 - `zeyen-designs/` — zēyen designs (Virginia event and social stationery: match tins, place cards, die cut tags, keepsakes; Orisen style, illustrated, no photos)
+- `shaheda-tawakalyar/` — Shaheda Tawakalyar (Virginia REALTOR®, eXp Realty, The Haghgoo Team; luxury real estate, JamesEdition and Orisen style, Fredericksburg and Stafford market stats, guides, contact form; placeholders)

@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaheda Tawakalyar · Virginia REALTOR®</title>
+<meta name="description" content="Shaheda Tawakalyar, Virginia REALTOR® with eXp Realty and The Haghgoo Team. Buy, sell and invest. Your next move starts here.">
+<meta name="theme-color" content="#1C1510">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F6F1E9;--sand:#ECE3D5;--linen:#E3D7C5;
+  --espresso:#1C1510;--brown:#5B3F2C;--forest:#1E3127;--forest2:#26402F;
+  --gold:#C9A86C;--gold2:#E2CBA0;--ink:#1F1813;--muted:#6F6354;
+  --ease:cubic-bezier(.2,.7,.2,1);--ease2:cubic-bezier(.76,0,.24,1);
+  --r:22px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+::selection{background:var(--gold2);color:var(--espresso)}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+em,.it{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+h1,h2,h3,p{margin:0}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.on-dark .eyebrow{color:var(--gold2)}
+.h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.01em}
+.h2 em{color:var(--brown)}
+.on-dark .h2 em{color:var(--gold)}
+.lead{font-size:18px;color:var(--muted);max-width:520px}
+.on-dark .lead{color:#CBBFAE}
+section{position:relative}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 42%,#33261C 0%,var(--espresso) 68%);color:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform 1.1s var(--ease2) .05s,border-radius 1.1s var(--ease2) .05s}
+.loader.done{transform:translateY(-106%);border-radius:0 0 50% 50%/0 0 16vh 16vh}
+.mono{width:78px;height:78px;border-radius:50%;border:1px solid rgba(201,168,108,.55);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.06em;color:var(--gold2);opacity:0;transform:scale(.85);animation:pop 1s var(--ease) .15s forwards}
+.loader .lw{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,6vw,52px);letter-spacing:.06em;opacity:0;animation:fadeUp 1s var(--ease) .45s forwards}
+.loader .rule{height:1px;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:grow 1.2s var(--ease) .8s forwards}
+.loader .tag{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#B8A991;opacity:0;animation:fadeUp .9s var(--ease) 1.15s forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:170px}}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:0 50%;transform:scaleX(0);z-index:120}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 22px;transition:padding .5s var(--ease),transform .6s var(--ease)}
+.hdr.hide{transform:translateY(-120%)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 10px 10px 26px;border-radius:999px;border:1px solid rgba(246,241,233,.16);background:rgba(28,21,16,.18);color:var(--ivory);transition:background .55s var(--ease),color .55s var(--ease),border-color .55s var(--ease),box-shadow .55s var(--ease),padding .55s var(--ease);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hdr.scrolled{padding:10px 22px}
+.hdr.scrolled .bar{background:rgba(246,241,233,.84);color:var(--ink);border-color:rgba(31,24,19,.08);box-shadow:0 12px 36px rgba(28,21,16,.10);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);padding:7px 7px 7px 22px}
+.brand{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
+.brand b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:22px;letter-spacing:.03em;transition:letter-spacing .5s var(--ease)}
+.brand small{font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;opacity:.7;margin-top:5px}
+.brand:hover b{letter-spacing:.07em}
+.links{display:flex;align-items:center;gap:30px;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+.ul{position:relative;padding:6px 0}
+.ul::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease)}
+.ul:hover::after,.ul.on::after{transform:scaleX(1);transform-origin:0 50%}
+.navr{display:flex;align-items:center;gap:10px}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid transparent;font-size:12.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;background:none;transition:transform .45s var(--ease),box-shadow .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease),background .45s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(102%);transition:transform .6s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn:hover::before{transform:translateY(0)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.btn .ar{display:inline-block;transition:transform .45s var(--ease)}
+.btn:hover .ar{transform:translateX(5px)}
+.b-gold{background:var(--gold);color:var(--espresso)}
+.b-gold::before{background:var(--ivory)}
+.b-gold:hover{box-shadow:0 16px 34px rgba(0,0,0,.25)}
+.b-ivory{background:var(--ivory);color:var(--espresso)}
+.b-ivory::before{background:var(--gold)}
+.b-ivory:hover{box-shadow:0 16px 34px rgba(0,0,0,.25)}
+.b-dark{background:var(--espresso);color:var(--ivory)}
+.b-dark::before{background:var(--brown)}
+.b-dark:hover{box-shadow:0 16px 34px rgba(28,21,16,.22)}
+.b-ghost{border-color:rgba(246,241,233,.38);color:var(--ivory)}
+.b-ghost::before{background:var(--ivory)}
+.b-ghost:hover{color:var(--espresso);border-color:var(--ivory)}
+.b-line{border-color:rgba(31,24,19,.25);color:var(--ink)}
+.b-line::before{background:var(--espresso)}
+.b-line:hover{color:var(--ivory);border-color:var(--espresso)}
+.b-cta{background:var(--ivory);color:var(--espresso);min-height:46px;padding:0 22px}
+.b-cta::before{background:var(--gold)}
+.hdr.scrolled .b-cta{background:var(--espresso);color:var(--ivory)}
+.hdr.scrolled .b-cta::before{background:var(--brown)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,168,108,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(201,168,108,0)}100%{box-shadow:0 0 0 0 rgba(201,168,108,0)}}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.38);animation:rip .7s var(--ease) forwards;pointer-events:none;z-index:2}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* burger + menu */
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ivory);color:var(--espresso);cursor:pointer;position:relative;transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease)}
+.hdr.scrolled .burger{background:var(--espresso);color:var(--ivory)}
+.burger:active{transform:scale(.9)}
+.burger span{position:absolute;left:14px;right:14px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .5s var(--ease),top .5s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:26px}
+body.menu-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){top:22px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:90;background:var(--espresso);color:var(--ivory);display:flex;flex-direction:column;justify-content:space-between;padding:120px 28px 40px;clip-path:circle(0% at calc(100% - 46px) 46px);transition:clip-path .8s var(--ease2),visibility 0s .8s;visibility:hidden}
+body.menu-open .menu{clip-path:circle(150% at calc(100% - 46px) 46px);visibility:visible;transition:clip-path .8s var(--ease2),visibility 0s}
+.menu nav{display:flex;flex-direction:column}
+.menu nav a{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:44px;line-height:1.25;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid rgba(246,241,233,.08);padding:6px 0;opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease),transform .6s var(--ease),color .3s}
+.menu nav a span{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.menu nav a:active{color:var(--gold)}
+body.menu-open .menu nav a{opacity:1;transform:none}
+.menu .mfoot{display:flex;flex-direction:column;gap:16px;opacity:0;transition:opacity .6s var(--ease) .5s}
+body.menu-open .menu .mfoot{opacity:1}
+.menu .mfoot small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#A89B88}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;background:var(--espresso);color:var(--ivory);border-radius:0 0 34px 34px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;transition:opacity 1.6s var(--ease)}
+.hero .bg.b1{background:radial-gradient(ellipse 80% 60% at 50% 105%,rgba(201,168,108,.30),transparent 60%),radial-gradient(ellipse 70% 70% at 15% 0%,#3A2A1E 0%,transparent 60%),linear-gradient(180deg,#221912,#1C1510 60%,#2A1E15)}
+.hero .bg.b2{opacity:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(201,168,108,.22),transparent 60%),radial-gradient(ellipse 70% 70% at 85% 0%,#264233 0%,transparent 60%),linear-gradient(180deg,#16241C,#1A2A21 60%,#1C1510)}
+.hero .bg.b3{opacity:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(226,203,160,.30),transparent 60%),radial-gradient(ellipse 70% 70% at 50% 0%,#4A3424 0%,transparent 60%),linear-gradient(180deg,#2B1F16,#1C1510 70%)}
+.hero .grain{position:absolute;inset:0;z-index:-1;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-in{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:150px 24px 0}
+.hero .eyebrow{color:var(--gold2);justify-content:center}
+.hero .eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(50px,8.4vw,118px);line-height:.98;letter-spacing:-.015em}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.h1 em{color:var(--gold)}
+body.ready .h1 .ln>span{transform:none}
+body.ready .h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero .sub{margin-top:26px;font-size:18px;color:#CFC3B1;max-width:520px;opacity:0;transform:translateY(16px);transition:all 1s var(--ease) .35s}
+body.ready .hero .sub{opacity:1;transform:none}
+
+.search{margin-top:36px;width:min(760px,100%);display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;background:var(--ivory);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease) .5s,transform 1s var(--ease) .5s,box-shadow .4s var(--ease)}
+body.ready .search{opacity:1;transform:none}
+.search:focus-within{box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 0 4px rgba(201,168,108,.35)}
+.seg{position:relative;display:flex;background:var(--sand);border-radius:999px;padding:4px;flex:none}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:0 16px;height:40px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--muted);transition:color .35s var(--ease)}
+.seg button.on{color:var(--ivory)}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--espresso);transition:transform .5s var(--ease),width .5s var(--ease)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;height:48px;padding:0 14px;font-size:16px;font-weight:300}
+.search input::placeholder{color:#9A8D7C}
+.go{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--espresso);color:var(--ivory);display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden;transition:transform .45s var(--ease),background .45s var(--ease)}
+.go:hover{transform:scale(1.07) rotate(-8deg);background:var(--brown)}
+.go:active{transform:scale(.92)}
+.hero .hint{margin-top:16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#A3967F;opacity:0;transition:opacity 1s var(--ease) .7s}
+body.ready .hero .hint{opacity:1}
+
+.house{width:min(860px,118%);margin-top:auto;padding-top:34px;color:var(--gold);pointer-events:none}
+.house svg{width:100%;height:auto;overflow:visible}
+.house .d{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
+body.ready .house .d{animation:draw 2.8s var(--ease) forwards}
+.house .lit{fill:var(--gold2);opacity:0;transition:opacity 1.8s var(--ease)}
+body.drawn .house .lit{opacity:.22;animation:flick 6s ease-in-out infinite}
+body.drawn .house .lit:nth-of-type(3n){animation-delay:1.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flick{50%{opacity:.34}}
+.hero-foot{position:relative;padding:0 40px 26px;margin-top:-8px}
+.bars{display:flex;gap:12px;max-width:1240px;margin:0 auto}
+.bars button{flex:1;height:22px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.bars button::before,.bars i{content:"";position:absolute;left:0;right:0;top:10px;height:2px;border-radius:2px;background:rgba(246,241,233,.22)}
+.bars i{background:var(--ivory);transform-origin:0 50%;transform:scaleX(0)}
+.cap{max-width:1240px;margin:8px auto 0;font-size:13px;letter-spacing:.08em;color:#D9CDBA;height:22px;overflow:hidden}
+.cap span{display:block;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+.cap span.out{transform:translateY(-100%);opacity:0}
+.scrollcue{position:absolute;right:40px;bottom:70px;width:24px;height:38px;border:1px solid rgba(246,241,233,.4);border-radius:14px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:2px;height:7px;margin-left:-1px;border-radius:2px;background:var(--gold);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- trust ---------- */
+.trust{padding:46px 0 30px;text-align:center}
+.trust small{display:block;font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.logos{display:flex;justify-content:center;align-items:center;gap:clamp(26px,6vw,80px);flex-wrap:wrap}
+.lg{line-height:1;color:var(--ink);opacity:.82;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.lg:hover{opacity:1;transform:translateY(-3px)}
+.lg.exp{font-family:'Jost',sans-serif;font-weight:500;font-size:30px;letter-spacing:-.02em}
+.lg.exp sup{font-size:9px;letter-spacing:.3em;font-weight:400;margin-left:4px;vertical-align:middle}
+.lg.hag{font-family:'Cormorant Garamond',serif;font-size:27px;letter-spacing:.04em}
+.lg.hag small{display:block;font-family:'Jost';font-size:9px;letter-spacing:.42em;margin:6px 0 0;color:inherit;font-weight:400}
+.lg.gmu{font-family:'Cormorant Garamond',serif;font-size:25px;font-style:italic}
+.lg.gmu small{display:block;font-family:'Jost';font-style:normal;font-size:9px;letter-spacing:.42em;margin:6px 0 0;color:inherit;font-weight:400}
+
+/* ---------- marquee ---------- */
+.marq{background:var(--brown);color:var(--ivory);overflow:hidden;padding:22px 0;margin-top:30px}
+.track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track div{display:flex;align-items:center;gap:34px;padding-right:34px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,3vw,36px);white-space:nowrap}
+.track svg{width:16px;height:16px;color:var(--gold2);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- placeholders ---------- */
+.ph{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--linen),#D6C5AE 60%,#C9B596);display:grid;place-items:center;color:var(--brown)}
+.ph.dk{background:linear-gradient(150deg,#2E4234,#22352A 55%,#1A2A21);color:var(--gold2)}
+.ph.br{background:linear-gradient(150deg,#6B4B35,#563C2A 60%,#45301F);color:var(--gold2)}
+.ph .ic{width:54px;height:54px;opacity:.55;transition:transform 1.4s var(--ease)}
+.ph .lab{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),transparent 55%);transition:transform 1.4s var(--ease)}
+.zoom:hover .ph .ic,.ph.zoom:hover .ic{transform:scale(1.08)}
+.zoom:hover .ph::after{transform:scale(1.2)}
+
+/* ---------- about ---------- */
+.about{padding:130px 0 120px}
+.about .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:center}
+.portrait{position:relative;max-width:440px;width:100%;justify-self:center}
+.portrait .ph{aspect-ratio:4/5.2;border-radius:240px 240px var(--r) var(--r)}
+.portrait .frame{position:absolute;inset:-14px -14px 14px 14px;border:1px solid rgba(91,63,44,.3);border-radius:254px 254px 28px 28px;z-index:-1}
+.badge{position:absolute;right:-34px;bottom:46px;width:132px;height:132px}
+.badge svg.ring{width:100%;height:100%;animation:spin 22s linear infinite}
+.badge text{font-size:10.4px;letter-spacing:.26em;fill:var(--brown);font-family:'Jost';font-weight:500;text-transform:uppercase}
+.badge .core{position:absolute;inset:34px;border-radius:50%;background:var(--forest);display:grid;place-items:center;color:var(--gold2);box-shadow:0 14px 34px rgba(30,49,39,.35)}
+.badge .core svg{width:28px;height:28px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about p.body{margin-top:22px;color:var(--muted);max-width:540px}
+.quote{margin-top:34px;padding:28px 0 0;border-top:1px solid rgba(31,24,19,.12);max-width:540px}
+.quote q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;line-height:1.3;color:var(--ink);quotes:"\201C" "\201D"}
+.sign{display:block;margin-top:14px;font-size:44px;line-height:1;color:var(--brown)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.facts span{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid rgba(31,24,19,.14);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .4s var(--ease),color .4s var(--ease),transform .4s var(--ease)}
+.facts span:hover{background:var(--espresso);color:var(--ivory);transform:translateY(-2px)}
+.facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+/* ---------- services ---------- */
+.serv{background:var(--forest);color:var(--ivory);padding:120px 0;border-radius:34px;margin:0 14px}
+.serv .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.tabs{position:relative;display:inline-flex;padding:5px;border-radius:999px;border:1px solid rgba(246,241,233,.16);background:rgba(0,0,0,.12)}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:0 26px;height:46px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#C8BDA9;transition:color .4s var(--ease)}
+.tabs button.on{color:var(--espresso)}
+.tabs .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--gold);transition:transform .55s var(--ease),width .55s var(--ease)}
+.panel{display:none;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.panel.on{display:grid;animation:panelIn .8s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panel .ph{aspect-ratio:4/4.6;border-radius:var(--r);position:sticky;top:110px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:56px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid rgba(246,241,233,.12);transition:padding .5s var(--ease),background .5s var(--ease)}
+.rows li:last-child{border-bottom:1px solid rgba(246,241,233,.12)}
+.rows li:hover{padding-left:12px}
+.rows .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:var(--gold);grid-row:span 3;line-height:1}
+.rows .tg{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#A9B4A6}
+.rows h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px;line-height:1.15}
+.rows p{color:#C9C3B4;font-size:16px}
+.fn{margin-top:22px;font-size:13px;letter-spacing:.06em;color:#A9B4A6}
+
+/* ---------- listings ---------- */
+.listings{padding:130px 0 110px}
+.lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{border-radius:var(--r);background:#FBF8F3;border:1px solid rgba(31,24,19,.07);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(28,21,16,.12)}
+.card .ph{aspect-ratio:4/3}
+.card .ph .ic{width:60px;height:60px}
+.st{position:absolute;top:16px;left:16px;z-index:2;padding:7px 13px;border-radius:999px;background:rgba(246,241,233,.9);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.heart{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(246,241,233,.9);display:grid;place-items:center;cursor:pointer;color:var(--brown);transition:transform .4s var(--ease),background .4s}
+.heart:hover{transform:scale(1.1)}
+.heart svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.heart.on svg{fill:var(--brown);animation:beat .5s var(--ease)}
+@keyframes beat{40%{transform:scale(1.35)}}
+.card .cb{padding:22px 24px 26px}
+.card .pr{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1}
+.card .ad{margin-top:4px;color:var(--muted);font-size:15px}
+.card .sp{margin-top:16px;padding-top:16px;border-top:1px solid rgba(31,24,19,.08);display:flex;gap:18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- market ---------- */
+.market{padding:40px 0 130px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:54px}
+.mcard{border-radius:28px;padding:40px;background:var(--espresso);color:var(--ivory);position:relative;overflow:hidden;transition:transform .6s var(--ease)}
+.mcard:hover{transform:translateY(-5px)}
+.mcard.alt{background:var(--sand);color:var(--ink)}
+.mcard::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;top:-180px;border:1px solid rgba(201,168,108,.25);transition:transform 1.4s var(--ease)}
+.mcard:hover::before{transform:scale(1.12)}
+.mcard .loc{font-size:11.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.mcard.alt .loc{color:var(--brown)}
+.mcard h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:40px;line-height:1.05;margin-top:10px}
+.mcard h3 em{color:var(--gold)}
+.mcard.alt h3 em{color:var(--brown)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:30px;background:rgba(246,241,233,.12);border-radius:18px;overflow:hidden}
+.mcard.alt .stats{background:rgba(31,24,19,.1)}
+.stat{background:var(--espresso);padding:24px 22px}
+.mcard.alt .stat{background:var(--sand)}
+.stat b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(36px,4vw,50px);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;line-height:1.4}
+.mcard .note{margin-top:22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.35;color:#DCCFBB}
+.mcard.alt .note{color:var(--muted)}
+.src{margin-top:26px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* ---------- process ---------- */
+.process{padding:0 0 130px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+.step{padding:38px 34px 40px;border-radius:var(--r);background:#FBF8F3;border:1px solid rgba(31,24,19,.07);transition:transform .6s var(--ease),box-shadow .6s var(--ease),background .6s var(--ease)}
+.step:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(28,21,16,.10);background:#fff}
+.step .big{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:74px;line-height:1;color:var(--gold);transition:transform .6s var(--ease)}
+.step:hover .big{transform:translateX(8px)}
+.step h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:32px;margin-top:18px}
+.step p{color:var(--muted);margin-top:8px}
+
+/* ---------- guides ---------- */
+.guides{padding:120px 0;background:var(--sand);border-radius:34px;margin:0 14px}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+.guide{display:flex;flex-direction:column}
+.cover{aspect-ratio:4/5;border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.guide:hover .cover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 34px 60px rgba(28,21,16,.18)}
+.cover small{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.cover .t{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:40px;line-height:1.02}
+.cover .t .script{display:block;font-size:46px;line-height:1.1;margin-bottom:2px}
+.cover .bt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.c1{background:#FBF8F3;color:var(--ink);border:1px solid rgba(31,24,19,.08)}
+.c1 .script{color:var(--brown)}
+.c2{background:var(--brown);color:var(--ivory)}
+.c2 .pillbtn{align-self:flex-start;padding:8px 14px;border-radius:999px;background:var(--ivory);color:var(--brown);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.c3{background:var(--forest);color:var(--ivory)}
+.c3 .script{color:var(--gold2)}
+.cover .deco{position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;border-radius:50%;border:1px solid currentColor;opacity:.14;transition:transform 1s var(--ease)}
+.guide:hover .deco{transform:scale(1.25)}
+.guide h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;margin-top:22px;line-height:1.2}
+.guide p{color:var(--muted);font-size:16px;margin-top:6px}
+.guide .btn{margin-top:18px;align-self:flex-start}
+
+/* ---------- contact ---------- */
+.contact{padding:130px 0;background:var(--espresso);color:var(--ivory);border-radius:34px;margin:130px 14px 0}
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.clist{margin-top:40px;display:flex;flex-direction:column}
+.clist a,.clist div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-top:1px solid rgba(246,241,233,.12);font-size:16px}
+.clist>:last-child{border-bottom:1px solid rgba(246,241,233,.12)}
+.clist small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#A89B88}
+.clist a span:last-child{transition:transform .45s var(--ease),color .3s}
+.clist a:hover span:last-child{transform:translateX(-6px);color:var(--gold)}
+.fcard{background:#251C15;border:1px solid rgba(246,241,233,.08);border-radius:28px;padding:38px}
+.lbl{display:block;font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#B4A68F;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid rgba(246,241,233,.2);background:none;color:#E6DCCB;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;font-size:13px;letter-spacing:.06em;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.chip:hover{border-color:var(--gold);transform:translateY(-2px)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--espresso);animation:chipPop .4s var(--ease)}
+@keyframes chipPop{50%{transform:scale(1.06)}}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{position:relative}
+.f.full{grid-column:1/-1}
+.f input,.f textarea{width:100%;background:rgba(246,241,233,.04);border:1px solid rgba(246,241,233,.14);border-radius:16px;padding:22px 18px 10px;font-size:16px;color:var(--ivory);outline:none;transition:border-color .35s var(--ease),background .35s var(--ease);resize:vertical}
+.f textarea{min-height:120px}
+.f label{position:absolute;left:19px;top:17px;font-size:15px;color:#A89B88;pointer-events:none;transition:all .35s var(--ease)}
+.f input:focus,.f textarea:focus{border-color:var(--gold);background:rgba(246,241,233,.07)}
+.f input:focus+label,.f input:not(:placeholder-shown)+label,.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label{top:7px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.f .err{display:block;height:0;overflow:hidden;font-size:12.5px;color:#E9A58E;transition:height .3s var(--ease);margin-top:4px}
+.f.bad input,.f.bad textarea{border-color:#C9785F}
+.f.bad .err{height:18px}
+.fsub{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px}
+.fsub small{font-size:12.5px;color:#A89B88;max-width:280px}
+.thanks{display:none;text-align:center;padding:40px 10px}
+.thanks.on{display:block;animation:panelIn .8s var(--ease)}
+.thanks .tick{width:70px;height:70px;margin:0 auto 22px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+.thanks .tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:tick .8s var(--ease) .2s forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+.thanks h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:44px}
+.thanks p{color:#CBBFAE;margin:10px auto 26px;max-width:380px}
+.hp{position:absolute;left:-9999px}
+
+/* ---------- faq ---------- */
+.faq{padding:130px 0}
+.fgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.qa{border-top:1px solid rgba(31,24,19,.12)}
+.qa:last-child{border-bottom:1px solid rgba(31,24,19,.12)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;border:0;background:none;cursor:pointer;text-align:left;font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2;transition:color .3s,padding .5s var(--ease)}
+.qa button:hover{color:var(--brown);padding-left:8px}
+.plus{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(31,24,19,.2);position:relative;transition:transform .55s var(--ease),background .45s var(--ease),border-color .45s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:currentColor;transition:transform .55s var(--ease)}
+.plus::after{transform:rotate(90deg)}
+.qa.open .plus{transform:rotate(135deg);background:var(--gold);border-color:var(--gold);color:var(--espresso)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ans>div{overflow:hidden}
+.ans p{color:var(--muted);padding:0 60px 26px 0;max-width:640px}
+.qa.open .ans{grid-template-rows:1fr}
+
+/* ---------- cta + footer ---------- */
+.fcta{margin:0 14px;border-radius:34px;background:var(--forest);color:var(--ivory);text-align:center;padding:120px 24px;overflow:hidden;position:relative}
+.fcta .rings{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);pointer-events:none}
+.fcta .rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(201,168,108,.16);animation:breathe 7s ease-in-out infinite}
+.fcta .rings i:nth-child(2){inset:120px;animation-delay:1.2s}
+.fcta .rings i:nth-child(3){inset:240px;animation-delay:2.4s}
+@keyframes breathe{50%{transform:scale(1.05);opacity:.5}}
+.fcta .mono{opacity:1;transform:none;animation:none;margin:0 auto 26px}
+.fcta p{color:#C9C3B4;margin:20px auto 36px;max-width:460px}
+.fcta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:80px 0 34px}
+.fgrid2{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+footer h4{margin:0 0 16px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+footer .brand b{font-size:28px}
+footer .brand small{color:var(--muted);opacity:1}
+footer .blurb{margin-top:18px;color:var(--muted);font-size:15px;max-width:300px}
+.legal{margin-top:60px;padding-top:26px;border-top:1px solid rgba(31,24,19,.1);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.ehol{display:inline-flex;align-items:center;gap:10px}
+.ehol svg{width:22px;height:22px}
+.top{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:0;background:none;color:var(--ink)}
+.top i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(31,24,19,.2);display:grid;place-items:center;font-style:normal;transition:transform .5s var(--ease),background .4s,color .4s}
+.top:hover i{transform:translateY(-5px);background:var(--espresso);color:var(--ivory)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1060px){
+  .links{display:none}
+  .burger{display:block}
+  .navr .b-cta{display:none}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .w{padding:0 20px}
+  .hdr{padding:12px 14px}
+  .hdr.scrolled{padding:8px 14px}
+  .bar{padding:7px 7px 7px 20px}
+  .brand b{font-size:20px}
+  .brand small{font-size:8.5px}
+  .hero{border-radius:0 0 26px 26px}
+  .hero-in{padding:124px 20px 0}
+  .h1{font-size:clamp(46px,13vw,66px)}
+  .hero .sub{font-size:16px;margin-top:20px}
+  .search{flex-wrap:wrap;border-radius:26px;padding:8px;gap:8px;margin-top:28px}
+  .seg{width:100%}
+  .seg button{flex:1;padding:0 6px}
+  .search input{flex:1 1 auto;height:50px}
+  .house{width:150%;padding-top:24px}
+  .hero-foot{padding:0 20px 20px}
+  .scrollcue{display:none}
+  .trust{padding:40px 0 18px}
+  .lg.exp{font-size:24px}.lg.hag{font-size:22px}.lg.gmu{font-size:21px}
+  .about{padding:90px 0}
+  .about .grid,.cgrid,.fgrid,.panel{grid-template-columns:1fr;gap:44px}
+  .portrait{max-width:340px}
+  .badge{right:-10px;bottom:30px;width:108px;height:108px}
+  .badge .core{inset:28px}
+  .quote q{font-size:22px}
+  .serv,.guides,.fcta{margin:0 8px;border-radius:26px}
+  .contact{margin:90px 8px 0;border-radius:26px}
+  .serv,.guides,.contact{padding:84px 0}
+  .serv .head{margin-bottom:36px}
+  .tabs{width:100%}
+  .tabs button{flex:1;padding:0 8px;letter-spacing:.14em}
+  .panel .ph{position:relative;top:0;aspect-ratio:16/10}
+  .rows li{grid-template-columns:44px 1fr;padding:20px 0}
+  .rows h3{font-size:24px}
+  .listings{padding:90px 0 70px}
+  .cards,.steps,.gcards,.mgrid{grid-template-columns:1fr;gap:18px}
+  .market{padding:20px 0 90px}
+  .mcard{padding:28px 22px}
+  .mcard h3{font-size:32px}
+  .stat{padding:20px 16px}
+  .process{padding:0 0 90px}
+  .step{padding:30px 26px}
+  .step .big{font-size:60px}
+  .cover{aspect-ratio:5/4}
+  .fcard{padding:24px 18px;border-radius:22px}
+  .fields{grid-template-columns:1fr}
+  .faq{padding:90px 0}
+  .qa button{font-size:22px;padding:22px 0}
+  .ans p{padding-right:10px}
+  .fcta{padding:90px 20px}
+  .fgrid2{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .fgrid2>div:first-child{grid-column:1/-1}
+  .menu nav a{font-size:38px}
+}
+@media (max-width:380px){
+  .seg button{font-size:11px;letter-spacing:.1em}
+  .h1{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .house .d{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="mono">ST</div>
+  <div class="lw">Shaheda Tawakalyar</div>
+  <div class="rule"></div>
+  <div class="tag">Virginia REALTOR®</div>
+</div>
+<div class="progress" id="progress"></div>
+
+<header class="hdr" id="hdr">
+  <div class="bar">
+    <a href="#top" class="brand" aria-label="Shaheda Tawakalyar, home"><b>Shaheda Tawakalyar</b><small>VA REALTOR® · eXp Realty</small></a>
+    <nav class="links" aria-label="Main">
+      <a class="ul" href="#about">About</a>
+      <a class="ul" href="#services">Buy · Sell · Invest</a>
+      <a class="ul" href="#listings">Homes</a>
+      <a class="ul" href="#market">Market</a>
+      <a class="ul" href="#guides">Guides</a>
+      <a class="ul" href="#faq">FAQ</a>
+    </nav>
+    <div class="navr">
+      <a href="#contact" class="btn b-cta" data-intent="Free home value"><span class="dot"></span>Free home value</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#services"><span>02</span>Buy · Sell · Invest</a>
+    <a href="#listings"><span>03</span>Homes</a>
+    <a href="#market"><span>04</span>Market</a>
+    <a href="#guides"><span>05</span>Guides</a>
+    <a href="#contact"><span>06</span>Contact</a>
+  </nav>
+  <div class="mfoot">
+    <small>Your next move starts here</small>
+    <a href="#contact" class="btn b-gold" data-intent="Free home value">Free home value <span class="ar">→</span></a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <div class="bg b1"></div><div class="bg b2"></div><div class="bg b3"></div><div class="grain"></div>
+  <div class="hero-in">
+    <p class="eyebrow">Buy · Sell · Invest · Virginia</p>
+    <h1 class="h1"><span class="ln"><span>Your next move</span></span><span class="ln"><span><em>starts here.</em></span></span></h1>
+    <p class="sub">Shaheda Tawakalyar, Virginia REALTOR® with eXp Realty and The Haghgoo Team. A clear plan for buying, selling and investing in Virginia.</p>
+    <form class="search" id="search" autocomplete="off">
+      <div class="seg" id="seg" role="tablist" aria-label="I want to">
+        <span class="pill"></span>
+        <button type="button" class="on" data-v="Buy">Buy</button>
+        <button type="button" data-v="Sell">Sell</button>
+        <button type="button" data-v="Invest">Invest</button>
+      </div>
+      <input id="where" type="text" placeholder="City, neighborhood or ZIP" aria-label="City, neighborhood or ZIP">
+      <button class="go" type="submit" aria-label="Start">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+    </form>
+    <p class="hint">Tell Shaheda where, and she'll take it from there</p>
+
+    <div class="house" aria-hidden="true">
+      <svg viewBox="0 0 800 400">
+        <line class="d" pathLength="1" x1="20" y1="380" x2="780" y2="380"/>
+        <!-- trees -->
+        <circle class="d" pathLength="1" cx="58" cy="292" r="46"/>
+        <line class="d" pathLength="1" x1="58" y1="338" x2="58" y2="380"/>
+        <circle class="d" pathLength="1" cx="742" cy="300" r="40"/>
+        <line class="d" pathLength="1" x1="742" y1="340" x2="742" y2="380"/>
+        <!-- wings -->
+        <rect class="d" pathLength="1" x="112" y="252" width="128" height="128"/>
+        <path class="d" pathLength="1" d="M102 254 L136 214 L240 214"/>
+        <rect class="d" pathLength="1" x="560" y="252" width="128" height="128"/>
+        <path class="d" pathLength="1" d="M698 254 L664 214 L560 214"/>
+        <rect class="lit" x="138" y="282" width="30" height="52"/><rect class="d" pathLength="1" x="138" y="282" width="30" height="52"/>
+        <rect class="lit" x="186" y="282" width="30" height="52"/><rect class="d" pathLength="1" x="186" y="282" width="30" height="52"/>
+        <rect class="lit" x="584" y="282" width="30" height="52"/><rect class="d" pathLength="1" x="584" y="282" width="30" height="52"/>
+        <rect class="lit" x="632" y="282" width="30" height="52"/><rect class="d" pathLength="1" x="632" y="282" width="30" height="52"/>
+        <!-- main -->
+        <rect class="d" pathLength="1" x="240" y="172" width="320" height="208"/>
+        <path class="d" pathLength="1" d="M226 174 L288 108 L512 108 L574 174 Z"/>
+        <rect class="d" pathLength="1" x="300" y="74" width="22" height="40"/>
+        <rect class="d" pathLength="1" x="478" y="74" width="22" height="40"/>
+        <line class="d" pathLength="1" x1="240" y1="184" x2="560" y2="184"/>
+        <!-- upper windows -->
+        <rect class="lit" x="262" y="204" width="34" height="52"/><rect class="d" pathLength="1" x="262" y="204" width="34" height="52"/><path class="d" pathLength="1" d="M279 204 V256 M262 230 H296"/>
+        <rect class="lit" x="318" y="204" width="34" height="52"/><rect class="d" pathLength="1" x="318" y="204" width="34" height="52"/><path class="d" pathLength="1" d="M335 204 V256 M318 230 H352"/>
+        <rect class="lit" x="383" y="204" width="34" height="52"/><rect class="d" pathLength="1" x="383" y="204" width="34" height="52"/><path class="d" pathLength="1" d="M400 204 V256 M383 230 H417"/>
+        <rect class="lit" x="448" y="204" width="34" height="52"/><rect class="d" pathLength="1" x="448" y="204" width="34" height="52"/><path class="d" pathLength="1" d="M465 204 V256 M448 230 H482"/>
+        <rect class="lit" x="504" y="204" width="34" height="52"/><rect class="d" pathLength="1" x="504" y="204" width="34" height="52"/><path class="d" pathLength="1" d="M521 204 V256 M504 230 H538"/>
+        <!-- lower windows -->
+        <rect class="lit" x="262" y="292" width="34" height="58"/><rect class="d" pathLength="1" x="262" y="292" width="34" height="58"/><path class="d" pathLength="1" d="M279 292 V350 M262 321 H296"/>
+        <rect class="lit" x="318" y="292" width="34" height="58"/><rect class="d" pathLength="1" x="318" y="292" width="34" height="58"/><path class="d" pathLength="1" d="M335 292 V350 M318 321 H352"/>
+        <rect class="lit" x="448" y="292" width="34" height="58"/><rect class="d" pathLength="1" x="448" y="292" width="34" height="58"/><path class="d" pathLength="1" d="M465 292 V350 M448 321 H482"/>
+        <rect class="lit" x="504" y="292" width="34" height="58"/><rect class="d" pathLength="1" x="504" y="292" width="34" height="58"/><path class="d" pathLength="1" d="M521 292 V350 M504 321 H538"/>
+        <!-- door -->
+        <path class="d" pathLength="1" d="M364 298 L400 270 L436 298 Z"/>
+        <line class="d" pathLength="1" x1="372" y1="298" x2="372" y2="380"/>
+        <line class="d" pathLength="1" x1="428" y1="298" x2="428" y2="380"/>
+        <rect class="lit" x="384" y="306" width="32" height="74"/><rect class="d" pathLength="1" x="384" y="306" width="32" height="74"/>
+        <path class="d" pathLength="1" d="M388 380 L366 400 M412 380 L434 400"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="bars" id="bars">
+      <button aria-label="Slide 1"><i></i></button>
+      <button aria-label="Slide 2"><i></i></button>
+      <button aria-label="Slide 3"><i></i></button>
+    </div>
+    <div class="cap" id="cap"><span>Buy · Your first home in Virginia, with a smart plan</span></div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" aria-label="Affiliations">
+  <small class="rv">Proudly with</small>
+  <div class="logos">
+    <span class="lg exp rv d1">eXp<sup>REALTY</sup></span>
+    <span class="lg hag rv d2">The Haghgoo Team<small>Real estate</small></span>
+    <span class="lg gmu rv d3">George Mason<small>Proud alum</small></span>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="track">
+    <div>
+      <span>Buy</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Sell</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Invest</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>First homes</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Fredericksburg</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Stafford County</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Free home value</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+    </div>
+    <div>
+      <span>Buy</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Sell</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Invest</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>First homes</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Fredericksburg</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Stafford County</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+      <span>Free home value</span><svg viewBox="0 0 16 16"><path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="w grid">
+    <div class="portrait rv">
+      <div class="frame"></div>
+      <div class="ph zoom">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="17" r="8"/><path d="M9 42c1.5-9 7.6-14 15-14s13.5 5 15 14"/></svg>
+        <span class="lab">Portrait of Shaheda</span>
+      </div>
+      <div class="badge" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">Buy · Sell · Invest · Virginia · </textPath></text></svg>
+        <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow rv">Meet Shaheda</p>
+      <h2 class="h2 rv d1">A Virginia agent who starts with <em>a plan.</em></h2>
+      <p class="body rv d2">I'm Shaheda Tawakalyar, a Virginia REALTOR® with eXp Realty and part of The Haghgoo Team. I help people buy, sell and invest, with free guides for first time buyers and regular market updates for Fredericksburg and Stafford County.</p>
+      <p class="body rv d2">I'm a proud first generation George Mason University graduate, and I'm bilingual. Whatever your next move looks like, we'll make a plan for it together.</p>
+      <div class="quote rv d3">
+        <q>Imagine you're sitting in your new home because you called me, we made a plan, and it actually worked.</q>
+        <span class="sign script">Shaheda</span>
+      </div>
+      <div class="facts rv d3"><span>Buy · Sell · Invest</span><span>GMU Alum</span><span>Bilingual</span><span>Free home value</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="serv on-dark" id="services">
+  <div class="w">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv">How I can help</p>
+        <h2 class="h2 rv d1">Everything your move <em>needs.</em></h2>
+      </div>
+      <div class="tabs rv d2" id="tabs" role="tablist">
+        <span class="pill"></span>
+        <button class="on" role="tab" data-t="buy">Buy</button>
+        <button role="tab" data-t="sell">Sell</button>
+        <button role="tab" data-t="invest">Invest</button>
+      </div>
+    </div>
+
+    <div class="panel on" data-p="buy">
+      <div class="ph dk">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M6 22L24 8l18 14"/><path d="M11 18v22h26V18"/><circle cx="30" cy="31" r="4"/><path d="M33 34l5 5M36 37l2-2"/></svg>
+        <span class="lab">Keys to a first home</span>
+      </div>
+      <div>
+        <ol class="rows">
+          <li><span class="n">01</span><span class="tg">Budget</span><h3>Set a realistic budget</h3><p>Base it on your monthly payment, not just the home's purchase price.</p></li>
+          <li><span class="n">02</span><span class="tg">The true cost</span><h3>Factor in everything</h3><p>Property taxes, homeowners insurance, closing costs, HOA fees and maintenance.</p></li>
+          <li><span class="n">03</span><span class="tg">Preapproval</span><h3>Get preapproved early</h3><p>Explore loan programs and down payment assistance options.</p></li>
+          <li><span class="n">04</span><span class="tg">The search</span><h3>Compare and negotiate</h3><p>Compare homes carefully and don't be afraid to negotiate.</p></li>
+          <li><span class="n">05</span><span class="tg">Long term</span><h3>Plan for the years ahead</h3><p>So your first home remains financially comfortable.</p></li>
+        </ol>
+        <p class="fn">From Shaheda's guide, Buying Your First Home in Virginia in 2027.</p>
+      </div>
+    </div>
+
+    <div class="panel" data-p="sell">
+      <div class="ph br">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M10 6v36"/><path d="M10 10h26v14H10"/><path d="M16 17h14"/></svg>
+        <span class="lab">Your home, ready to list</span>
+      </div>
+      <div>
+        <ol class="rows">
+          <li><span class="n">01</span><span class="tg">Value</span><h3>Free home value</h3><p>Start with a clear idea of what your home could be worth today.</p></li>
+          <li><span class="n">02</span><span class="tg">Pricing</span><h3>Price it smart</h3><p>Smart pricing wins for sellers. We set a price that fits the market you're selling in.</p></li>
+          <li><span class="n">03</span><span class="tg">Preparation</span><h3>Ready, set, sell</h3><p>My seven insider tips to get your home ready to sell fast.</p></li>
+          <li><span class="n">04</span><span class="tg">The plan</span><h3>From listing to closing</h3><p>We make a plan for your sale and work it together, step by step.</p></li>
+        </ol>
+        <p class="fn">Ask for the Ready, Set, Sell guide below.</p>
+      </div>
+    </div>
+
+    <div class="panel" data-p="invest">
+      <div class="ph dk">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M6 40h36"/><path d="M10 40V28h7v12M21 40V20h7v20M32 40V12h7v28"/></svg>
+        <span class="lab">Reading the market</span>
+      </div>
+      <div>
+        <ol class="rows">
+          <li><span class="n">01</span><span class="tg">Research</span><h3>Read the market</h3><p>Regular market updates for Fredericksburg and Stafford County, in plain numbers.</p></li>
+          <li><span class="n">02</span><span class="tg">The numbers</span><h3>Know the real cost</h3><p>Taxes, insurance, HOA fees and upkeep, counted before you commit.</p></li>
+          <li><span class="n">03</span><span class="tg">Compare</span><h3>Weigh every option</h3><p>Compare properties carefully and negotiate with confidence.</p></li>
+          <li><span class="n">04</span><span class="tg">Long term</span><h3>Think in years</h3><p>Choose a property that keeps working for you long after closing.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section class="listings" id="listings">
+  <div class="w">
+    <div class="lhead">
+      <div>
+        <p class="eyebrow rv">Featured homes</p>
+        <h2 class="h2 rv d1">Homes worth a <em>closer look.</em></h2>
+      </div>
+      <a href="#contact" class="btn b-line rv d2" data-intent="Buy">Ask about a home <span class="ar">→</span></a>
+    </div>
+    <div class="cards">
+      <article class="card zoom rv">
+        <div class="ph">
+          <span class="st">[STATUS]</span>
+          <button class="heart" aria-label="Save home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M6 22L24 8l18 14"/><path d="M11 18v22h26V18"/><path d="M20 40V28h8v12"/></svg>
+          <span class="lab">Listing photo</span>
+        </div>
+        <div class="cb"><p class="pr">[PRICE]</p><p class="ad">[LISTING ADDRESS], VA</p><div class="sp"><span>[BEDS] beds</span><span>[BATHS] baths</span><span>[SQ FT] sq ft</span></div></div>
+      </article>
+      <article class="card zoom rv d1">
+        <div class="ph dk">
+          <span class="st">[STATUS]</span>
+          <button class="heart" aria-label="Save home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4 24L18 12l14 12"/><path d="M8 21v19h20V21"/><path d="M28 16h10l6 8v16H28"/></svg>
+          <span class="lab">Listing photo</span>
+        </div>
+        <div class="cb"><p class="pr">[PRICE]</p><p class="ad">[LISTING ADDRESS], VA</p><div class="sp"><span>[BEDS] beds</span><span>[BATHS] baths</span><span>[SQ FT] sq ft</span></div></div>
+      </article>
+      <article class="card zoom rv d2">
+        <div class="ph br">
+          <span class="st">[STATUS]</span>
+          <button class="heart" aria-label="Save home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+          <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 40V14h32v26"/><path d="M4 14L24 6l20 8"/><path d="M14 20h6v6h-6zM28 20h6v6h-6zM20 40V32h8v8"/></svg>
+          <span class="lab">Listing photo</span>
+        </div>
+        <div class="cb"><p class="pr">[PRICE]</p><p class="ad">[LISTING ADDRESS], VA</p><div class="sp"><span>[BEDS] beds</span><span>[BATHS] baths</span><span>[SQ FT] sq ft</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="w">
+    <p class="eyebrow rv">Market updates</p>
+    <h2 class="h2 rv d1">The market, <em>in numbers.</em></h2>
+    <div class="mgrid">
+      <article class="mcard rv">
+        <p class="loc">Fredericksburg, VA · December 2026</p>
+        <h3>More breathing room <em>for buyers.</em></h3>
+        <div class="stats">
+          <div class="stat"><b data-to="462" data-pre="$" data-suf="K">$0K</b><span>Median sale price, up 4.5% year over year</span></div>
+          <div class="stat"><b data-to="26" data-suf=" days">0 days</b><span>Days to pending</span></div>
+          <div class="stat"><b data-to="59" data-suf=" days">0 days</b><span>Median days on market</span></div>
+          <div class="stat"><b data-to="33.5" data-dec="1" data-pre="+" data-suf="%">+0%</b><span>Closed sales, year over year</span></div>
+        </div>
+        <p class="note">Smart pricing wins for sellers.</p>
+      </article>
+      <article class="mcard alt rv d1">
+        <p class="loc">Stafford County · November and December 2026</p>
+        <h3>A steady market, <em>with options.</em></h3>
+        <div class="stats">
+          <div class="stat"><b data-to="490000" data-pre="$" data-comma="1">$0</b><span>Median sold price</span></div>
+          <div class="stat"><b data-to="555">0</b><span>Active homes</span></div>
+          <div class="stat"><b data-to="45">0</b><span>Average days on market</span></div>
+          <div class="stat"><b data-to="3.7" data-dec="1">0</b><span>Months of supply</span></div>
+        </div>
+        <p class="note">Want to know what this means for your home? Ask for a free home value.</p>
+      </article>
+    </div>
+    <p class="src rv">Figures from Shaheda's Fredericksburg and Stafford County market updates.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="w">
+    <p class="eyebrow rv">How it works</p>
+    <h2 class="h2 rv d1">From first call to <em>new keys.</em></h2>
+    <div class="steps">
+      <div class="step rv"><div class="big">01</div><h3>Call</h3><p>Tell me where you are, where you want to be, and when.</p></div>
+      <div class="step rv d1"><div class="big">02</div><h3>Plan</h3><p>We make a plan around your budget, your timing and your goals.</p></div>
+      <div class="step rv d2"><div class="big">03</div><h3>Move</h3><p>We put the plan to work, all the way to closing day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section class="guides" id="guides">
+  <div class="w">
+    <p class="eyebrow rv">Free guides</p>
+    <h2 class="h2 rv d1">A guide for <em>every step.</em></h2>
+    <div class="gcards">
+      <div class="guide rv">
+        <div class="cover c1"><small>Shaheda Tawakalyar</small><p class="t"><span class="script">First Time</span>Home Buyer Guide</p><span class="bt">Everything you need to know before buying your first home</span><span class="deco"></span></div>
+        <h3>First Time Home Buyer Guide</h3>
+        <p>Everything you need to know before buying your first home.</p>
+        <a href="#contact" class="btn b-line" data-intent="A free guide" data-guide="First Time Home Buyer Guide">Request the guide <span class="ar">→</span></a>
+      </div>
+      <div class="guide rv d1">
+        <div class="cover c2"><small>Real estate tips</small><p class="t">Ready, Set, Sell: 7 insider tips to sell your home fast</p><span class="pillbtn">Swipe for the tips</span><span class="deco"></span></div>
+        <h3>Ready, Set, Sell</h3>
+        <p>Seven insider tips to sell your home fast.</p>
+        <a href="#contact" class="btn b-line" data-intent="A free guide" data-guide="Ready, Set, Sell">Request the guide <span class="ar">→</span></a>
+      </div>
+      <div class="guide rv d2">
+        <div class="cover c3"><small>Virginia · 2027</small><p class="t"><span class="script">Buying</span>Your First Home in Virginia</p><span class="bt">Your first home starts with a smart plan</span><span class="deco"></span></div>
+        <h3>Buying Your First Home in Virginia in 2027</h3>
+        <p>Your first home starts with a smart plan. Let's make it happen.</p>
+        <a href="#contact" class="btn b-line" data-intent="A free guide" data-guide="Buying Your First Home in Virginia in 2027">Request the guide <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact on-dark" id="contact">
+  <div class="w cgrid">
+    <div>
+      <p class="eyebrow rv">Contact</p>
+      <h2 class="h2 rv d1">Let's plan your <em>next move.</em></h2>
+      <p class="lead rv d2" style="margin-top:22px">Buying, selling, investing or just curious what your home is worth. Send a note and Shaheda will be in touch.</p>
+      <div class="clist rv d3">
+        <a href="tel:[PHONE]"><small>Call or text</small><span>[PHONE]</span></a>
+        <a href="mailto:[EMAIL]"><small>Email</small><span>[EMAIL]</span></a>
+        <a href="https://www.instagram.com/shaheda.realtor/" target="_blank" rel="noopener"><small>Instagram</small><span>@shaheda.realtor ↗</span></a>
+        <a href="https://linktr.ee/sh.tawakalyar" target="_blank" rel="noopener"><small>All links</small><span>linktr.ee/sh.tawakalyar ↗</span></a>
+      </div>
+    </div>
+
+    <div class="fcard rv d1">
+      <form id="cform" name="shaheda-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="shaheda-contact">
+        <input type="hidden" name="intent" id="intentIn" value="Buy">
+        <input type="hidden" name="timeline" id="timeIn" value="">
+        <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+
+        <span class="lbl">I'm looking to</span>
+        <div class="chips" id="intent">
+          <button type="button" class="chip on">Buy</button>
+          <button type="button" class="chip">Sell</button>
+          <button type="button" class="chip">Invest</button>
+          <button type="button" class="chip">Free home value</button>
+          <button type="button" class="chip">A free guide</button>
+        </div>
+
+        <div class="fields">
+          <div class="f"><input id="fn" name="name" type="text" placeholder=" " autocomplete="name"><label for="fn">Full name</label><span class="err">Please add your name</span></div>
+          <div class="f"><input id="fe" name="email" type="email" placeholder=" " autocomplete="email"><label for="fe">Email</label><span class="err">Please add a valid email</span></div>
+          <div class="f"><input id="fp" name="phone" type="tel" placeholder=" " autocomplete="tel"><label for="fp">Phone</label><span class="err"></span></div>
+          <div class="f"><input id="fa" name="area" type="text" placeholder=" "><label for="fa">Area or home address</label><span class="err"></span></div>
+        </div>
+
+        <span class="lbl" style="margin-top:26px">Timeline</span>
+        <div class="chips" id="time">
+          <button type="button" class="chip">As soon as possible</button>
+          <button type="button" class="chip">In 3 to 6 months</button>
+          <button type="button" class="chip">Just exploring</button>
+        </div>
+
+        <div class="fields">
+          <div class="f full"><textarea id="fm" name="message" placeholder=" "></textarea><label for="fm">Tell me a little about your move</label><span class="err"></span></div>
+        </div>
+        <div class="fsub">
+          <small>Your details go only to Shaheda, to reply to you.</small>
+          <button class="btn b-gold" type="submit" id="sendBtn">Send message <span class="ar">→</span></button>
+        </div>
+      </form>
+      <div class="thanks" id="thanks" aria-live="polite">
+        <div class="tick"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5l5 5 11-11"/></svg></div>
+        <h3>Thank you, <em id="tname">friend</em>.</h3>
+        <p>Your note is on its way to Shaheda. Your next move starts here.</p>
+        <button class="btn b-ghost" type="button" id="again">Send another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="w fgrid">
+    <div>
+      <p class="eyebrow rv">FAQ</p>
+      <h2 class="h2 rv d1">Good <em>questions.</em></h2>
+      <p class="lead rv d2" style="margin-top:20px">Don't see yours? Ask it in the form above.</p>
+    </div>
+    <div class="qas rv d1">
+      <div class="qa open"><button aria-expanded="true">Is the home value really free?<span class="plus"></span></button><div class="ans"><div><p>Yes. A free home value is part of what I offer. Share your address in the form and I'll be in touch with what your home could be worth.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Do you work with first time buyers?<span class="plus"></span></button><div class="ans"><div><p>Absolutely. I put together a First Time Home Buyer Guide with everything you need to know before buying your first home. Request it above.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">When should I get preapproved?<span class="plus"></span></button><div class="ans"><div><p>Early. My Virginia buyer guide recommends getting preapproved early and exploring loan programs and down payment assistance options before you start touring.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Which areas do you cover?<span class="plus"></span></button><div class="ans"><div><p>I'm a Virginia REALTOR® and I share regular market updates for Fredericksburg and Stafford County. Wherever you're looking in Virginia, reach out and ask.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Can you help me invest?<span class="plus"></span></button><div class="ans"><div><p>Yes. Buying, selling and investing are all part of what I do. We'll look at the real numbers together before you commit to anything.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Who do you work with?<span class="plus"></span></button><div class="ans"><div><p>I'm with eXp Realty and part of The Haghgoo Team. I'm also bilingual, so we can work in [SECOND LANGUAGE] if you prefer.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="fcta on-dark">
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div style="position:relative">
+    <div class="mono rv">ST</div>
+    <h2 class="h2 rv d1">Your next move <em>starts here.</em></h2>
+    <p class="rv d2">Find out what your home is worth, or start planning your first one.</p>
+    <div class="row rv d3">
+      <a href="#contact" class="btn b-gold" data-intent="Free home value">Free home value <span class="ar">→</span></a>
+      <a href="https://www.instagram.com/shaheda.realtor/" target="_blank" rel="noopener" class="btn b-ghost">Follow on Instagram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="w">
+    <div class="fgrid2">
+      <div>
+        <a href="#top" class="brand"><b>Shaheda Tawakalyar</b><small>VA REALTOR®</small></a>
+        <p class="blurb">Buy, sell and invest in Virginia with eXp Realty and The Haghgoo Team.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a class="ul" href="#about">About</a></li><li><a class="ul" href="#services">Services</a></li><li><a class="ul" href="#market">Market</a></li><li><a class="ul" href="#guides">Guides</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a class="ul" href="tel:[PHONE]">[PHONE]</a></li><li><a class="ul" href="mailto:[EMAIL]">[EMAIL]</a></li><li><a class="ul" href="https://www.instagram.com/shaheda.realtor/" target="_blank" rel="noopener">Instagram</a></li><li><a class="ul" href="https://linktr.ee/sh.tawakalyar" target="_blank" rel="noopener">Linktree</a></li></ul></div>
+      <div><h4>Brokerage</h4><ul><li>eXp Realty</li><li>The Haghgoo Team</li><li>[BROKERAGE ADDRESS]</li><li>[BROKERAGE PHONE]</li></ul></div>
+    </div>
+    <div class="legal">
+      <span class="ehol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v10H3z"/><path d="M8 13h8M8 16.5h8"/></svg>Equal Housing Opportunity · © <span id="yr">2026</span> Shaheda Tawakalyar</span>
+      <button class="top" id="toTop">Back to top <i>↑</i></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* loader */
+  var loader = $('#loader');
+  function start(){
+    loader.classList.add('done');
+    setTimeout(function(){document.body.classList.add('ready')}, 350);
+    setTimeout(function(){document.body.classList.add('drawn')}, 3200);
+    setTimeout(function(){loader.style.display='none'}, 1500);
+  }
+  if (reduce) { loader.style.display='none'; document.body.classList.add('ready','drawn'); }
+  else { window.addEventListener('load', function(){ setTimeout(start, 2300) }); setTimeout(function(){ if(!loader.classList.contains('done')) start() }, 4500); }
+
+  /* progress + header */
+  var prog = $('#progress'), hdr = $('#hdr'), lastY = 0;
+  function onScroll(){
+    var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    hdr.classList.toggle('scrolled', y > 40);
+    if (!document.body.classList.contains('menu-open')) hdr.classList.toggle('hide', y > 500 && y > lastY + 4);
+    if (y < lastY - 4 || y < 500) hdr.classList.remove('hide');
+    lastY = y;
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* active link */
+  var secs = ['about','services','listings','market','guides','faq'].map(function(id){return document.getElementById(id)});
+  var navLinks = $$('.links a');
+  if ('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ navLinks.forEach(function(a){a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)}) } })}, {rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){ s && so.observe(s) });
+  }
+
+  /* menu */
+  var burger = $('#burger'), menu = $('#menu');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    document.body.classList.toggle('lock', open);
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', !open);
+    $$('.menu nav a').forEach(function(a,i){ a.style.transitionDelay = open ? (0.25 + i*0.07) + 's' : '0s' });
+    if (open) hdr.classList.remove('hide');
+  }
+  burger.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')) });
+  $$('.menu a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false) }) });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false) });
+
+  /* ripple + magnetic */
+  if (!reduce){
+    $$('.btn, .go, .chip, .burger, .heart').forEach(function(b){
+      b.addEventListener('pointerdown', function(e){
+        var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height), d = document.createElement('span');
+        d.className = 'ripple'; d.style.width = d.style.height = s + 'px';
+        d.style.left = (e.clientX - r.left - s/2) + 'px'; d.style.top = (e.clientY - r.top - s/2) + 'px';
+        if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+        b.style.overflow = 'hidden'; b.appendChild(d); setTimeout(function(){ d.remove() }, 750);
+      });
+    });
+    if (fine){
+      $$('.btn').forEach(function(b){
+        b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); var x = (e.clientX - r.left - r.width/2) * .18, y = (e.clientY - r.top - r.height/2) * .3; b.style.transform = 'translate(' + x + 'px,' + (y - 3) + 'px)' });
+        b.addEventListener('pointerleave', function(){ b.style.transform = '' });
+      });
+    }
+  }
+
+  /* reveal */
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }) }, {threshold:.14, rootMargin:'0px 0px -6% 0px'});
+    $$('.rv').forEach(function(el){ io.observe(el) });
+  } else { $$('.rv').forEach(function(el){ el.classList.add('in') }) }
+
+  /* segmented pill helper */
+  function pillTo(wrap){
+    var on = $('button.on', wrap), pill = $('.pill', wrap);
+    if (!on || !pill) return;
+    pill.style.width = on.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + (on.offsetLeft - 5 + (wrap.id === 'seg' ? 1 : 0)) + 'px)';
+  }
+
+  /* hero search */
+  var seg = $('#seg');
+  $$('button', seg).forEach(function(b){ b.addEventListener('click', function(){ $$('button', seg).forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); pillTo(seg) }) });
+  $('#search').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('button.on', seg).dataset.v, where = $('#where').value.trim();
+    setIntent(v);
+    if (where){ var fa = $('#fa'); fa.value = where; }
+    document.getElementById('contact').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+    setTimeout(function(){ $('#fn').focus({preventScroll:true}) }, 900);
+  });
+
+  /* hero slider */
+  var caps = ['Buy · Your first home in Virginia, with a smart plan','Sell · Start with a free home value','Invest · Fredericksburg and Stafford County, by the numbers'];
+  var bgs = $$('.hero .bg'), bars = $$('#bars button'), capEl = $('#cap'), cur = 0, t0 = 0, DUR = 6000, raf;
+  function show(i){
+    cur = i; t0 = performance.now();
+    bgs.forEach(function(b,k){ b.style.opacity = k === i ? 1 : 0 });
+    bars.forEach(function(b,k){ $('i', b).style.transform = 'scaleX(' + (k < i ? 1 : 0) + ')' });
+    var old = $('span', capEl), n = document.createElement('span');
+    n.textContent = caps[i]; n.style.transform = 'translateY(100%)'; n.style.opacity = 0;
+    if (old){ old.classList.add('out'); old.style.position='absolute'; setTimeout(function(){ old.remove() }, 700) }
+    capEl.appendChild(n); requestAnimationFrame(function(){ requestAnimationFrame(function(){ n.style.transform = ''; n.style.opacity = '' }) });
+  }
+  capEl.style.position = 'relative';
+  function tick(now){
+    var p = Math.min((now - t0) / DUR, 1);
+    $('i', bars[cur]).style.transform = 'scaleX(' + p + ')';
+    if (p >= 1) show((cur + 1) % caps.length);
+    raf = requestAnimationFrame(tick);
+  }
+  bars.forEach(function(b,k){ b.addEventListener('click', function(){ show(k) }) });
+  t0 = performance.now(); if (!reduce) raf = requestAnimationFrame(tick);
+
+  /* tabs */
+  var tabs = $('#tabs');
+  $$('button', tabs).forEach(function(b){ b.addEventListener('click', function(){
+    $$('button', tabs).forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-selected','false') });
+    b.classList.add('on'); b.setAttribute('aria-selected','true'); pillTo(tabs);
+    $$('.panel').forEach(function(p){ p.classList.toggle('on', p.dataset.p === b.dataset.t) });
+  }) });
+  function pills(){ pillTo(seg); pillTo(tabs) }
+  addEventListener('resize', pills); addEventListener('load', pills); if (document.fonts) document.fonts.ready.then(pills); pills();
+
+  /* counters */
+  function fmt(v, el){
+    var d = +(el.dataset.dec || 0), s = v.toFixed(d);
+    if (el.dataset.comma) s = Math.round(v).toLocaleString('en-US');
+    return (el.dataset.pre || '') + s + (el.dataset.suf || '');
+  }
+  var cs = $$('[data-to]');
+  function run(el){
+    var to = +el.dataset.to, st = performance.now(), D = 1800;
+    if (reduce){ el.textContent = fmt(to, el); return }
+    (function f(n){ var p = Math.min((n - st) / D, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(to * e, el); if (p < 1) requestAnimationFrame(f) })(st);
+  }
+  if ('IntersectionObserver' in window){
+    var co = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ run(e.target); co.unobserve(e.target) } }) }, {threshold:.6});
+    cs.forEach(function(c){ co.observe(c) });
+  } else cs.forEach(run);
+
+  /* hearts */
+  $$('.heart').forEach(function(h){ h.addEventListener('click', function(){ h.classList.toggle('on'); h.setAttribute('aria-pressed', h.classList.contains('on')) }) });
+
+  /* chips */
+  var intentWrap = $('#intent'), timeWrap = $('#time');
+  function setIntent(v){
+    $$('.chip', intentWrap).forEach(function(c){ c.classList.toggle('on', c.textContent === v) });
+    $('#intentIn').value = v;
+  }
+  $$('.chip', intentWrap).forEach(function(c){ c.addEventListener('click', function(){ setIntent(c.textContent) }) });
+  $$('.chip', timeWrap).forEach(function(c){ c.addEventListener('click', function(){
+    var was = c.classList.contains('on');
+    $$('.chip', timeWrap).forEach(function(x){ x.classList.remove('on') });
+    if (!was) c.classList.add('on');
+    $('#timeIn').value = was ? '' : c.textContent;
+  }) });
+  $$('[data-intent]').forEach(function(a){ a.addEventListener('click', function(){
+    setIntent(a.dataset.intent);
+    if (a.dataset.guide){ var m = $('#fm'); m.value = 'Please send me the ' + a.dataset.guide + '.'; }
+  }) });
+
+  /* form */
+  var form = $('#cform'), thanks = $('#thanks');
+  function check(){
+    var ok = true, n = $('#fn'), em = $('#fe');
+    var nb = !n.value.trim(); n.parentNode.classList.toggle('bad', nb); if (nb) ok = false;
+    var eb = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()); em.parentNode.classList.toggle('bad', eb); if (eb) ok = false;
+    return ok;
+  }
+  $$('#fn,#fe').forEach(function(i){ i.addEventListener('input', function(){ if (i.parentNode.classList.contains('bad')) check() }) });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!check()){ var b = $('.f.bad input', form); b && b.focus(); return }
+    var btn = $('#sendBtn'); btn.disabled = true; btn.firstChild.textContent = 'Sending ';
+    var body = new URLSearchParams(new FormData(form)).toString();
+    function done(){ $('#tname').textContent = $('#fn').value.trim().split(/\s+/)[0]; form.style.display = 'none'; thanks.classList.add('on'); btn.disabled = false; btn.firstChild.textContent = 'Send message ' }
+    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body}).then(done).catch(done);
+  });
+  $('#again').addEventListener('click', function(){ form.reset(); setIntent('Buy'); $('#timeIn').value=''; $$('.chip', timeWrap).forEach(function(x){x.classList.remove('on')}); thanks.classList.remove('on'); form.style.display = '' });
+
+  /* faq */
+  $$('.qa button').forEach(function(b){ b.addEventListener('click', function(){
+    var q = b.parentNode, open = q.classList.contains('open');
+    $$('.qa').forEach(function(x){ x.classList.remove('open'); $('button', x).setAttribute('aria-expanded','false') });
+    if (!open){ q.classList.add('open'); b.setAttribute('aria-expanded','true') }
+  }) });
+
+  $('#toTop').addEventListener('click', function(){ scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}) });
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
