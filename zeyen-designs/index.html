@@ -13,8 +13,8 @@
 <style>
 :root{--wine:#6B2329;--wine2:#4E171C;--dusty:#7D4F4C;--cream:#F7EFDC;--paper:#FBF6EC;--sand:#EFE4D0;--sage:#A7B396;--blush:#EBC7C2;--sky:#B8D2D1;--ink:#2B1D1C;--muted:#7A6A62;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
@@ -137,7 +137,7 @@ body.ready .d1{transition-delay:.15s}body.ready .d2{transition-delay:.4s}body.re
 body.ready .stage .pc{opacity:1;transform:none;transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
 body.ready .stage .p2{transition-delay:.15s}body.ready .stage .p3{transition-delay:.3s}body.ready .stage .p4{transition-delay:.45s}body.ready .stage .p5{transition-delay:.6s}
 .namecard text{transition:opacity .5s var(--ease)}
-.badge{position:absolute;right:-6px;top:46%;width:118px;height:118px;z-index:3}
+.badge{position:absolute;right:28px;top:46%;width:118px;height:118px;z-index:3}
 .badge svg{width:100%;height:100%;animation:spin 22s linear infinite}
 .badge::after{content:"✦";position:absolute;inset:34px;border-radius:50%;background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:18px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -179,7 +179,7 @@ section{scroll-margin-top:84px}
 .hz-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .hz-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:46px}
 .hz-head p{max-width:340px;color:var(--muted)}
-.hz-track{display:flex;gap:22px;padding:0 40px;will-change:transform}
+.hz-track{display:flex;gap:22px;padding:0 40px 0 max(40px,calc((100vw - 1240px)/2 + 40px));will-change:transform}
 .pcard{flex:0 0 clamp(290px,27vw,380px);border-radius:30px;background:var(--paper);padding:22px;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease);transform-style:preserve-3d}
 .pcard:hover{box-shadow:0 30px 60px rgba(78,23,28,.14)}
 .pcard .art{position:relative;aspect-ratio:1/1;border-radius:22px;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -191,7 +191,7 @@ section{scroll-margin-top:84px}
 .pcard h3{margin:2px 4px 8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1.05}
 .pcard p{margin:0 4px 6px;font-size:15.5px;color:#5E4E48}
 .bg-wine{background:var(--wine)}.bg-blush{background:var(--blush)}.bg-sage{background:var(--sage)}.bg-sky{background:var(--sky)}.bg-cream{background:var(--cream)}.bg-dusty{background:var(--dusty)}
-.hz-bar{margin:40px 40px 0;height:1px;background:rgba(43,29,28,.15);position:relative}
+.hz-bar{margin:40px auto 0;max-width:1160px;height:1px;background:rgba(43,29,28,.15);position:relative}
 .hz-bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--wine);transform-origin:0 50%;transform:scaleX(0);border-radius:2px}
 
 /* occasions */
@@ -251,8 +251,8 @@ section{scroll-margin-top:84px}
 .toggle input:checked+.tk{background:var(--wine)}
 .toggle input:checked+.tk::after{transform:translateX(20px)}
 .toggle input:focus-visible+.tk{outline:2px solid var(--wine);outline-offset:3px}
-.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,140%);background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:999px;font-size:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .6s var(--spring);max-width:calc(100% - 40px);text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:999px;font-size:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .6s var(--spring);max-width:calc(100% - 40px);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 
 /* inquiry */
 .inq{background:var(--ink);color:var(--cream);border-radius:44px;margin:0 16px;padding:110px 0}
@@ -425,7 +425,7 @@ html{scroll-behavior:auto}
 <div class="stage" id="stage" aria-hidden="true">
 <!-- tin -->
 <div class="pc p1" data-d="18"><div class="fl">
-<svg viewBox="0 0 220 150"><rect x="4" y="4" width="212" height="142" rx="22" fill="#6B2329"/><rect x="14" y="14" width="192" height="122" rx="15" fill="none" stroke="#F7EFDC" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M76 44c8-12 22-12 26-2 3 8-4 14-11 12m-3 22c12 8 34 6 46-6m-58-6c22-14 50-12 66 6" fill="none" stroke="#F7EFDC" stroke-width="1.6" stroke-linecap="round"/><text x="110" y="110" text-anchor="middle" font-family="Pinyon Script" font-size="30" fill="#F7EFDC">Sofia</text></svg>
+<svg viewBox="0 0 220 150"><rect x="4" y="4" width="212" height="142" rx="22" fill="#6B2329"/><rect x="14" y="14" width="192" height="122" rx="15" fill="none" stroke="#F7EFDC" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M110 52c-10-12-30-14-30-2s20 8 30 2c10 6 30 10 30-2s-20-10-30 2Zm0 0c-4 8-12 18-18 22m18-22c4 8 12 18 18 22" fill="none" stroke="#F7EFDC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="110" text-anchor="middle" font-family="Pinyon Script" font-size="30" fill="#F7EFDC">Sofia</text></svg>
 </div></div>
 <!-- heart tag -->
 <div class="pc p2" data-d="34"><div class="fl">

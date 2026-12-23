@@ -61,4 +61,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `nourah-flores/` — Nōurah Flōres (London scented forever flowers, custom bouquets picked by you, collection, delivery and shipping; Orisen style, placeholders)
 - `kubra-sweets/` — Kubra Sweets and Delicacies by Inaya (DMV halal luxury wedding cakes, dessert tables, live carts, 15 dessert cup flavors)
 - `sahra-and-soul/` — Sahra&Soul (women's strength and wellness collective, DMV and worldwide retreats)
-- [zēyen designs](https://qamar-sites.netlify.app/zeyen-designs/): event and social stationery, Virginia (match tins, place cards, die cut tags, keepsakes)
+- `zeyen-designs/` — zēyen designs (Virginia event and social stationery: match tins, place cards, die cut tags, keepsakes; Orisen style, illustrated, no photos)
