@@ -324,6 +324,7 @@ body.menu-open .menu .mfoot{opacity:1}
 .book{padding:0 14px}
 .book-in{border-radius:var(--r);background:radial-gradient(120% 80% at 90% 0%,#3D2C20,var(--espresso) 60%);color:var(--logo);padding:120px 0 110px;overflow:hidden;position:relative}
 .bgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.binfo{position:sticky;top:120px}
 .binfo .lead{margin:22px 0 34px}
 .contact-line{display:flex;flex-direction:column;gap:12px}
 .contact-line a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:1px solid rgba(253,250,207,.12);transition:background .45s var(--ease),transform .45s var(--ease),border-color .45s}
@@ -434,7 +435,8 @@ footer .fb p{color:var(--muted);font-size:15px;margin-top:16px;max-width:300px}
   .steps,.seen .row{grid-template-columns:1fr}
   .fgrid2{grid-template-columns:1fr 1fr}
   .fgrid2 .fb{grid-column:1/-1}
-  .cart{width:min(88vw,520px);right:50%;transform:translate(50%,-50%);opacity:.28;top:30%}
+  .cart{width:min(88vw,520px);right:50%;transform:translate(50%,-50%);opacity:.26;top:25%}
+  .binfo{position:static}
 }
 @media (max-width:640px){
   .w{padding:0 20px}
@@ -944,7 +946,7 @@ footer .fb p{color:var(--muted);font-size:15px;margin-top:16px;max-width:300px}
       else if(y<lastY-6||y<500)hdr.classList.remove('hide');
     }
     lastY=y;
-    lightBig();
+    lightBig();activeLink();
   }
   window.addEventListener('scroll',onScroll,{passive:true});
 
@@ -957,8 +959,12 @@ footer .fb p{color:var(--muted);font-size:15px;margin-top:16px;max-width:300px}
   /* active link */
   var secs=['about','services','menu','faq'].map(function(id){return document.getElementById(id)});
   var lnks=$$('.links a');
-  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){lnks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(function(s){s&&so.observe(s)});
+  var bookEl=document.getElementById('book');
+  function activeLink(){
+    var cur=null,mid=innerHeight*.4;
+    secs.concat([bookEl]).forEach(function(s){var r=s.getBoundingClientRect();if(r.top<mid&&r.bottom>mid)cur=s.id});
+    lnks.forEach(function(a){a.classList.toggle('on',cur&&a.getAttribute('href')==='#'+cur)});
+  }
 
   /* mobile menu */
   var burger=$('#burger'),mm=$('#mmenu');
