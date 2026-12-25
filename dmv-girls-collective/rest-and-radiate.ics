@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DMV Girls Collective//EN
+BEGIN:VEVENT
+UID:rest-and-radiate-2027@dmvgirlscollective
+DTSTAMP:20261225T000000Z
+DTSTART:20270102T210000Z
+DTEND:20270102T230000Z
+SUMMARY:Rest & Radiate with DMV Girls Collective
+LOCATION:Lanham\, Maryland
+DESCRIPTION:Dress code: pajamas. Tickets and venue: https://posh.vip/f/105885
+END:VEVENT
+END:VCALENDAR
