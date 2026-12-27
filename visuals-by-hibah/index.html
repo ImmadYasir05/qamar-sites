@@ -121,19 +121,20 @@ body.ready .d1{transition-delay:.35s} body.ready .d2{transition-delay:.5s} body.
 body[data-cam="g7x"] .finder{border-radius:10px}
 .finder .ph{position:absolute;inset:0;border-radius:inherit}
 .finder .ph .img svg{width:46%;max-width:220px}
-.hud{position:absolute;inset:0;z-index:5;pointer-events:none;color:#fff;font:400 11px/1 var(--mono);letter-spacing:.08em;transition:opacity .6s}
-.hud .c{position:absolute;width:26px;height:26px;border:1.5px solid rgba(255,255,255,.85)}
+.hud{position:absolute;inset:0;z-index:5;pointer-events:none;color:rgba(74,17,27,.78);font:400 11px/1 var(--mono);letter-spacing:.08em;transition:opacity .6s}
+.hud .c{position:absolute;width:26px;height:26px;border:1.5px solid rgba(74,17,27,.6)}
 .hud .tl{top:18px;left:18px;border-right:0;border-bottom:0}.hud .tr{top:18px;right:18px;border-left:0;border-bottom:0}
 .hud .bl{bottom:18px;left:18px;border-right:0;border-top:0}.hud .br{bottom:18px;right:18px;border-left:0;border-top:0}
-.hud .top{position:absolute;top:24px;left:56px;right:56px;display:flex;justify-content:space-between;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.hud .bot{position:absolute;bottom:26px;left:56px;right:56px;display:flex;justify-content:space-between;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hud .top{position:absolute;top:24px;left:56px;right:56px;display:flex;justify-content:space-between;text-shadow:0 1px 3px rgba(255,255,255,.6)}
+.hud .bot{position:absolute;bottom:26px;left:56px;right:56px;display:flex;justify-content:space-between;text-shadow:0 1px 3px rgba(255,255,255,.6)}
 .hud .rec{display:inline-flex;align-items:center;gap:6px}.hud .rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff4d4d;animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.focus{position:absolute;width:74px;height:58px;left:50%;top:44%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.9);z-index:6;pointer-events:none;transition:left .25s var(--ease),top .25s var(--ease),border-color .3s,width .3s,height .3s}
-.focus.lock{border-color:#8fe388;width:62px;height:48px}
+.focus{position:absolute;width:74px;height:58px;left:50%;top:44%;transform:translate(-50%,-50%);border:1.5px solid rgba(74,17,27,.7);z-index:6;pointer-events:none;transition:left .25s var(--ease),top .25s var(--ease),border-color .3s,width .3s,height .3s}
+.focus.lock{border-color:#3f9a46;width:62px;height:48px}
 body[data-cam="g7x"] .hud .sonly{opacity:0}
 .flashglow{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.55),transparent 60%);opacity:0;transition:opacity .6s}
 body[data-cam="g7x"] .flashglow{opacity:.45}
+.finder .ph .cap{bottom:56px}
 .frame-count{position:absolute;top:-34px;right:6px;font:400 11px/1 var(--mono);color:var(--mute);letter-spacing:.1em}
 
 .toggle{margin:26px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -145,11 +146,11 @@ body[data-cam="g7x"] .flashglow{opacity:.45}
 body[data-cam="g7x"] .switch .knob{transform:translateX(100%)}
 .toggle .hand{font-size:22px}
 
-.note{position:absolute;left:-46px;bottom:60px;z-index:8;background:var(--card);padding:16px 20px 14px;width:190px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);transform:rotate(-5deg);animation:bob 5s ease-in-out infinite}
+.note{position:absolute;left:-56px;bottom:190px;z-index:8;background:var(--card);padding:16px 20px 14px;width:190px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);transform:rotate(-5deg);animation:bob 5s ease-in-out infinite}
 .note::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(3deg);background:rgba(231,207,198,.75)}
 .note p{font:500 21px/1.15 var(--hand);color:var(--wine)}
 @keyframes bob{50%{transform:rotate(-3deg) translateY(-8px)}}
-.badge{position:absolute;right:-30px;top:-30px;width:124px;height:124px;z-index:8}
+.badge{position:absolute;right:-42px;bottom:150px;width:124px;height:124px;z-index:8}
 .badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
 .badge text{font:500 10.5px var(--sans);letter-spacing:.32em;fill:var(--wine)}
 .badge i{position:absolute;inset:36px;border-radius:50%;background:var(--wine);display:grid;place-items:center;color:var(--paper);font:400 22px/1 var(--script)}
@@ -315,9 +316,9 @@ footer .bottom{display:flex;justify-content:space-between;align-items:center;mar
   .hero .wrap,.story .wrap,.book .wrap,.faq .wrap{grid-template-columns:1fr;gap:50px}
   .hero h1{margin:20px 0}
   .ctas .btn{flex:1 1 100%}
-  .note{left:-8px;bottom:-30px;width:160px;padding:12px 14px}
+  .note{left:-8px;bottom:160px;width:150px;padding:12px 14px}
   .note p{font-size:18px}
-  .badge{right:-8px;top:-34px;width:100px;height:100px}
+  .badge{right:-10px;bottom:140px;width:96px;height:96px}
   .badge i{inset:30px;font-size:18px}
   .wall{grid-template-columns:repeat(2,1fr);gap:26px 16px}
   .wall .pol:nth-child(even){margin-top:26px}
