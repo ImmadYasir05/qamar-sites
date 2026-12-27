@@ -134,7 +134,7 @@ section{position:relative}
 @keyframes slide{0%{transform:translateY(0);opacity:0}10%{opacity:.9}85%{opacity:.9}100%{transform:translateY(120px);opacity:0}}
 .spinbadge{position:absolute;left:0;top:8%;width:clamp(104px,13vw,140px);aspect-ratio:1;animation:spin 22s linear infinite}
 .spinbadge .core{position:absolute;inset:31%;border-radius:50%;background:var(--caramel);display:grid;place-items:center;color:var(--deep);animation:spin 22s linear infinite reverse}
-.spinbadge text{font-family:var(--mono);font-size:10.5px;letter-spacing:3.2px;fill:var(--ink);text-transform:uppercase}
+.spinbadge text{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;fill:var(--ink);text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
 .note{position:absolute;right:0;bottom:12%;background:var(--paper);padding:16px 20px 14px;border-radius:4px;box-shadow:0 18px 40px -18px rgba(42,26,18,.4);font-family:var(--hand);font-size:24px;line-height:1.05;color:var(--coffee);transform:rotate(4deg);animation:bob 5s ease-in-out infinite}
 .note::before{content:"";position:absolute;top:-11px;left:50%;width:64px;height:22px;margin-left:-32px;background:rgba(226,184,119,.55);transform:rotate(-4deg)}
@@ -442,7 +442,7 @@ footer{background:var(--deep);color:#C9B59C;padding:30px 0 34px;border-top:1px s
       <svg class="bean" style="left:30%;top:2%;width:16px;opacity:.5" data-p="2"><use href="#bean"/></svg>
       <div class="tilt" id="tilt"><div class="cupwrap" id="heroCup" role="button" tabindex="0" aria-label="Tap the cup for more ice"><div class="shadow"></div></div></div>
       <div class="spinbadge" aria-hidden="true">
-        <svg viewBox="0 0 140 140"><path id="sb" d="M70 70 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0" fill="none"/><text><textPath href="#sb">Iced coffee ✦ Crafted with love ✦ Syracuse ✦ </textPath></text></svg>
+        <svg viewBox="0 0 140 140"><path id="sb" d="M70 70 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0" fill="none"/><text><textPath href="#sb" textLength="346" lengthAdjust="spacing">Iced coffee ✦ Crafted with love ✦ </textPath></text></svg>
         <div class="core"><svg width="22" viewBox="0 0 40 56"><use href="#bean"/></svg></div>
       </div>
       <div class="note">Tap the cup<br>for more ice<small>ice on the side? just ask</small></div>
@@ -718,7 +718,7 @@ function frame(now){
 /* ---------- cups ---------- */
 const hero=Cup($('#heroCup'),{level:122,liquid:'#B07A4F',swirl:'#F5E8D3',swirlAmt:.9,ice:5,label:true});
 const pour=Cup($('#pourCup'),{level:412,liquid:'#3A2316',swirl:'#F5E8D3',swirlAmt:0,ice:5,label:true});
-const menuC=Cup($('#menuCup'),{level:118,liquid:'#A9B575',swirl:'#F5E8D3',swirlAmt:.6,ice:4,dropped:true,label:true});
+const menuC=Cup($('#menuCup'),{level:118,liquid:'#A9B575',swirl:'#F5E8D3',swirlAmt:.6,ice:4,dropped:true,label:true,straw:'#C08A4E'});
 requestAnimationFrame(frame);
 const hc=$('#heroCup');const more=()=>{hero.cubes.forEach((k,i)=>hero.drop(i,i*110))};
 hc.addEventListener('click',more);hc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();more()}});
@@ -731,7 +731,7 @@ if(RM){go()}else{let done=false;const fin=()=>{if(!done){done=true;go()}};setTim
 const M={sig:[['Pistachio','#A9B575','#F3EAD0'],['Baklava','#C99A4B','#F5E2B8'],['Date','#8A5A3B','#EBD5BC'],['Cookie Butter','#B97A45','#F2DDBF'],['Teddy Graham','#C8955E','#F6E6C8'],['Butter Pecan','#B88452','#F3E1C4'],['Strawberry Shortcake','#D99AA0','#FBEAE6'],["S'mores",'#8F6146','#F7EEE4'],['Dulce de Leche','#B8773A','#F4DDB6'],['White Chocolate','#D9C2A0','#FFF7EA']],
  mat:[['Matcha Blueberry','#93AC6A','#8C86C4'],['Matcha Strawberry','#93AC6A','#EE9AA4'],['Matcha Lavender','#93AC6A','#C2AEE0']],
  ref:[['Blue Raspberry','#4E9FE0','#9FD0F6'],['Peach','#F2A26E','#FCD2B0']]};
-$$('.rows').forEach(r=>{const cat=r.dataset.cat;r.innerHTML=M[cat].map((m,i)=>`<button type="button" class="row" style="--sw:${m[1]}" data-c="${cat}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${m[0]}</b></span><span class="sw"></span></button>`).join('')});
+$$('.rows').forEach(r=>{const cat=r.dataset.cat;r.innerHTML=M[cat].map((m,i)=>`<button type="button" class="row" style="--sw:${cat==='mat'?m[2]:m[1]}" data-c="${cat}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${m[0]}</b></span><span class="sw"></span></button>`).join('')});
 const setFlavor=(cat,i)=>{const m=M[cat][i];menuC.tCol=hx(m[1]);menuC.tSwc=hx(m[2]);menuC.tSwA=cat==='ref'?.35:.75;menuC.kick=9;
   $('#menuCap').textContent=m[0];$$('.row').forEach(r=>r.classList.toggle('sel',r.dataset.c===cat&&+r.dataset.i===i))};
 $$('.row').forEach(r=>{const f=()=>setFlavor(r.dataset.c,+r.dataset.i);r.addEventListener('click',f);r.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)f()})});
