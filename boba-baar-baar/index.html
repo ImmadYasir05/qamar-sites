@@ -179,7 +179,7 @@ section{position:relative}
 .step .bar{grid-column:1/-1;height:1px;background:var(--line);margin-top:10px;overflow:hidden}
 .step .bar i{display:block;height:100%;background:var(--marigold);transform-origin:0;transform:scaleX(0)}
 .stage{position:relative;display:grid;place-items:center;height:min(82svh,760px)}
-.stage svg{height:100%;width:auto;overflow:visible}
+.stage svg{position:relative;height:min(74svh,680px);width:auto;max-width:100%;overflow:hidden}
 .stage .halo{position:absolute;width:min(90%,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(241,194,122,.45),rgba(232,180,174,.2) 45%,transparent 70%);animation:breathe 6s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.08)}}
 .stage .count{position:absolute;right:0;top:2%;font-family:var(--serif);font-size:clamp(90px,13vw,190px);line-height:.8;color:rgba(21,17,14,.06)}
@@ -325,8 +325,8 @@ footer .base{display:flex;justify-content:space-between;align-items:center;gap:2
   .nav .links{display:none}
   .nav.float .in{padding-left:22px;margin-top:10px}
   .hero{align-items:flex-end}
-  .hero-cart{width:min(96vw,520px);right:50%;transform:translateX(50%);bottom:auto;top:11svh;opacity:.92}
-  .hero-shade{background:linear-gradient(180deg,rgba(20,14,10,.45) 0%,rgba(20,14,10,0) 25%,rgba(20,14,10,.2) 45%,rgba(20,14,10,.88) 78%)}
+  .hero-cart{width:min(80vw,440px);right:50%;transform:translateX(50%);bottom:auto;top:8svh;opacity:.95}
+  .hero-shade{background:linear-gradient(180deg,rgba(20,14,10,.45) 0%,rgba(20,14,10,0) 22%,rgba(20,14,10,.35) 40%,rgba(20,14,10,.9) 60%,rgba(20,14,10,.94) 100%)}
   .hero .cap{display:none}
   .scrollcue{display:none}
   .pour{height:420vh}
@@ -334,6 +334,7 @@ footer .base{display:flex;justify-content:space-between;align-items:center;gap:2
   .pour .eyebrow{margin-bottom:10px}
   .pour .h2{font-size:40px}
   .stage{order:-1;height:50svh}
+  .stage svg{height:48svh}
   .stage .count{font-size:90px}
   .steps{margin-top:16px;min-height:150px}
   .step{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s var(--ease);border-top:0;padding-top:0}
@@ -356,7 +357,9 @@ footer .base{display:flex;justify-content:space-between;align-items:center;gap:2
   .mark{font-size:14px;letter-spacing:.24em}
   .nav .in{height:70px}
   .nav .pill{height:40px;padding:0 16px;font-size:10.5px}
-  .hero h1{font-size:46px}
+  .hero h1{font-size:44px}
+  .hero p.sub{font-size:16px;margin-top:18px}
+  .hero .btns{margin-top:24px}
   .hero .btns .pill{flex:1}
   .form .row{grid-template-columns:1fr}
   .duo{grid-template-columns:1fr 1fr}
@@ -545,7 +548,7 @@ footer .base{display:flex;justify-content:space-between;align-items:center;gap:2
           <!-- falling pearls -->
           <g id="pearls"></g>
           <!-- straw -->
-          <g id="straw" transform="translate(0 -420)"><rect x="216" y="190" width="16" height="350" rx="3" fill="#15110E" transform="rotate(7 224 365)"/></g>
+          <g id="straw" transform="translate(0 -420)" style="opacity:0"><rect x="216" y="190" width="16" height="350" rx="3" fill="#15110E" transform="rotate(7 224 365)"/></g>
           <path d="M118 318h164l-14 222a12 12 0 0 1-12 11H144a12 12 0 0 1-12-11z" fill="url(#glass)" stroke="#B9AD9C" stroke-width="2.2"/>
           <rect x="110" y="310" width="180" height="12" rx="6" fill="rgba(255,255,255,.6)" stroke="#B9AD9C" stroke-width="2"/>
           <!-- sticker -->
@@ -902,7 +905,7 @@ function frame(){ticking=0;const y=scrollY,H=innerHeight,doc=document.documentEl
   const f=eo(ph[1]);cupLiq.setAttribute('transform',`translate(0 ${lerp(260,10,f)})`);jarLiq.setAttribute('transform',`translate(0 ${lerp(0,70,f)})`);
   const pouring=ph[1]>0&&ph[1]<.985;const surf=lerp(548,318,f);stream.setAttribute('height',pouring?Math.max(0,surf-276):0);tapH.style.transform=pouring?'rotate(-38deg)':'rotate(0)';
   const s=eo(ph[2]);sticker.setAttribute('opacity',s>0?1:0);sticker.style.transform=`scale(${lerp(1.9,1,s)}) rotate(${lerp(-24,-4,s)}deg)`;sticker.style.opacity=s;
-  const w=eo(ph[3]);straw.setAttribute('transform',`translate(0 ${lerp(-420,0,w)})`);
+  const w=eo(ph[3]);straw.setAttribute('transform',`translate(0 ${lerp(-420,0,w)})`);straw.style.opacity=w>0?1:0;
   bubs.forEach(b=>{const k=(ph[3]*2+ +b.dataset.s)%1;b.setAttribute('cy',lerp(520,340,k));b.style.opacity=ph[3]>0?(1-k)*.8:0});
  }
  /* parallax cards */
