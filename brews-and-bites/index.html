@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brews and Bites · Mobile Iced Coffee Cart · Syracuse NY</title>
+<meta name="description" content="Brews and Bites is a mobile iced coffee cart in Syracuse, NY. Signature iced coffee, matcha and refreshers, crafted with love at pop ups and events.">
+<meta name="theme-color" content="#F3E9DA">
+<meta property="og:title" content="Brews and Bites · Serving sips and smiles on the go">
+<meta property="og:description" content="Your favorite mobile iced coffee cart, crafted with love. Syracuse, NY.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23F2E7D3' stroke='%234A2F1E' stroke-width='2'/%3E%3Cpath d='M21 22h22l-3 26a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3z' fill='%23C08A4E' stroke='%234A2F1E' stroke-width='2.5'/%3E%3Crect x='18' y='17' width='28' height='6' rx='3' fill='%234A2F1E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Caveat:wght@500;600&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F3E9DA;--paper:#FBF6EE;--sand:#EADBC4;--latte:#D9B98F;
+  --ink:#2A1A12;--deep:#1D130D;--deep2:#2A1C14;--deep3:#3A281C;
+  --muted:#6F5B49;--coffee:#6B4329;--caramel:#C08A4E;--caramel2:#9A6232;--honey:#E2B877;--foam:#FFF8EE;
+  --line:rgba(42,26,18,.13);--lined:rgba(226,184,119,.18);
+  --ease:cubic-bezier(.2,.7,.2,1);--ease2:cubic-bezier(.76,0,.24,1);--spring:cubic-bezier(.34,1.5,.5,1);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
+  --gut:clamp(20px,4vw,48px)
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:3px;border-radius:8px}
+::selection{background:var(--honey);color:var(--deep)}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+.w{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--caramel);box-shadow:0 0 0 4px rgba(192,138,78,.2);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(192,138,78,0)}}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,104px);line-height:.95;letter-spacing:-.025em}
+.h2 .it{color:var(--caramel2)}
+.dark .h2 .it{color:var(--honey)}
+.lead{font-size:18px;color:var(--muted);max-width:520px}
+.h2+.lead{margin-top:24px}
+.dark{background:var(--deep);color:#F0E4D3}
+.dark .eyebrow{color:#C9AE86}
+.dark .lead{color:#BBA891}
+section{position:relative}
+.sec{padding:clamp(96px,13vw,170px) 0}
+
+/* grain */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#3A281C 0%,#1D130D 70%);color:var(--foam);transition:clip-path 1.1s var(--ease2);clip-path:ellipse(150% 140% at 50% 0%)}
+.loader.up{clip-path:ellipse(150% 0% at 50% 0%)}
+.ld-in{display:grid;justify-items:center;gap:18px;text-align:center}
+.ld-badge{width:132px;height:132px;opacity:0;transform:scale(.7) rotate(-40deg);animation:ldb 1s var(--spring) .15s forwards}
+@keyframes ldb{to{opacity:1;transform:none}}
+.ld-cube{position:absolute;left:50%;top:50%;width:16px;height:16px;margin-left:-8px;border-radius:4px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 18px rgba(255,255,255,.5);opacity:0;animation:ldc .9s cubic-bezier(.5,0,.9,.6) .9s forwards}
+@keyframes ldc{0%{opacity:1;transform:translateY(-55vh) rotate(0)}80%{opacity:1;transform:translateY(-22px) rotate(160deg)}100%{opacity:0;transform:translateY(-6px) rotate(190deg) scale(.4)}}
+.ld-word{font-family:var(--serif);font-size:clamp(34px,5vw,48px);line-height:1;opacity:0;animation:fadeUp .9s var(--ease) .55s forwards}
+.ld-word .it{color:var(--honey)}
+.ld-rule{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--honey),transparent);animation:grow 1.1s var(--ease) .8s forwards}
+@keyframes grow{to{width:180px}}
+.ld-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#C9AE86;opacity:0;animation:fadeUp .8s var(--ease) 1.05s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ld-ring{position:relative}
+
+/* progress + nav */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--caramel),var(--honey));z-index:120}
+.nav{position:fixed;left:0;right:0;top:0;z-index:100;transition:background .5s,box-shadow .5s,transform .5s var(--ease)}
+.nav.solid{background:rgba(243,233,218,.78);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.nav.hide{transform:translateY(-100%)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{width:40px;height:40px;transition:transform .8s var(--spring)}
+.brand:hover svg{transform:rotate(-20deg) scale(1.06)}
+.brand b{display:block;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.links{display:flex;gap:30px;font-size:14px;font-weight:500}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:14.5px;font-weight:500;letter-spacing:.01em;position:relative;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),color .45s,border-color .45s}
+.pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease)}
+.pill:hover::before{transform:none}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.fill{background:var(--ink);color:var(--foam)}
+.pill.fill::before{background:var(--caramel)}
+.pill.fill:hover{color:var(--deep)}
+.pill.ghost{border:1px solid rgba(42,26,18,.28)}
+.pill.ghost::before{background:var(--ink)}
+.pill.ghost:hover{color:var(--foam);border-color:var(--ink)}
+.dark .pill.fill{background:var(--honey);color:var(--deep)}
+.dark .pill.fill::before{background:var(--foam)}
+.dark .pill.ghost{border-color:rgba(240,228,211,.3)}
+.dark .pill.ghost::before{background:var(--foam)}
+.dark .pill.ghost:hover{color:var(--deep)}
+.pill .arr{transition:transform .5s var(--ease)}
+.pill:hover .arr{transform:translateX(4px)}
+
+/* hero */
+.hero{min-height:100svh;padding:120px 0 70px;display:flex;align-items:center;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
+.h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,9vw,150px);line-height:.88;letter-spacing:-.035em}
+.h1 .it{color:var(--caramel2)}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.go .h1 .ln>span{transform:none}
+.go .h1 .ln:nth-child(2)>span{transition-delay:.1s}
+.go .h1 .ln:nth-child(3)>span{transition-delay:.2s}
+.hero-sub{margin-top:30px;font-size:19px;color:var(--muted);max-width:470px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.strip{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:44px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.strip span{color:var(--caramel)}
+.fade{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.go .fade{opacity:1;transform:none}
+.go .fade.d1{transition-delay:.35s}.go .fade.d2{transition-delay:.5s}.go .fade.d3{transition-delay:.65s}.go .fade.d4{transition-delay:.8s}
+
+.stage{position:relative;aspect-ratio:1/1.08;max-width:560px;justify-self:end;width:100%}
+.halo{position:absolute;inset:6% 2% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(226,184,119,.55),rgba(192,138,78,.18) 60%,transparent 72%)}
+.ring{position:absolute;inset:0 -6% 8%;border:1px solid var(--line);border-radius:50%}
+.ring.r2{inset:10% 4% 18%;border-style:dashed;animation:spin 60s linear infinite}
+.tilt{position:absolute;inset:0;display:grid;place-items:center;transition:transform .9s var(--ease)}
+.cupwrap{width:62%;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cupwrap .shadow{position:absolute;left:12%;right:12%;bottom:-4%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(42,26,18,.32),transparent);filter:blur(4px)}
+.cupsvg{width:100%;height:auto;overflow:visible}
+.cupsvg .dr{animation:slide 7s linear infinite}
+@keyframes slide{0%{transform:translateY(0);opacity:0}10%{opacity:.9}85%{opacity:.9}100%{transform:translateY(120px);opacity:0}}
+.spinbadge{position:absolute;left:0;top:8%;width:clamp(104px,13vw,140px);aspect-ratio:1;animation:spin 22s linear infinite}
+.spinbadge .core{position:absolute;inset:31%;border-radius:50%;background:var(--caramel);display:grid;place-items:center;color:var(--deep);animation:spin 22s linear infinite reverse}
+.spinbadge text{font-family:var(--mono);font-size:10.5px;letter-spacing:3.2px;fill:var(--ink);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{position:absolute;right:0;bottom:12%;background:var(--paper);padding:16px 20px 14px;border-radius:4px;box-shadow:0 18px 40px -18px rgba(42,26,18,.4);font-family:var(--hand);font-size:24px;line-height:1.05;color:var(--coffee);transform:rotate(4deg);animation:bob 5s ease-in-out infinite}
+.note::before{content:"";position:absolute;top:-11px;left:50%;width:64px;height:22px;margin-left:-32px;background:rgba(226,184,119,.55);transform:rotate(-4deg)}
+.note small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+@keyframes bob{50%{transform:rotate(2deg) translateY(-8px)}}
+.bean{position:absolute;width:26px;color:var(--coffee);opacity:.75;will-change:transform}
+.scrollcue{position:absolute;left:50%;bottom:22px;width:24px;height:38px;margin-left:-12px;border:1.5px solid rgba(42,26,18,.35);border-radius:14px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(13px)}}
+
+/* marquee */
+.marq{background:var(--deep);color:var(--foam);padding:30px 0;overflow:hidden;border-block:1px solid rgba(226,184,119,.15)}
+.marq-track{display:flex;width:max-content;will-change:transform}
+.marq-track div{display:flex;align-items:center;gap:36px;padding-right:36px;font-family:var(--serif);font-style:italic;font-size:clamp(34px,5vw,64px);line-height:1;white-space:nowrap}
+.marq-track svg{width:22px;color:var(--honey);flex:none}
+
+/* pour */
+.pour{height:420vh;background:var(--paper)}
+.pour-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.pour .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%}
+.steps{margin-top:40px;display:grid;gap:4px;max-width:480px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:16px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .5s var(--ease)}
+.step.on{opacity:1}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--caramel2);padding-top:6px}
+.step h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.step p{grid-column:2;font-size:15.5px;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.step.on p{max-height:90px}
+.step .bar{grid-column:1/-1;height:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.step .bar i{display:block;height:100%;background:var(--caramel);transform-origin:0 50%;transform:scaleX(0)}
+.pour-stage{position:relative;display:grid;place-items:center}
+.pour-stage .cupwrap{width:min(62%,330px);cursor:default}
+.pour-stage .halo{inset:4% 6% 14%}
+.flavor-tag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--foam);box-shadow:0 10px 30px -14px rgba(42,26,18,.35);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .5s}
+.flavor-tag.show{opacity:1}
+.flavor-tag i{width:10px;height:10px;border-radius:50%;background:var(--caramel);transition:background .4s}
+.pour-count{position:absolute;right:0;top:4%;font-family:var(--serif);font-size:clamp(80px,12vw,170px);line-height:.8;color:rgba(42,26,18,.07)}
+
+/* menu */
+.menu .w{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:start}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:rgba(240,228,211,.06);border:1px solid var(--lined);margin:44px 0 10px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;color:#CBB89F;transition:background .4s var(--ease),color .4s}
+.tab[aria-selected=true]{background:var(--honey);color:var(--deep)}
+.tab:not([aria-selected=true]):hover{color:var(--foam)}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px 0 10px;border-bottom:1px solid var(--lined)}
+.panel-head h3{font-family:var(--serif);font-weight:400;font-size:34px}
+.price{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--honey);white-space:nowrap}
+.rows{display:grid}
+.row{position:relative;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:14px;padding:18px 6px;border-bottom:1px solid var(--lined);text-align:left;width:100%;overflow:hidden;isolation:isolate}
+.row::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--sw,#C08A4E),transparent 85%);opacity:0;transform:scaleX(.3);transform-origin:0 50%;transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.row:hover::before,.row.sel::before{opacity:.22;transform:none}
+.row .n{font-family:var(--mono);font-size:11.5px;color:#A8957E}
+.row b{font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.6vw,34px);line-height:1.1;transition:transform .5s var(--ease)}
+.row:hover b,.row.sel b{transform:translateX(6px)}
+.row small{display:block;font-family:var(--sans);font-size:13.5px;color:#A8957E;margin-top:2px}
+.row .sw{width:14px;height:14px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 4px rgba(255,255,255,.05)}
+.panel{display:none}
+.panel.on{display:block;animation:fadeUp .7s var(--ease)}
+.foot{margin-top:26px;font-size:14.5px;color:#BBA891;max-width:520px}
+.foot b{font-weight:500;color:#F0E4D3}
+.menu-cup{position:sticky;top:110px;display:grid;justify-items:center;gap:18px}
+.menu-cup .cupwrap{width:min(78%,330px);cursor:default}
+.menu-cup .halo{inset:0 0 16%;background:radial-gradient(closest-side,rgba(226,184,119,.25),transparent 70%)}
+.menu-cup .cap{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--honey);text-align:center;min-height:1.2em}
+.menu-cup .hint{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#A8957E}
+
+/* specials */
+.spec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.scroller{display:flex;gap:22px;margin-top:56px;padding:6px var(--gut) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.scroller::-webkit-scrollbar{display:none}
+.scroller.drag{cursor:grabbing;scroll-snap-type:none}
+.scroller-wrap{max-width:1320px;margin:0 auto}
+.month{flex:none;width:min(420px,84vw);scroll-snap-align:start;border-radius:28px;padding:34px 30px 30px;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.month:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 30px 60px -30px rgba(42,26,18,.35)}
+.month .mo{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel2)}
+.month h3{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;margin:10px 0 24px}
+.month h4{margin:20px 0 8px;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.month li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:16.5px}
+.month li em{font-style:normal;font-size:13px;color:var(--muted);text-align:right}
+.month.oct{background:var(--deep2);color:#F0E4D3;border-color:transparent}
+.month.oct .mo{color:var(--honey)}
+.month.oct h4,.month.oct li em{color:#B7A38B}
+.month.oct li{border-color:rgba(240,228,211,.14)}
+.month .blob{position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,var(--bc,rgba(226,184,119,.5)),transparent);filter:blur(4px)}
+.month.next{background:transparent;border:1.5px dashed rgba(42,26,18,.25);display:flex;flex-direction:column;justify-content:space-between}
+.month.next p{color:var(--muted);font-size:16px}
+.month.next .q{font-family:var(--serif);font-size:140px;line-height:.8;color:var(--caramel)}
+
+/* pop ups */
+.popups{background:var(--sand)}
+.events{margin-top:56px;border-top:1px solid var(--line)}
+.ev{position:relative;display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:28px 10px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.ev::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s var(--ease)}
+.ev:hover::before{transform:none}
+.ev:hover{color:var(--foam)}
+.ev .date{font-family:var(--serif);line-height:.9}
+.ev .date b{display:block;font-weight:400;font-size:58px}
+.ev .date span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel2)}
+.ev:hover .date span{color:var(--honey)}
+.ev h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1.05}
+.ev p{font-size:15px;color:var(--muted);margin-top:6px;transition:color .4s}
+.ev:hover p{color:#C9B59C}
+.ev .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:999px;border:1px solid currentColor;opacity:.6;white-space:nowrap}
+.ev.next{background:var(--paper)}
+.ev.next .tag{background:var(--caramel);color:var(--deep);border-color:var(--caramel);opacity:1}
+.ev.next .date b{font-size:44px;color:var(--caramel2)}
+.pop-note{display:flex;gap:16px;align-items:flex-start;margin-top:40px;max-width:640px;font-size:16.5px;color:var(--muted)}
+.pop-note svg{flex:none;width:34px;color:var(--caramel2)}
+
+/* booking */
+.book .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.mini{display:grid;gap:14px;margin-top:40px}
+.mini div{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--lined)}
+.mini b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;color:var(--honey);line-height:1}
+.mini p{font-size:15.5px;color:#C9B59C}
+.mini strong{display:block;font-weight:500;color:#F0E4D3;font-size:16.5px}
+.card{background:var(--deep2);border:1px solid var(--lined);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-head b{font-family:var(--serif);font-weight:400;font-size:28px}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--lined);display:grid;place-items:center;transition:background .3s}
+.cal-nav button:hover:not(:disabled){background:rgba(240,228,211,.08)}
+.cal-nav button:disabled{opacity:.3;cursor:default}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#9C8A74;padding:6px 0}
+.days button{aspect-ratio:1;min-height:38px;border-radius:50%;font-size:14.5px;transition:background .3s,color .3s,transform .4s var(--spring)}
+.days button:hover:not(:disabled){background:rgba(240,228,211,.1)}
+.days button:disabled{color:#6C5C4C;text-decoration:line-through;cursor:default}
+.days button.today{box-shadow:inset 0 0 0 1px rgba(226,184,119,.5)}
+.days button.sel{background:var(--honey);color:var(--deep);font-weight:600;transform:scale(1.06)}
+.picked{margin:16px 0 4px;font-size:14.5px;color:#C9B59C;min-height:1.6em}
+.picked b{color:var(--honey);font-weight:500}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.fld{display:grid;gap:7px}
+.fld.full{grid-column:1/-1}
+.fld label,.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#B7A38B}
+.fld input,.fld textarea{width:100%;min-height:50px;padding:13px 16px;border-radius:14px;border:1px solid var(--lined);background:rgba(240,228,211,.04);color:#F7EDE0;font-size:16px;transition:border-color .3s,background .3s}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--honey);background:rgba(240,228,211,.07)}
+.fld.bad input{border-color:#E08A6A}
+.err{font-size:12.5px;color:#E9A486;min-height:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--lined);font-size:14px;color:#D8C7B1;transition:background .3s,color .3s,border-color .3s,transform .4s var(--spring)}
+.chip:hover{border-color:rgba(226,184,119,.5)}
+.chip[aria-pressed=true]{background:var(--honey);color:var(--deep);border-color:var(--honey);font-weight:500}
+.chip:active{transform:scale(.95)}
+.stepper{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--lined);border-radius:999px;padding:4px}
+.stepper button{width:42px;height:42px;border-radius:50%;font-size:20px;transition:background .3s}
+.stepper button:hover{background:rgba(240,228,211,.08)}
+.stepper output{min-width:64px;text-align:center;font-family:var(--serif);font-size:26px}
+.send{margin-top:24px;width:100%}
+.thanks{display:none;text-align:center;padding:40px 10px}
+.thanks.on{display:block;animation:fadeUp .8s var(--ease)}
+.thanks h3{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6vw,72px);line-height:1}
+.thanks h3 .it{color:var(--honey)}
+.thanks p{color:#C9B59C;margin:16px auto 28px;max-width:380px}
+.thanks svg{width:90px;margin:0 auto 18px}
+.hp{position:absolute;left:-9999px}
+
+/* faq */
+.faq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;text-align:left;font-family:var(--serif);font-size:clamp(23px,2.4vw,30px);line-height:1.15}
+.plus{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);position:relative;transition:background .4s,border-color .4s,transform .6s var(--ease)}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;margin:-.75px 0 0 -6.5px;background:currentColor}
+.plus::after{transform:rotate(90deg)}
+.qa.open .plus{background:var(--caramel);border-color:var(--caramel);transform:rotate(135deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ans>div{overflow:hidden}
+.ans p{padding:0 50px 26px 0;color:var(--muted);font-size:16.5px}
+.qa.open .ans{grid-template-rows:1fr}
+
+/* final + footer */
+.final{text-align:center;overflow:hidden}
+.final .bigbadge{width:clamp(130px,16vw,190px);margin:0 auto 34px;will-change:transform}
+.final .h2{font-size:clamp(54px,9vw,140px)}
+.final p{margin:22px auto 36px;color:#BBA891;max-width:440px}
+.final .cta-row{justify-content:center}
+footer{background:var(--deep);color:#C9B59C;padding:30px 0 34px;border-top:1px solid var(--lined);font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:40px 0 50px}
+.fgrid h4{margin:0 0 14px;font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8F7D68}
+.fgrid li{padding:4px 0}
+.fgrid a:hover{color:var(--honey)}
+.fword{font-family:var(--serif);font-size:clamp(70px,15vw,230px);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(226,184,119,.35);white-space:nowrap;text-align:center;overflow:hidden}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:26px;border-top:1px solid var(--lined);font-size:13px;flex-wrap:wrap}
+.totop{display:inline-flex;align-items:center;gap:12px}
+.totop i{width:44px;height:44px;border-radius:50%;border:1px solid var(--lined);display:grid;place-items:center;font-style:normal;transition:background .4s,color .4s,transform .5s var(--ease)}
+.totop:hover i{background:var(--honey);color:var(--deep);transform:translateY(-4px)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.sw-words .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.sw-words .wd>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.sw-words.in .wd>span{transform:none}
+
+@media (max-width:1000px){
+  .links{display:none}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .nav .w{height:64px}
+  .nav .pill{min-height:44px;padding:0 16px;font-size:13.5px}
+  .brand small{display:none}
+  .hero{padding:96px 0 60px;min-height:auto}
+  .hero .w{grid-template-columns:1fr;gap:10px}
+  .stage{justify-self:center;max-width:420px;margin-top:10px}
+  .hero-sub{font-size:17px}
+  .strip{margin-top:30px}
+  .scrollcue{display:none}
+  .note{font-size:20px;padding:12px 14px 10px;right:2%}
+  .pour{height:380vh}
+  .pour .w{grid-template-columns:1fr;gap:0;align-content:center}
+  .pour .h2{font-size:42px}
+  .pour .eyebrow{margin-bottom:12px}
+  .steps{margin-top:14px;min-height:118px;position:relative}
+  .step{position:absolute;left:0;right:0;top:0;border-top:0;padding:0;opacity:0;transition:opacity .4s}
+  .step.on{opacity:1}
+  .step .bar{display:none}
+  .step h3{font-size:26px}
+  .step p{max-height:none}
+  .pour-stage{order:-1;height:46svh}
+  .pour-stage .cupwrap{width:auto;height:88%;aspect-ratio:300/440}
+  .pour-count{font-size:90px;top:0}
+  .menu .w,.book .w,.faq .w{grid-template-columns:1fr;gap:36px}
+  .menu-cup{position:relative;top:0;order:-1}
+  .menu-cup .cupwrap{width:min(52%,210px)}
+  .menu-cup .cap{font-size:24px}
+  .ev{grid-template-columns:76px 1fr;gap:6px 16px;padding:22px 4px}
+  .ev .date b{font-size:42px}
+  .ev.next .date b{font-size:30px}
+  .ev .tag{grid-column:2;justify-self:start;margin-top:8px}
+  .f-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+  .ans p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv,.fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="badge" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="98" fill="#F2E7D3"/>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#4A2F1E" stroke-width="2.5"/>
+      <path id="arcT" d="M 30 100 A 70 70 0 0 1 170 100" fill="none"/>
+      <path id="arcB" d="M 22 100 A 78 78 0 0 0 178 100" fill="none"/>
+      <text font-family="Fredoka,'Hanken Grotesk',sans-serif" font-weight="600" font-size="22" fill="#4A2F1E" letter-spacing="1.2"><textPath href="#arcT" startOffset="50%" text-anchor="middle">BREWS AND BITES</textPath></text>
+      <text font-family="Fredoka,'Hanken Grotesk',sans-serif" font-weight="600" font-size="19" fill="#4A2F1E" letter-spacing="2"><textPath href="#arcB" startOffset="50%" text-anchor="middle">ICED COFFEE</textPath></text>
+      <g transform="translate(100 104)">
+        <line x1="6" y1="-48" x2="-2" y2="-26" stroke="#4A2F1E" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-27" y="-30" width="54" height="9" rx="4.5" fill="#4A2F1E"/>
+        <path d="M-23 -20 H23 L18 30 Q17 35 12 35 H-12 Q-17 35 -18 30 Z" fill="#F2E7D3" stroke="#4A2F1E" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-20.5 -6 H20.5 L17 29 Q16.5 31 14 31 H-14 Q-16.5 31 -17 29 Z" fill="#B07A4F"/>
+        <rect x="-11" y="-2" width="11" height="11" rx="2.5" fill="#F7EEDF" transform="rotate(-12 -5 3)"/>
+        <rect x="3" y="6" width="10" height="10" rx="2.5" fill="#F7EEDF" transform="rotate(14 8 11)"/>
+        <rect x="-6" y="14" width="9" height="9" rx="2" fill="#F7EEDF" opacity=".85"/>
+      </g>
+    </symbol>
+    <symbol id="bean" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="17" ry="25" fill="currentColor"/><path d="M20 5 C11 18 29 38 20 51" stroke="#F3E9DA" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></symbol>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-in">
+    <div class="ld-ring"><svg class="ld-badge"><use href="#badge"/></svg><span class="ld-cube"></span></div>
+    <div class="ld-word">Brews <span class="it">&amp;</span> Bites</div>
+    <div class="ld-rule"></div>
+    <div class="ld-tag">Sips &amp; smiles on the go</div>
+  </div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" id="prog"></div>
+
+<header class="nav" id="nav">
+  <div class="w">
+    <a class="brand" href="#top" aria-label="Brews and Bites home"><svg><use href="#badge"/></svg><span><b>Brews &amp; Bites</b><small>Iced coffee cart · Syracuse</small></span></a>
+    <nav class="links" aria-label="Main"><a href="#pour">The pour</a><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#popups">Pop ups</a><a href="#faq">FAQ</a></nav>
+    <a class="pill fill" href="#book"><span class="dot"></span>Book the cart</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="w">
+    <div>
+      <div class="eyebrow fade"><i></i>Mobile iced coffee cart · Syracuse NY</div>
+      <h1 class="h1" aria-label="Serving sips and smiles on the go."><span class="ln"><span>Serving sips</span></span><span class="ln"><span>&amp; smiles</span></span><span class="ln"><span class="it">on the go.</span></span></h1>
+      <p class="hero-sub fade d1">Your favorite mobile iced coffee cart experience, crafted with love. Let us bring the coffee shop to you.</p>
+      <div class="cta-row fade d2">
+        <a class="pill fill" href="#menu">See the menu <span class="arr">→</span></a>
+        <a class="pill ghost" href="#book">Bring the cart to your event</a>
+      </div>
+      <div class="strip fade d3">Signature iced coffee <span>✦</span> Matcha <span>✦</span> Refreshers <span>✦</span> Seasonal specials</div>
+    </div>
+    <div class="stage fade d2" id="stage">
+      <div class="ring"></div><div class="ring r2"></div><div class="halo"></div>
+      <svg class="bean" style="left:8%;top:58%" data-p="1.4"><use href="#bean"/></svg>
+      <svg class="bean" style="right:6%;top:14%;width:20px" data-p="-1"><use href="#bean"/></svg>
+      <svg class="bean" style="left:30%;top:2%;width:16px;opacity:.5" data-p="2"><use href="#bean"/></svg>
+      <div class="tilt" id="tilt"><div class="cupwrap" id="heroCup" role="button" tabindex="0" aria-label="Tap the cup for more ice"><div class="shadow"></div></div></div>
+      <div class="spinbadge" aria-hidden="true">
+        <svg viewBox="0 0 140 140"><path id="sb" d="M70 70 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0" fill="none"/><text><textPath href="#sb">Iced coffee ✦ Crafted with love ✦ Syracuse ✦ </textPath></text></svg>
+        <div class="core"><svg width="22" viewBox="0 0 40 56"><use href="#bean"/></svg></div>
+      </div>
+      <div class="note">Tap the cup<br>for more ice<small>ice on the side? just ask</small></div>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</section>
+
+<div class="marq" aria-label="Flavors">
+  <div class="marq-track" id="marq"></div>
+</div>
+
+<section class="pour" id="pour" aria-label="How every cup is made">
+  <div class="pour-pin">
+    <div class="w">
+      <div>
+        <div class="eyebrow"><i></i>The pour</div>
+        <h2 class="h2">Every cup, <span class="it">built by hand.</span></h2>
+        <div class="steps" id="steps">
+          <div class="step"><span class="n">01</span><h3>Ice</h3><p>A cup full of ice. Saving it for later? Ask for ice on the side so nothing gets watered down.</p><div class="bar"><i></i></div></div>
+          <div class="step"><span class="n">02</span><h3>Espresso</h3><p>Bold espresso poured straight over the top.</p><div class="bar"><i></i></div></div>
+          <div class="step"><span class="n">03</span><h3>Sweet cream</h3><p>Cream swirled in slowly, until it turns that perfect shade of latte.</p><div class="bar"><i></i></div></div>
+          <div class="step"><span class="n">04</span><h3>Your flavor</h3><p>Finished with the one you came for, from pistachio to dulce de leche.</p><div class="bar"><i></i></div></div>
+        </div>
+      </div>
+      <div class="pour-stage">
+        <div class="pour-count" id="pourCount">01</div>
+        <div class="halo"></div>
+        <div class="cupwrap" id="pourCup"><div class="shadow"></div></div>
+        <div class="flavor-tag" id="flavorTag"><i></i><span>Pistachio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec menu dark" id="menu">
+  <div class="w">
+    <div>
+      <div class="eyebrow rv"><i></i>The menu</div>
+      <h2 class="h2 sw-words" data-split>Something good <span class="it">to sip.</span></h2>
+      <div class="tabs rv" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" data-tab="sig">Signature iced coffee</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="mat">Matcha</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="ref">Refreshers</button>
+      </div>
+      <div class="panel on" id="p-sig" role="tabpanel"><div class="panel-head"><h3>Signature iced coffee</h3><span class="price">[PRICE]</span></div><div class="rows" data-cat="sig"></div></div>
+      <div class="panel" id="p-mat" role="tabpanel"><div class="panel-head"><h3>Matcha</h3><span class="price">$7.00</span></div><div class="rows" data-cat="mat"></div></div>
+      <div class="panel" id="p-ref" role="tabpanel"><div class="panel-head"><h3>Refreshers</h3><span class="price">$6.00</span></div><div class="rows" data-cat="ref"></div></div>
+      <p class="foot rv">A <b>classic iced coffee</b> is always on the menu too, plus a new set of specials every season. Please let me know about any allergies when you order.</p>
+    </div>
+    <div class="menu-cup">
+      <div class="halo" style="position:absolute"></div>
+      <div class="cupwrap" id="menuCup"><div class="shadow"></div></div>
+      <div class="cap" id="menuCap">Pistachio</div>
+      <div class="hint">Tap a flavor to pour it</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="specials">
+  <div class="w spec-head">
+    <div>
+      <div class="eyebrow rv"><i></i>Seasonal specials</div>
+      <h2 class="h2 sw-words" data-split>A new pour, <span class="it">every season.</span></h2>
+    </div>
+    <p class="lead rv d1">Each month brings a short list of limited flavors. Here are a few from this fall. Drag to look around.</p>
+  </div>
+  <div class="scroller-wrap">
+    <div class="scroller" id="scroller">
+      <article class="month rv" style="--bc:rgba(201,124,63,.45)"><span class="blob"></span><span class="mo">Fall menu</span><h3>September</h3>
+        <h4>Iced coffee</h4><ul><li>Snickerdoodle</li><li>Campfire Crunch</li><li>Pumpkin Cheesecake</li><li>Apple Crumble</li></ul>
+        <h4>Matcha</h4><ul><li>Caramel Apple</li><li>Churro</li><li>Cinnamon Toast</li></ul></article>
+      <article class="month oct rv d1" style="--bc:rgba(226,140,60,.5)"><span class="blob"></span><span class="mo">Spooky season</span><h3>October</h3>
+        <h4>Coffee</h4><ul><li>Toasted Terror <em>toasted white chocolate marshmallow</em></li><li>Fluff or Treat <em>fluffernutter</em></li><li>The Boo Nana Spell <em>cookie butter banana bread</em></li><li>Cookies and Scream <em>cookies and cream</em></li></ul>
+        <h4>Matcha</h4><ul><li>Bettle Juice <em>mixed berry</em></li><li>Blood Mary <em>cherry vanilla</em></li></ul></article>
+      <article class="month next rv d2"><div><span class="mo">Coming up</span><h3>What's next?</h3><p>New specials are announced on Instagram first. Follow along so you never miss a limited pour.</p></div><div style="display:flex;justify-content:space-between;align-items:end"><a class="pill fill" href="https://www.instagram.com/brewsandbites31/" target="_blank" rel="noopener">@brewsandbites31 <span class="arr">→</span></a><span class="q">?</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec popups" id="popups">
+  <div class="w">
+    <div class="eyebrow rv"><i></i>Pop ups &amp; events</div>
+    <h2 class="h2 sw-words" data-split>Catch the cart <span class="it">at a pop up.</span></h2>
+    <p class="lead rv d1">Pop ups and events are where you'll find Brews &amp; Bites. Come by, say hi, and order as many as you'd like.</p>
+    <div class="events">
+      <div class="ev next rv"><div class="date"><b>Soon</b><span>Next pop up</span></div><div><h3>The next stop is announced on Instagram</h3><p>Dates, times and locations go up on @brewsandbites31.</p></div><a class="tag" href="https://www.instagram.com/brewsandbites31/" target="_blank" rel="noopener">Follow along</a></div>
+      <div class="ev rv"><div class="date"><b>16</b><span>Nov · Mon</span></div><div><h3>Salon Aurora 5 Year Anniversary Open House</h3><p>Liverpool, NY · 4 to 7 PM · shop, sip, support, celebrate</p></div><span class="tag">Featured vendor</span></div>
+      <div class="ev rv"><div class="date"><b>18</b><span>Oct · Sun</span></div><div><h3>The Closet Cleanse at 444 Self Care Club</h3><p>Liverpool, NY · 10 AM to 2 PM · free entry</p></div><span class="tag">Iced coffee bar</span></div>
+      <div class="ev rv"><div class="date"><b>28</b><span>Aug · Fri</span></div><div><h3>Coffee Bar Pop Up at Jreck Subs</h3><p>Liverpool, NY · 10 AM to 12 PM</p></div><span class="tag">Pop up</span></div>
+    </div>
+    <div class="pop-note rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="17"/><path d="M20 11v10l6 4"/></svg><p>Hosting a market, an open house or a party of your own? Brews &amp; Bites can set up the cart and pour for your guests.</p></div>
+  </div>
+</section>
+
+<section class="sec book dark" id="book">
+  <div class="w">
+    <div>
+      <div class="eyebrow rv"><i></i>Book the cart</div>
+      <h2 class="h2 sw-words" data-split>Bring the cart <span class="it">to your event.</span></h2>
+      <p class="lead rv d1">Pop ups, parties, showers, open houses and office mornings. Pick a date and share a few details.</p>
+      <div class="mini">
+        <div class="rv"><b>01</b><p><strong>Send the details</strong>Your date, place and roughly how many guests.</p></div>
+        <div class="rv d1"><b>02</b><p><strong>Plan the menu</strong>Signature flavors, matcha, refreshers or a little of everything.</p></div>
+        <div class="rv d2"><b>03</b><p><strong>Sips &amp; smiles</strong>The cart shows up and the coffee shop comes to you.</p></div>
+      </div>
+    </div>
+    <div class="card rv d1">
+      <form name="brews-and-bites-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="bform" novalidate>
+        <input type="hidden" name="form-name" value="brews-and-bites-booking">
+        <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+        <input type="hidden" name="event_date" id="f-date">
+        <input type="hidden" name="event_type" id="f-type">
+        <input type="hidden" name="drinks" id="f-drinks">
+        <input type="hidden" name="guests" id="f-guests" value="50">
+        <div class="cal">
+          <div class="cal-head"><b id="calTitle">Month</b><div class="cal-nav"><button type="button" id="calPrev" aria-label="Previous month">←</button><button type="button" id="calNext" aria-label="Next month">→</button></div></div>
+          <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="days" id="days"></div>
+          <div class="picked" id="picked">Pick your event date above.</div>
+          <div class="err" id="e-date"></div>
+        </div>
+        <div class="f-grid">
+          <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name"><span class="err"></span></div>
+          <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"><span class="err"></span></div>
+          <div class="fld"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"><span class="err"></span></div>
+          <div class="fld"><label for="f-loc">Event location</label><input id="f-loc" name="location" placeholder="Venue or town"><span class="err"></span></div>
+          <div class="fld full"><span class="lbl">Type of event</span><div class="chips" data-single="f-type"><button type="button" class="chip" aria-pressed="false">Pop up or market</button><button type="button" class="chip" aria-pressed="false">Private party</button><button type="button" class="chip" aria-pressed="false">Shower or wedding</button><button type="button" class="chip" aria-pressed="false">Office or school</button><button type="button" class="chip" aria-pressed="false">Something else</button></div></div>
+          <div class="fld full"><span class="lbl">What should we pour?</span><div class="chips" data-multi="f-drinks"><button type="button" class="chip" aria-pressed="false">Signature iced coffee</button><button type="button" class="chip" aria-pressed="false">Matcha</button><button type="button" class="chip" aria-pressed="false">Refreshers</button><button type="button" class="chip" aria-pressed="false">Seasonal specials</button></div></div>
+          <div class="fld full"><span class="lbl">Guests, roughly</span><div class="stepper"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><output id="gOut">50</output><button type="button" id="gPlus" aria-label="More guests">+</button></div></div>
+          <div class="fld full"><label for="f-msg">Anything else?</label><textarea id="f-msg" name="message" placeholder="Timing, theme, allergies, favorite flavors"></textarea></div>
+        </div>
+        <button class="pill fill send" type="submit" id="sendBtn">Send my request <span class="arr">→</span></button>
+        <div class="err" id="e-send" style="margin-top:10px;text-align:center"></div>
+      </form>
+      <div class="thanks" id="thanks">
+        <svg viewBox="0 0 200 200"><use href="#badge"/></svg>
+        <h3>Thank you, <span class="it" id="tName">friend</span>.</h3>
+        <p>Your request is in. Brews &amp; Bites will be in touch about your date.</p>
+        <button class="pill ghost" type="button" id="again">Start another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="w">
+    <div>
+      <div class="eyebrow rv"><i></i>FAQ</div>
+      <h2 class="h2 sw-words" data-split>Good <span class="it">questions.</span></h2>
+      <p class="lead rv d1">Anything else, just send a message on Instagram.</p>
+    </div>
+    <div>
+      <div class="qa rv"><button type="button" aria-expanded="false">Where can I get a drink?<span class="plus"></span></button><div class="ans"><div><p>At Brews &amp; Bites pop ups and events around Syracuse. New dates go up on Instagram first, so follow @brewsandbites31 to catch the next one.</p></div></div></div>
+      <div class="qa rv"><button type="button" aria-expanded="false">Do you deliver?<span class="plus"></span></button><div class="ans"><div><p>Not right now. The cart is focused on pop ups and events, and you're always welcome to stop by and order as many as you'd like.</p></div></div></div>
+      <div class="qa rv"><button type="button" aria-expanded="false">Can I get my drink without ice?<span class="plus"></span></button><div class="ans"><div><p>Of course. If you're saving a drink for later, ice on the side is best so it stays fresh and doesn't get watered down.</p></div></div></div>
+      <div class="qa rv"><button type="button" aria-expanded="false">What about allergies?<span class="plus"></span></button><div class="ans"><div><p>Please mention any allergies when you order, so your drink can be made with care.</p></div></div></div>
+      <div class="qa rv"><button type="button" aria-expanded="false">Can I book the cart for my event?<span class="plus"></span></button><div class="ans"><div><p>Yes. Pick a date and send a few details through the form above, and Brews &amp; Bites will get back to you.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec final dark">
+  <div class="w">
+    <svg class="bigbadge" id="bigBadge" viewBox="0 0 200 200"><use href="#badge"/></svg>
+    <h2 class="h2 sw-words" data-split>Sips &amp; smiles, <span class="it">on the go.</span></h2>
+    <p class="rv">Find the cart at the next pop up, or bring it to yours.</p>
+    <div class="cta-row rv d1"><a class="pill fill" href="#book">Book the cart <span class="arr">→</span></a><a class="pill ghost" href="https://www.instagram.com/brewsandbites31/" target="_blank" rel="noopener">Follow on Instagram</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="fgrid">
+      <div><a class="brand" href="#top"><svg><use href="#badge"/></svg><span><b>Brews &amp; Bites</b></span></a><p style="margin-top:16px;max-width:300px">Your favorite mobile iced coffee cart, crafted with love in Syracuse, NY.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#pour">The pour</a></li><li><a href="#menu">Menu</a></li><li><a href="#specials">Specials</a></li><li><a href="#popups">Pop ups</a></li><li><a href="#book">Book the cart</a></li></ul></div>
+      <div><h4>Say hi</h4><ul><li><a href="https://www.instagram.com/brewsandbites31/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.threads.net/@brewsandbites31" target="_blank" rel="noopener">Threads</a></li><li><a href="#book">Event requests</a></li></ul></div>
+      <div><h4>Find us</h4><ul><li>Syracuse, NY</li><li>Pop ups around Central New York</li></ul></div>
+    </div>
+    <div class="fword" aria-hidden="true">Brews <span style="font-style:italic">&amp;</span> Bites</div>
+    <div class="fbot"><span>© <span id="yr">2026</span> Brews &amp; Bites. Crafted with love.</span><a class="totop" href="#top">Back to top <i>↑</i></a></div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const hx=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rgb=c=>`rgb(${c.map(v=>Math.round(v)).join(',')})`;
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- cup engine ---------- */
+const NS='http://www.w3.org/2000/svg',CUP='M33 64 L267 64 L243 408 Q242 418 232 418 L68 418 Q58 418 57 408 Z';
+const cups=[];
+function Cup(host,o){
+  const id='c'+Math.random().toString(36).slice(2,8);
+  const s=`<svg class="cupsvg" viewBox="0 0 300 440" aria-hidden="true"><defs>
+  <clipPath id="${id}k"><path d="${CUP}"/></clipPath>
+  <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff" stop-opacity=".6"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+  <filter id="${id}b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect x="165" y="-34" width="17" height="420" rx="8.5" transform="rotate(10 173 200)" fill="${o.straw||'#3A281C'}"/>
+  <g clip-path="url(#${id}k)">
+   <rect width="300" height="440" fill="rgba(255,255,255,.28)"/>
+   <rect class="stream" x="143" y="-20" width="0" height="0" rx="6"/>
+   <path class="liq"/>
+   <g class="sw" filter="url(#${id}b)"></g>
+   <path class="foam"/>
+   <rect width="300" height="440" fill="url(#${id}d)" class="shade"/>
+   <g class="ice"></g><g class="spl"></g>
+  </g>
+  <path d="${CUP}" fill="url(#${id}g)"/>
+  <path d="${CUP}" fill="none" stroke="rgba(42,26,18,.55)" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="22" y="52" width="256" height="16" rx="8" fill="rgba(255,255,255,.55)" stroke="rgba(42,26,18,.55)" stroke-width="3"/>
+  ${o.label?`<use href="#badge" x="102" y="236" width="96" height="96"/>`:''}
+  <g fill="rgba(255,255,255,.75)">${[[70,120,4],[226,150,3],[84,230,3.5],[214,260,2.6],[104,330,3],[200,96,2.4]].map((d,i)=>`<circle class="dr" cx="${d[0]}" cy="${d[1]}" r="${d[2]}" style="animation-delay:${-i*1.3}s"/>`).join('')}</g>
+  </svg>`;
+  host.insertAdjacentHTML('beforeend',s);
+  const svg=host.querySelector('svg.cupsvg');
+  const c={svg,liq:$('.liq',svg),sw:$('.sw',svg),foam:$('.foam',svg),iceG:$('.ice',svg),spl:$('.spl',svg),stream:$('.stream',svg),
+    level:o.level??120,tLevel:o.level??120,col:hx(o.liquid||'#B07A4F'),tCol:hx(o.liquid||'#B07A4F'),swc:hx(o.swirl||'#F4E6D0'),tSwc:hx(o.swirl||'#F4E6D0'),
+    swA:o.swirlAmt??.8,tSwA:o.swirlAmt??.8,foamH:0,tFoam:0,foamC:hx('#F6EAD6'),tFoamC:hx('#F6EAD6'),amp:3,kick:0,ext:0,streamW:0,tStream:0,streamC:'#3A2316',vis:true,cubes:[],parts:[],blobs:[]};
+  const pos=[[80,0,-14],[132,1,10],[184,0,-6],[108,2,22],[160,3,-20],[206,2,8]];
+  for(let i=0;i<(o.ice||5);i++){const p=pos[i%pos.length],size=46-i%3*4;
+    const g=document.createElementNS(NS,'g');g.innerHTML=`<rect x="${-size/2}" y="${-size/2}" width="${size}" height="${size}" rx="9" fill="rgba(255,255,255,.34)" stroke="rgba(255,255,255,.85)" stroke-width="2"/><rect x="${-size/2+7}" y="${-size/2+6}" width="${size*.38}" height="5" rx="2.5" fill="rgba(255,255,255,.9)"/>`;
+    c.iceG.appendChild(g);c.cubes.push({g,x:p[0],row:p[1],rot:p[2],size,y:-120,vy:0,on:false,landed:false,ph:Math.random()*6});}
+  for(let i=0;i<7;i++){const e=document.createElementNS(NS,'ellipse');c.sw.appendChild(e);c.blobs.push({e,a:i*0.9,r:30+i*9,sp:.3+i*.05,rx:36+(i%3)*12,ry:14+(i%2)*8});}
+  c.drop=(i,delay=0)=>{const k=c.cubes[i];if(!k)return;setTimeout(()=>{k.on=true;k.landed=false;k.y=-80-Math.random()*60;k.vy=0},delay)};
+  c.dropAll=(stagger=160)=>c.cubes.forEach((k,i)=>c.drop(i,i*stagger));
+  c.lift=i=>{const k=c.cubes[i];k.on=false;k.y=-120;k.vy=0};
+  c.splash=(x,n=7)=>{if(c.level>=405)return;for(let i=0;i<n;i++){const e=document.createElementNS(NS,'circle');e.setAttribute('r',2+Math.random()*3);e.setAttribute('fill',rgb(mix(c.col,[255,255,255],.25)));c.spl.appendChild(e);c.parts.push({e,x,y:c.level,vx:(Math.random()-.5)*5,vy:-3-Math.random()*4,l:1})}};
+  if(o.dropped)c.cubes.forEach(k=>{k.on=true;k.landed=true;k.y=0});
+  cups.push(c);
+  const io=new IntersectionObserver(es=>es.forEach(e=>c.vis=e.isIntersecting),{rootMargin:'120px'});io.observe(host);
+  return c;
+}
+function waveD(lv,amp,t,ph){let d='';for(let x=0;x<=300;x+=12){const y=lv+Math.sin(x*.034+t*2.1+ph)*amp+Math.sin(x*.09-t*1.4)*amp*.35;d+=(x?' L':'M')+x+' '+y.toFixed(1)}return d}
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(2.5,(now-last)/16.67);last=now;const t=now/1000;
+  for(const c of cups){
+    if(!c.vis)continue;
+    c.level=lerp(c.level,c.tLevel,.12*dt);
+    c.col=mix(c.col,c.tCol,.08*dt);c.swc=mix(c.swc,c.tSwc,.08*dt);c.foamC=mix(c.foamC,c.tFoamC,.1*dt);
+    c.swA=lerp(c.swA,c.tSwA,.06*dt);c.foamH=lerp(c.foamH,c.tFoam,.1*dt);c.streamW=lerp(c.streamW,c.tStream,.2*dt);
+    c.kick*=Math.pow(.93,dt);c.ext*=Math.pow(.9,dt);
+    const amp=RM?1:(2.6+c.kick+c.ext),lv=c.level,empty=lv>=405;
+    const top=waveD(lv,empty?0:amp,t,0);
+    c.liq.setAttribute('d',top+' L300 440 L0 440 Z');c.liq.setAttribute('fill',rgb(c.col));c.liq.style.opacity=empty?0:1;
+    if(c.foamH>1&&!empty){const f2=waveD(lv,amp,t,0),bot=waveD(lv+c.foamH,amp*.6,t,.6).split(' L').reverse().join(' L').replace('M','');
+      c.foam.setAttribute('d',f2+' L'+bot+' Z');c.foam.setAttribute('fill',rgb(c.foamC));c.foam.style.opacity=1}else c.foam.style.opacity=0;
+    const depth=410-lv;
+    c.blobs.forEach((b,i)=>{const a=b.a+t*b.sp*(i%2?1:-1);b.e.setAttribute('cx',(150+Math.cos(a)*b.r*1.5).toFixed(1));
+      b.e.setAttribute('cy',(lv+depth*(.5+.32*Math.sin(a*1.3+i))).toFixed(1));
+      b.e.setAttribute('rx',b.rx);b.e.setAttribute('ry',b.ry);b.e.setAttribute('fill',rgb(c.swc));b.e.setAttribute('opacity',(empty?0:c.swA*(.55+.45*Math.sin(t*.8+i))).toFixed(2))});
+    if(c.streamW>.4){c.stream.setAttribute('x',(150-c.streamW/2+Math.sin(t*9)*1.2).toFixed(1));c.stream.setAttribute('width',c.streamW.toFixed(1));c.stream.setAttribute('y',-20);c.stream.setAttribute('height',Math.max(0,lv+30));c.stream.setAttribute('fill',c.streamC);c.kick=Math.max(c.kick,2.2)}else c.stream.setAttribute('width',0);
+    c.cubes.forEach((k,i)=>{
+      const stack=404-k.size/2-k.row*k.size*.82,float=lv-k.size*.12+(k.row*k.size*.55),rest=Math.min(stack,empty?stack:float);
+      if(k.on){if(!k.landed){k.vy+=.9*dt;k.y+=k.vy*dt;if(k.y>=rest){if(k.vy>4&&!RM){k.y=rest;k.vy*=-.28;c.kick=Math.min(14,c.kick+k.vy*1.2+3);c.splash(k.x,6)}else{k.y=rest;k.vy=0;k.landed=true}}}
+        else k.y=lerp(k.y,rest,.15*dt)+(empty||RM?0:Math.sin(t*1.6+k.ph)*.5);}
+      k.g.setAttribute('transform',`translate(${k.x} ${k.y.toFixed(1)}) rotate(${(k.rot+(k.on&&!empty?Math.sin(t+k.ph)*4:0)).toFixed(1)})`)});
+    for(let i=c.parts.length-1;i>=0;i--){const p=c.parts[i];p.vy+=.35*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=.03*dt;
+      if(p.l<=0||p.y>c.level+10){p.e.remove();c.parts.splice(i,1)}else{p.e.setAttribute('cx',p.x.toFixed(1));p.e.setAttribute('cy',p.y.toFixed(1));p.e.setAttribute('opacity',p.l.toFixed(2))}}
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- cups ---------- */
+const hero=Cup($('#heroCup'),{level:122,liquid:'#B07A4F',swirl:'#F5E8D3',swirlAmt:.9,ice:5,label:true});
+const pour=Cup($('#pourCup'),{level:412,liquid:'#3A2316',swirl:'#F5E8D3',swirlAmt:0,ice:5,label:true});
+const menuC=Cup($('#menuCup'),{level:118,liquid:'#A9B575',swirl:'#F5E8D3',swirlAmt:.6,ice:4,dropped:true,label:true});
+requestAnimationFrame(frame);
+const hc=$('#heroCup');const more=()=>{hero.cubes.forEach((k,i)=>hero.drop(i,i*110))};
+hc.addEventListener('click',more);hc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();more()}});
+
+/* ---------- loader ---------- */
+const go=()=>{$('#loader').classList.add('up');document.body.classList.remove('lock');document.body.classList.add('go');setTimeout(()=>hero.dropAll(200),450);setTimeout(()=>$('#loader').remove(),1400)};
+if(RM){go()}else{let done=false;const fin=()=>{if(!done){done=true;go()}};setTimeout(fin,2500);}
+
+/* ---------- menu data ---------- */
+const M={sig:[['Pistachio','#A9B575','#F3EAD0'],['Baklava','#C99A4B','#F5E2B8'],['Date','#8A5A3B','#EBD5BC'],['Cookie Butter','#B97A45','#F2DDBF'],['Teddy Graham','#C8955E','#F6E6C8'],['Butter Pecan','#B88452','#F3E1C4'],['Strawberry Shortcake','#D99AA0','#FBEAE6'],["S'mores",'#8F6146','#F7EEE4'],['Dulce de Leche','#B8773A','#F4DDB6'],['White Chocolate','#D9C2A0','#FFF7EA']],
+ mat:[['Matcha Blueberry','#93AC6A','#8C86C4'],['Matcha Strawberry','#93AC6A','#EE9AA4'],['Matcha Lavender','#93AC6A','#C2AEE0']],
+ ref:[['Blue Raspberry','#4E9FE0','#9FD0F6'],['Peach','#F2A26E','#FCD2B0']]};
+$$('.rows').forEach(r=>{const cat=r.dataset.cat;r.innerHTML=M[cat].map((m,i)=>`<button type="button" class="row" style="--sw:${m[1]}" data-c="${cat}" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${m[0]}</b></span><span class="sw"></span></button>`).join('')});
+const setFlavor=(cat,i)=>{const m=M[cat][i];menuC.tCol=hx(m[1]);menuC.tSwc=hx(m[2]);menuC.tSwA=cat==='ref'?.35:.75;menuC.kick=9;
+  $('#menuCap').textContent=m[0];$$('.row').forEach(r=>r.classList.toggle('sel',r.dataset.c===cat&&+r.dataset.i===i))};
+$$('.row').forEach(r=>{const f=()=>setFlavor(r.dataset.c,+r.dataset.i);r.addEventListener('click',f);r.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)f()})});
+setFlavor('sig',0);
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.tab));setFlavor(t.dataset.tab,0)}));
+
+/* ---------- marquee ---------- */
+const flav=['Pistachio','Baklava','Date','Cookie Butter','Teddy Graham','Butter Pecan','Strawberry Shortcake',"S'mores",'Dulce de Leche','Matcha Lavender','Blue Raspberry','Peach'];
+const one=`<div>${flav.map(f=>`<span>${f}</span><svg viewBox="0 0 40 56"><use href="#bean"/></svg>`).join('')}</div>`;
+const mq=$('#marq');mq.innerHTML=one+one;
+
+/* ---------- reveal + split ---------- */
+$$('[data-split]').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='wd';const i=document.createElement('span');i.textContent=w;o.appendChild(i);f.appendChild(o)});ch.replaceWith(f)}else walk(ch)})};walk(h);$$('.wd>span',h).forEach((s,i)=>s.style.transitionDelay=i*.07+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,[data-split]').forEach(el=>io.observe(el));
+
+/* ---------- scroll loop ---------- */
+const prog=$('#prog'),nav=$('#nav'),steps=$$('.step'),bars=$$('.step .bar i'),pourSec=$('#pour'),tag=$('#flavorTag'),cnt=$('#pourCount'),beans=$$('.bean'),big=$('#bigBadge');
+const PF=[['Pistachio','#A9B575','#E7EDCF'],['Cookie Butter','#B97A45','#F2DDBF'],['Strawberry Shortcake','#D99AA0','#FBE3E2'],['Baklava','#C99A4B','#F5E2B8'],['Dulce de Leche','#B8773A','#F4DDB6']];
+let lastY=scrollY,mx=0,offset=0,vel=0,pf=-1,ticking=false;
+const sub=(p,a,b)=>clamp((p-a)/(b-a));
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight,d=y-lastY;lastY=y;
+  prog.style.transform=`scaleX(${h>0?y/h:0})`;
+  nav.classList.toggle('solid',y>30);nav.classList.toggle('hide',d>6&&y>700&&!(document.activeElement&&nav.contains(document.activeElement)));if(d<-4)nav.classList.remove('hide');
+  vel=clamp(vel+Math.abs(d)*.08,0,8);hero.ext=Math.min(9,hero.ext+Math.abs(d)*.06);
+  beans.forEach(b=>b.style.transform=`translateY(${y*.12*(+b.dataset.p)}px) rotate(${y*.1*b.dataset.p}deg)`);
+  /* pour */
+  const r=pourSec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
+  const ph=[sub(p,.02,.24),sub(p,.26,.5),sub(p,.52,.74),sub(p,.76,.98)];
+  const idx=p<.25?0:p<.51?1:p<.75?2:3;
+  steps.forEach((s,i)=>s.classList.toggle('on',i===idx));bars.forEach((b,i)=>b.style.transform=`scaleX(${ph[i]})`);cnt.textContent='0'+(idx+1);
+  pour.cubes.forEach((k,i)=>{const th=.08+i*.17;if(ph[0]>th&&!k.on)pour.drop(i);if(ph[0]<th&&k.on)pour.lift(i)});
+  const esp=hx('#3A2316'),lat=hx('#B98A5E');
+  pour.tLevel=ph[1]<=0?412:lerp(392,232,ph[1]);if(ph[2]>0)pour.tLevel=lerp(232,128,ph[2]);
+  pour.tCol=mix(esp,lat,ph[2]);pour.tSwA=Math.sin(ph[2]*Math.PI)*.95+ph[2]*.25;
+  if(ph[1]>0&&ph[1]<.97&&idx===1){pour.tStream=14;pour.streamC='#2E1B10'}else if(ph[2]>0&&ph[2]<.97&&idx===2){pour.tStream=12;pour.streamC='#F3E6D2'}else pour.tStream=0;
+  pour.tFoam=ph[3]*30;
+  const fi=Math.min(PF.length-1,Math.floor(ph[3]*PF.length*.999));
+  if(idx===3){tag.classList.add('show');if(fi!==pf){pf=fi;tag.querySelector('span').textContent=PF[fi][0];tag.querySelector('i').style.background=PF[fi][1];pour.tFoamC=hx(PF[fi][2]);pour.tSwc=hx(PF[fi][1]);pour.tSwA=.7;pour.kick=6}}else{tag.classList.remove('show');pf=-1;pour.tFoamC=hx('#F6EAD6');if(idx<2)pour.tSwc=hx('#F5E8D3')}
+  if(idx===3)pour.tSwA=.6;
+  /* final badge */
+  const fr=big.getBoundingClientRect();big.style.transform=`rotate(${(fr.top-innerHeight/2)*-.15}deg)`;
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+(function mloop(){vel*=.94;offset-=(.6+vel*1.6)*(RM?0:1);const wdt=mq.firstElementChild.offsetWidth;if(wdt&&-offset>=wdt)offset+=wdt;mq.style.transform=`translateX(${offset}px) skewX(${-vel*.8}deg)`;requestAnimationFrame(mloop)})();
+
+/* hero tilt */
+const stage=$('#stage'),tilt=$('#tilt');
+if(matchMedia('(hover:hover)').matches&&!RM){stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`translate(${x*14}px,${y*10}px) rotate(${x*7}deg)`;hero.ext=Math.max(hero.ext,Math.abs(x)*5)});stage.addEventListener('mouseleave',()=>tilt.style.transform='')}
+
+/* drag scroller */
+const sc=$('#scroller');let down=false,sx=0,sl=0,moved=false;
+sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=sc.scrollLeft;sc.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;sc.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{if(down){down=false;sc.classList.remove('drag')}});
+sc.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+
+/* faq */
+$$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=!q.classList.contains('open');$$('.qa').forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});if(o){q.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+
+/* calendar */
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const today=new Date();today.setHours(0,0,0,0);let view=new Date(today.getFullYear(),today.getMonth(),1),sel=null;
+function cal(){const y=view.getFullYear(),m=view.getMonth();$('#calTitle').textContent=MN[m]+' '+y;
+  $('#calPrev').disabled=y===today.getFullYear()&&m===today.getMonth();
+  const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h='';for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),past=dt<today,isT=+dt===+today,isS=sel&&+dt===+sel;h+=`<button type="button" ${past?'disabled':''} class="${isT?'today ':''}${isS?'sel':''}" data-d="${d}" aria-label="${DN[dt.getDay()]} ${MN[m]} ${d}">${d}</button>`}
+  $('#days').innerHTML=h;$$('#days button:not(:disabled)').forEach(b=>b.addEventListener('click',()=>{sel=new Date(y,m,+b.dataset.d);const s=`${DN[sel.getDay()]}, ${MN[m]} ${sel.getDate()}, ${y}`;$('#f-date').value=s;$('#picked').innerHTML=`Your date: <b>${s}</b>`;$('#e-date').textContent='';cal()}))}
+$('#calPrev').onclick=()=>{view.setMonth(view.getMonth()-1);cal()};$('#calNext').onclick=()=>{view.setMonth(view.getMonth()+1);cal()};cal();
+
+/* chips + stepper */
+$$('[data-single]').forEach(g=>$$('.chip',g).forEach(c=>c.addEventListener('click',()=>{$$('.chip',g).forEach(x=>x.setAttribute('aria-pressed',x===c));$('#'+g.dataset.single).value=c.textContent})));
+$$('[data-multi]').forEach(g=>$$('.chip',g).forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');$('#'+g.dataset.multi).value=$$('.chip[aria-pressed=true]',g).map(x=>x.textContent).join(', ')})));
+let guests=50;const gs=v=>{guests=clamp(v,10,500);$('#gOut').textContent=guests>=500?'500+':guests;$('#f-guests').value=guests>=500?'500+':guests};
+$('#gMinus').onclick=()=>gs(guests-10);$('#gPlus').onclick=()=>gs(guests+10);
+
+/* form */
+const form=$('#bform');
+const bad=(id,msg)=>{const f=$('#'+id).closest('.fld');f.classList.toggle('bad',!!msg);$('.err',f).textContent=msg||''};
+form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+  const name=$('#f-name').value.trim(),email=$('#f-email').value.trim(),loc=$('#f-loc').value.trim();
+  bad('f-name',name?'':'Please add your name.');bad('f-email',/^\S+@\S+\.\S+$/.test(email)?'':'Please add a valid email.');bad('f-loc',loc?'':'Where is the event?');
+  if(!name||!/^\S+@\S+\.\S+$/.test(email)||!loc)ok=false;
+  if(!$('#f-date').value){$('#e-date').textContent='Please pick a date.';ok=false}
+  if(!ok){const f=form.querySelector('.bad,#e-date:not(:empty)');f&&f.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const btn=$('#sendBtn');btn.disabled=true;btn.firstChild.textContent='Sending ';
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+   .then(r=>{if(!r.ok)throw 0;$('#tName').textContent=name.split(' ')[0];form.style.display='none';$('#thanks').classList.add('on')})
+   .catch(()=>{$('#e-send').textContent='Something went wrong. Please try again, or send a message on Instagram.'})
+   .finally(()=>{btn.disabled=false;btn.firstChild.textContent='Send my request '})});
+$('#again').onclick=()=>{form.reset();sel=null;$('#f-date').value='';$('#picked').textContent='Pick your event date above.';$$('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('#f-type').value='';$('#f-drinks').value='';gs(50);cal();$('#thanks').classList.remove('on');form.style.display=''};
+})();
+</script>
+</body>
+</html>
