@@ -47,6 +47,7 @@ ul,ol{padding:0;list-style:none}
 .h2 .it{color:var(--rust)}
 .dark .h2 .it{color:var(--champ)}
 .lead{font-size:18px;color:var(--muted);max-width:520px}
+.h2+.lead{margin-top:26px}
 .dark{background:var(--deep);color:#EFE4D5}
 .dark .lead{color:#B9AA97}
 section{position:relative}
@@ -140,6 +141,7 @@ body.menu-open .mmenu a.ml:nth-child(2){transition-delay:.06s}body.menu-open .mm
 .tags span{font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(250,246,239,.6)}
 .vf{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#E9C995;box-shadow:0 40px 80px -40px rgba(43,31,23,.5),0 0 0 1px rgba(43,31,23,.08);transform:perspective(1200px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .9s var(--ease)}
 .vf .scene{position:absolute;inset:-4%;width:108%;height:108%;transform:translate(var(--px,0),var(--py,0)) scale(1.02);transition:transform 1.1s var(--ease)}
+.vf .scene{max-width:none}
 .vf .ui{position:absolute;inset:0;pointer-events:none;color:#FFF7E8}
 .vf .c{position:absolute;width:26px;height:26px;border:1.5px solid rgba(255,247,232,.9)}
 .vf .c.tl{top:18px;left:18px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
@@ -162,7 +164,7 @@ body.menu-open .mmenu a.ml:nth-child(2){transition-delay:.06s}body.menu-open .mm
 .vf-wrap{position:relative}
 .vf-wrap .badge{position:absolute;left:-34px;bottom:12%;width:118px;height:118px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(43,31,23,.4);z-index:2}
 .vf-wrap .badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
-.vf-wrap .badge text{font-family:var(--mono);font-size:8.6px;letter-spacing:.32em;fill:var(--ink);text-transform:uppercase}
+.vf-wrap .badge text{font-family:var(--mono);font-size:8px;letter-spacing:.1em;fill:var(--ink);text-transform:uppercase}
 .vf-wrap .badge .core{width:40px;height:40px;border-radius:50%;background:var(--rust);display:grid;place-items:center;color:var(--paper)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .vf-wrap .shutter{position:absolute;right:-12px;top:-14px;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12.5px;box-shadow:0 14px 30px -14px rgba(43,31,23,.6);transition:transform .5s var(--spring)}
@@ -220,6 +222,7 @@ html.js .vf-wrap[data-rv].in{clip-path:inset(-60px -60px -60px -60px round 0)}
 /* reel */
 .reel{background:var(--deep);color:#EFE4D5}
 .reel .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.reel .pin>.w,.reel .pin>.scroller{width:100%}
 .reel .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(26px,4vh,48px)}
 .reel .head .h2{font-size:clamp(40px,5.6vw,84px)}
 .reel .count{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--champ2);white-space:nowrap}
@@ -632,7 +635,7 @@ body.menu-open .nav .brand{color:#EFE4D5}body.menu-open .brand small{color:var(-
       </div>
       <button class="shutter" id="shutter" aria-label="Take a shot"><i></i>Take a shot</button>
       <div class="badge" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">Capturing every detail ✦ that matters ✦ </textPath></text></svg>
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ" textLength="284" lengthAdjust="spacing">Capturing every detail ✦ that matters ✦</textPath></text></svg>
         <div class="core"><svg width="18" height="18"><use href="#spark"/></svg></div>
       </div>
     </div>
@@ -1048,7 +1051,7 @@ svs.forEach(sv=>{const b=sv.querySelector('.row');b.addEventListener('click',()=
 if(FINE){let px=0,py=0,tx2=0,ty2=0,on=false;
   const list=$('#svcList');
   list.addEventListener('pointermove',e=>{tx2=e.clientX;ty2=e.clientY});
-  svs.forEach(sv=>{const row=sv.querySelector('.row');row.addEventListener('pointerenter',()=>{if(sv.classList.contains('open'))return;peek.innerHTML=`<div class="ph ${sv.dataset.g}"><svg class="art"><use href="#${sv.dataset.s}"/></svg></div>`;peek.style.setProperty('--rot',(Math.random()*8-4).toFixed(1)+'deg');peek.classList.add('on');on=true});row.addEventListener('pointerleave',()=>{peek.classList.remove('on');on=false});row.addEventListener('click',()=>peek.classList.remove('on'))});
+  svs.forEach(sv=>{const row=sv.querySelector('.row');row.addEventListener('pointerenter',e=>{if(sv.classList.contains('open'))return;if(!on){px=tx2=e.clientX;py=ty2=e.clientY}peek.innerHTML=`<div class="ph ${sv.dataset.g}"><svg class="art"><use href="#${sv.dataset.s}"/></svg></div>`;peek.style.setProperty('--rot',(Math.random()*8-4).toFixed(1)+'deg');peek.classList.add('on');on=true});row.addEventListener('pointerleave',()=>{peek.classList.remove('on');on=false});row.addEventListener('click',()=>peek.classList.remove('on'))});
   (function lp(){px+=(tx2-px)*.14;py+=(ty2-py)*.14;peek.style.left=Math.min(px+150,innerWidth-140)+'px';peek.style.top=py+'px';requestAnimationFrame(lp)})();
 }
 /* preselect from service links */
