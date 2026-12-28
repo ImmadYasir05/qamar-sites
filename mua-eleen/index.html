@@ -181,9 +181,9 @@ section{position:relative}
 .stage .ring{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(123,29,36,.14)}
 .stage svg.face{position:relative;height:100%;width:auto;max-width:100%}
 .ly{transition:opacity .3s linear}
-.stage .count{position:absolute;left:0;top:6%;font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--muted)}
+.stage .count{position:absolute;z-index:3;left:0;top:6%;font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--muted)}
 .stage .count b{font-weight:400;font-size:44px;font-style:italic;color:var(--ink);letter-spacing:0;margin-right:6px}
-.stage .tog{position:absolute;right:0;top:6%;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--grey);border:1px solid var(--line)}
+.stage .tog{position:absolute;z-index:3;right:0;top:6%;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--grey);border:1px solid var(--line)}
 .tog button{height:36px;padding:0 16px;border-radius:999px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);transition:background .4s,color .4s}
 .tog button.on{background:var(--ink);color:var(--porcelain)}
 .stage .rail{position:absolute;left:0;right:0;bottom:2%;display:flex;gap:6px;justify-content:center}
