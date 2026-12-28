@@ -64,10 +64,10 @@ section{position:relative}
 .ld-stick{width:80px;height:196px;overflow:visible}
 .ld-stick .bul{transform:translateY(64px);animation:rise 1.25s var(--ease2) .25s forwards}
 @keyframes rise{to{transform:none}}
-.ld-sw{width:min(300px,70vw);height:40px;overflow:visible}
+.ld-sw{width:min(260px,64vw);height:34px;overflow:visible;margin-top:-26px;opacity:.85}
 .ld-sw path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s var(--ease) 1.25s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.ld-word{font-family:var(--script);font-size:clamp(54px,9vw,82px);line-height:.8;margin-top:-34px;opacity:0;animation:fadeUp .9s var(--ease) 1.55s forwards}
+.ld-word{font-family:var(--script);font-size:clamp(54px,9vw,82px);line-height:.8;margin-top:4px;opacity:0;animation:fadeUp .9s var(--ease) 1.4s forwards}
 .ld-tag{color:#A59A91;opacity:0;animation:fadeUp .8s var(--ease) 1.85s forwards}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
@@ -460,8 +460,8 @@ footer .base{display:flex;justify-content:space-between;align-items:center;gap:2
       <rect x="-26" y="62" width="52" height="16" fill="url(#lg1)"/>
       <rect x="-26" y="76" width="52" height="62" rx="2" fill="url(#lk1)"/>
     </svg>
-    <svg class="ld-sw" viewBox="0 0 300 40" aria-hidden="true"><path d="M10 26 C70 10 150 30 210 16 C240 10 270 14 290 18" stroke="#9E2A32" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/></svg>
     <div class="ld-word">Mua.Eleen</div>
+    <svg class="ld-sw" viewBox="0 0 300 40" aria-hidden="true"><path d="M10 26 C70 10 150 30 210 16 C240 10 270 14 290 18" stroke="#9E2A32" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/></svg>
     <div class="ld-tag caps">Aldora Allure · Melvindale</div>
   </div>
 </div>
@@ -871,8 +871,8 @@ var face=
 /* hair behind */
 '<g class="hairg"><path d="M300 92 C186 92 132 186 136 300 C140 420 150 540 112 680 L112 760 L250 760 L238 600 C220 560 208 520 200 470 C186 400 182 340 184 290 C188 206 232 160 300 158 C368 160 412 206 416 290 C418 340 414 400 400 470 C392 520 380 560 362 600 L350 760 L488 760 L488 680 C450 540 460 420 464 300 C468 186 414 92 300 92Z" fill="url(#fHair)"/></g>'+
 /* neck, shoulders, top */
-'<path d="M252 496 C256 560 250 612 236 662 L364 662 C350 612 344 560 348 496Z" fill="url(#fNeck)"/>'+
-'<path d="M40 760 C66 690 170 664 240 650 L360 650 C430 664 534 690 560 760Z" fill="#DDB397"/>'+
+'<path d="M240 480 C246 548 240 600 226 650 L374 650 C360 600 354 548 360 480Z" fill="url(#fNeck)"/>'+
+'<path d="M40 760 C66 690 160 650 236 636 L364 636 C440 650 534 690 560 760Z" fill="#DDB397"/>'+
 '<path d="M40 760 C80 724 150 708 206 708 C262 724 338 724 394 708 C450 708 520 724 560 760Z" fill="#0E0C0B"/>'+
 '<path d="M206 708 C262 724 338 724 394 708" stroke="#C8A56A" stroke-width="1.4" fill="none" opacity=".7"/>'+
 /* face */
@@ -893,7 +893,7 @@ var face=
 /* eyes */
 sym('ey','<path d="'+EYE+'" fill="#F7F1EC"/><g clip-path="url(#eClip)"><circle cx="250" cy="326" r="14.5" fill="#3A2418"/><circle cx="250" cy="326" r="10" fill="#6A4630" opacity=".55"/><circle cx="250" cy="326" r="6" fill="#0E0806"/><circle cx="254.5" cy="321.5" r="2.6" fill="#fff"/><path d="M206 332 C224 314 268 310 292 328" stroke="#000" stroke-opacity=".22" stroke-width="7" fill="none"/></g><path d="M204 332 C224 310 268 306 294 328" stroke="#3A2A24" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M208 318 C230 298 268 296 292 314" stroke="#B88A72" stroke-width="1.2" fill="none" opacity=".55"/><path d="M210 336 C232 346 268 346 290 332" stroke="#B88A72" stroke-width="1" fill="none" opacity=".55"/>')+
 '<g class="ly" data-l="4">'+sym('es2','<path d="M210 328 C228 314 266 310 290 325 C266 319 234 319 210 328Z" fill="url(#fGold)" opacity=".7"/><path d="M294 328 C268 304 224 307 203 332 L180 314 C189 328 196 337 207 337 C228 313 266 310 294 328Z" fill="#120A08"/>')+'</g>'+
-'<g class="ly" data-l="5">'+sym('lh','<g stroke="#120A08" stroke-width="1.7" stroke-linecap="round" fill="none">'+lashes+'</g><g stroke="#120A08" stroke-width="1" stroke-linecap="round" fill="none" opacity=".7"><path d="M220 341 l-2 5"/><path d="M230 344 l-1 5"/><path d="M241 345 l0 5"/></g>')+'</g>'+
+'<g class="ly" data-l="5">'+sym('lh','<g stroke="#120A08" stroke-width="1.7" stroke-linecap="round" fill="none">'+lashes+'</g>')+'</g>'+
 /* nose */
 sym('ns','<path d="M282 416 C287 423 294 423 300 421" stroke="#A97A60" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M285 398 C279 406 277 412 281 416" stroke="#B98A70" stroke-width="1.3" fill="none" opacity=".6"/>')+
 /* lips */
