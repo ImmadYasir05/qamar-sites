@@ -622,7 +622,9 @@ form .lbl{font-family:var(--sans);letter-spacing:.28em}
 .final .logo{animation-duration:60s}
 
 @media (max-width:860px){
-  .hero.lux{display:block;min-height:0}
+  .hero.lux{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .hero.lux .w{order:1}.hero.lux .stage{order:2}.hero.lux .hero-foot{order:3}
+  .stage .table{-webkit-mask:none;mask:none}
   .hero.lux .w{padding-top:110px;padding-bottom:0}
   .hero.lux .copy{max-width:none}
   .hero.lux .lead{margin:26px 0 32px}
