@@ -526,17 +526,17 @@ body.menu .nav .wm{filter:none}
 @keyframes shaft{to{opacity:.55;transform:rotate(22deg) translateX(30px)}}
 .bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(closest-side,var(--c),rgba(0,0,0,0));filter:blur(6px);animation:drift var(--t) ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-30px,24px) scale(1.12)}}
-.stage .table{position:absolute;left:0;right:0;bottom:0;height:27%;background:linear-gradient(180deg,#2B1710 0%,#170C07 60%,#0E0704 100%);box-shadow:0 -1px 0 rgba(226,200,147,.18)}
+.stage .table{position:absolute;left:0;right:0;bottom:0;height:27%;-webkit-mask:linear-gradient(90deg,transparent 18%,#000 58%);mask:linear-gradient(90deg,transparent 18%,#000 58%);background:linear-gradient(180deg,#2B1710 0%,#170C07 60%,#0E0704 100%);box-shadow:0 -1px 0 rgba(226,200,147,.18)}
 .stage .table:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 72% 0%,rgba(255,214,160,.13),rgba(0,0,0,0));}
 .stage .lyr{position:absolute;will-change:transform;transition:transform 1.4s var(--ease)}
 .stage .lyr svg{width:100%;height:auto;overflow:visible}
 .l-cup{right:7vw;bottom:8%;width:min(46vw,700px)}
 .l-togo{right:39vw;bottom:19%;width:min(11vw,170px);filter:brightness(.62) blur(.6px)}
-.l-props{right:3vw;bottom:2%;width:min(19vw,290px)}
+.l-props{right:4vw;bottom:1%;width:min(17vw,260px)}
 .obj .steam path{stroke-dasharray:200;stroke-dashoffset:200;opacity:0;animation:wisp 5.5s ease-in-out infinite}
 .obj .steam path:nth-child(2){animation-delay:1.6s}.obj .steam path:nth-child(3){animation-delay:3.1s}
 @keyframes wisp{0%{stroke-dashoffset:200;opacity:0}35%{opacity:.5}100%{stroke-dashoffset:-200;opacity:0}}
-.seal{position:absolute;left:44%;top:16%;width:150px;height:150px;opacity:0;transition:opacity 1.6s var(--ease) 1.1s}
+.seal{position:absolute;right:7vw;top:15%;width:150px;height:150px;opacity:0;transition:opacity 1.6s var(--ease) 1.1s}
 .go .seal{opacity:1}
 .seal svg{width:100%;height:100%;animation:spin 40s linear infinite}
 .seal .core{position:absolute;inset:52px;border-radius:50%;background:#F4EDE2;-webkit-mask:var(--logo) center/cover;mask:var(--logo) center/cover;opacity:.0}
@@ -562,13 +562,15 @@ body.menu .nav .wm{filter:none}
 .rail-nav{display:flex;gap:10px}
 .rail-nav button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);transition:background .3s,color .3s}
 .rail-nav button:hover{background:var(--esp);color:var(--cream)}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,30vw,430px);gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:64px;padding:0 var(--gut);scrollbar-width:none}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,30vw,430px);gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:64px;padding:0;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rc{scroll-snap-align:start;background:#F1ECE5}
 .obj-wrap{aspect-ratio:1/1.02;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 42%,#FBF8F3,#E9E2D8);position:relative;overflow:hidden}
 .obj-wrap:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(61,36,21,.06))}
 .obj-wrap svg{width:62%;height:auto;max-height:84%;overflow:visible;transition:transform 1.2s var(--ease)}
-.obj-wrap [viewBox="0 0 600 520"]{width:80%}
+.obj-wrap [viewBox="0 0 600 520"]{width:90%}
+.rail{scroll-padding-inline:var(--gut)}
+.rc:first-child{margin-left:var(--gut)}.rc:last-child{margin-right:var(--gut)}
 .rc:hover .obj-wrap svg{transform:translateY(-8px) scale(1.03)}
 .rt{padding:26px 28px 32px}
 .rt .mono{color:var(--muted)}
@@ -1144,7 +1146,7 @@ $$('[data-scene]').forEach(el=>{el.style.backgroundImage=img(el.dataset.scene)})
 /* ---------- rendered objects: porcelain, glass, paper ---------- */
 const WM=getComputedStyle(document.body).getPropertyValue('--wm').trim().replace(/^url\(\s*['"]?/,'').replace(/['"]?\s*\)$/,'');
 const goldG=id=>`<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#7E5B2B"/><stop offset=".22" stop-color="#E9CF91"/><stop offset=".48" stop-color="#B18646"/><stop offset=".74" stop-color="#F4E1AC"/><stop offset="1" stop-color="#8A6631"/></linearGradient>`;
-const art=(c)=>{let s=`<path d="M0 -84C-30 -112 -74 -86 -50 -46L0 4L50 -46C74 -86 30 -112 0 -84Z"/>`;[[22,86],[50,72],[74,58],[94,44],[110,30]].forEach(([y,w])=>{s+=`<path d="M${-w} ${y}Q0 ${y+w*.62} ${w} ${y}Q0 ${y+w*.3} ${-w} ${y}Z"/>`});return `<g fill="${c}">${s}</g><path d="M0 -70V128" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`};
+const art=(c)=>{let s=`<path d="M0 -62C-18 -88 -58 -74 -40 -40L0 -6L40 -40C58 -74 18 -88 0 -62Z"/>`;[[8,92],[34,80],[58,66],[80,52],[98,38],[112,24]].forEach(([y,w])=>{s+=`<path d="M${-w} ${y}Q0 ${y+w*.95} ${w} ${y}Q0 ${y+w*.42} ${-w} ${y}Z"/>`});return `<g fill="${c}" opacity=".96">${s}</g><path d="M0 -56V132" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`};
 const OBJ={
 cup(p,kind='latte'){const sf={latte:['#C99466','#8E5C37','#5A3320'],matcha:['#B9C985','#90A553','#61762F'],espresso:['#B7794A','#7A4526','#3E2112']}[kind];
  return `<svg viewBox="0 0 600 520" class="obj"><defs>${goldG(p+'g')}
@@ -1162,7 +1164,7 @@ cup(p,kind='latte'){const sf={latte:['#C99466','#8E5C37','#5A3320'],matcha:['#B9
  <path d="M190 240C190 304 210 352 246 384" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".6" filter="url(#${p}t)"/>
  <path d="M168 300C190 360 236 394 300 398" stroke="url(#${p}g)" stroke-width="2.5" fill="none" opacity="0"/>
  <ellipse cx="300" cy="214" rx="154" ry="40" fill="#FBF8F2"/><ellipse cx="300" cy="216" rx="144" ry="34.5" fill="#E2D8CA"/><ellipse cx="300" cy="222" rx="138" ry="30" fill="url(#${p}c)"/>
- ${kind==='espresso'?`<g filter="url(#${p}t)" opacity=".5"><ellipse cx="270" cy="218" rx="40" ry="8" fill="#D9A273"/><ellipse cx="332" cy="226" rx="30" ry="6" fill="#D9A273"/></g>`:`<g transform="translate(300 223) scale(1 .22)">${art(kind==='matcha'?'#F3F1E2':'#F5EAD9')}</g>`}
+ ${kind==='espresso'?`<g filter="url(#${p}t)" opacity=".5"><ellipse cx="270" cy="218" rx="40" ry="8" fill="#D9A273"/><ellipse cx="332" cy="226" rx="30" ry="6" fill="#D9A273"/></g>`:`<g transform="translate(300 220) scale(.92 .25)">${art(kind==='matcha'?'#F3F1E2':'#F5EAD9')}</g>`}
  <ellipse cx="300" cy="214" rx="154" ry="40" fill="none" stroke="url(#${p}g)" stroke-width="3.2"/>
  <g class="steam" fill="none" stroke="#fff" stroke-linecap="round" filter="url(#${p}t)"><path d="M258 196C232 140 292 118 266 52" stroke-width="12"/><path d="M314 190C290 128 352 104 322 30" stroke-width="14"/><path d="M356 198C338 150 386 128 364 74" stroke-width="10"/></g></svg>`},
 glass(p,kind='iced'){const L=kind==='sig'?{top:'#F2DAD3',mid:'#FBF3EA',bot:'#A8324E',sw:'#C65C78'}:{top:'#5B3420',mid:'#F6EEE2',bot:'#E9DDCA',sw:'#7A4526'};
@@ -1197,8 +1199,8 @@ togo(p){return `<svg viewBox="0 0 320 560" class="obj"><defs>${goldG(p+'g')}
  <path d="M96 150L112 500" stroke="#fff" stroke-width="12" opacity=".5" filter="url(#${p}t)"/></g>
  <path d="M62 112H258L252 136H68Z" fill="url(#${p}l)"/><path d="M80 112C84 92 236 92 240 112Z" fill="url(#${p}l)"/><ellipse cx="160" cy="112" rx="98" ry="8" fill="#fff" opacity=".7"/><ellipse cx="196" cy="100" rx="14" ry="3.5" fill="#9E9488"/></svg>`}
 };
-const props=()=>{let b='';[[60,180,-20],[110,196,30],[170,184,10],[34,206,60],[214,200,-40],[140,214,80],[250,190,20]].forEach(([x,y,r])=>{b+=`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="15" ry="10" fill="url(#bn)"/><path d="M${x-12} ${y}C${x-4} ${y-4} ${x+4} ${y+4} ${x+12} ${y}" stroke="#1D0F08" stroke-width="2" fill="none"/><ellipse cx="${x-4}" cy="${y-4}" rx="5" ry="2" fill="#fff" opacity=".18"/></g>`});
- seed(44);return `<svg viewBox="0 0 320 240" class="obj"><defs><radialGradient id="bn" cx=".4" cy=".35"><stop offset="0" stop-color="#7A4526"/><stop offset="1" stop-color="#2E180C"/></radialGradient>${roseDefs}<filter id="pf"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse cx="150" cy="214" rx="140" ry="16" fill="#000" opacity=".45" filter="url(#pf)"/>${leaf(70,110,-30,1.6)}${leaf(120,90,40,1.4)}${leaf(40,140,10,1.3)}${rose(90,120,1.8,'B')}${rose(150,128,1.3,'P')}${b}</svg>`};
+const props=()=>{let b='';[[60,180,-20],[110,196,30],[170,184,10],[34,206,60],[214,200,-40],[140,214,80],[250,190,20],[88,206,-60],[196,214,50],[282,206,-10],[128,174,70]].forEach(([x,y,r])=>{b+=`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="15" ry="10" fill="url(#bn)"/><path d="M${x-12} ${y}C${x-4} ${y-4} ${x+4} ${y+4} ${x+12} ${y}" stroke="#1D0F08" stroke-width="2" fill="none"/><ellipse cx="${x-4}" cy="${y-4}" rx="5" ry="2" fill="#fff" opacity=".18"/></g>`});
+ seed(44);return `<svg viewBox="0 0 320 240" class="obj"><defs><radialGradient id="bn" cx=".4" cy=".35"><stop offset="0" stop-color="#7A4526"/><stop offset="1" stop-color="#2E180C"/></radialGradient>${roseDefs}<filter id="pf"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse cx="150" cy="214" rx="140" ry="16" fill="#000" opacity=".45" filter="url(#pf)"/>${b}</svg>`};
 const putObj=(el,k,i)=>{const p='o'+i+k;el.innerHTML=k==='latte'?OBJ.cup(p,'latte'):k==='matcha'?OBJ.cup(p,'matcha'):k==='espresso'?OBJ.cup(p,'espresso'):k==='iced'?OBJ.glass(p,'iced'):k==='sig'?OBJ.glass(p,'sig'):OBJ.togo(p)};
 $$('[data-obj]').forEach((el,i)=>putObj(el,el.dataset.obj,i));
 $('.l-cup').innerHTML=OBJ.cup('hc','latte');$('.l-togo').innerHTML=OBJ.togo('ht');$('.l-props').innerHTML=props();
