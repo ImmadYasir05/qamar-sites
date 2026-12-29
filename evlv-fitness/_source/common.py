@@ -113,6 +113,7 @@ def nav(P, active):
 
 def final_cta(P, title_lines=('Your next chapter', 'starts here.'), copy="Wherever you\u2019re starting from, take the first step towards a stronger, more confident you.", btn='Find your coaching programme', href='start/'):
     t = ''.join(f'<span class="reveal-mask"><span>{l}</span></span>' for l in title_lines)
+    sec = f'<a class="btn btn-ghost" href="{P}start/">Start your journey</a>' if href.startswith('book/') else f'<a class="btn btn-ghost" href="{P}book/">Book a consultation</a>'
     return f'''<section class="section final-cta" aria-labelledby="fc-title">
   <div class="fc-bg" aria-hidden="true"></div>
   <div class="wrap">
@@ -120,7 +121,7 @@ def final_cta(P, title_lines=('Your next chapter', 'starts here.'), copy="Wherev
     <h2 id="fc-title" class="display-xxl reveal" style="margin-top:28px">{t}</h2>
     <div class="fc-foot">
       <p class="lede reveal d1" style="color:rgba(245,244,242,.86)">{copy}</p>
-      <div class="btn-row reveal d2"><a class="btn btn-light" href="{P}{href}">{btn} {ARROW}</a><a class="btn btn-ghost" href="{P}book/">Book a consultation</a></div>
+      <div class="btn-row reveal d2"><a class="btn btn-light" href="{P}{href}">{btn} {ARROW}</a>{sec}</div>
     </div>
   </div>
 </section>'''

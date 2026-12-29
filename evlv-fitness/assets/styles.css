@@ -808,3 +808,5 @@ body.leaving main,body.leaving .footer{opacity:0;transition:opacity .3s var(--ea
 [tabindex="-1"]:focus{outline:none}
 .app-side,.kanban,.scroll-x,.table-scroll,.mobile-menu{scrollbar-width:thin;scrollbar-color:rgba(245,244,242,.18) transparent}
 html{scrollbar-color:rgba(245,244,242,.22) var(--obsidian)}
+.package .price .small{font-family:var(--body);font-weight:400;letter-spacing:0;font-size:15px;color:var(--grey-2)}
+.mode-production .ph .ph-cap{display:none}
