@@ -456,6 +456,10 @@ footer .bot{display:flex;justify-content:space-between;align-items:center;gap:20
   .mcap .caps{color:var(--lime2);font-size:10px}
   .mcap p{color:#A3A99D;font-size:14px;margin-top:6px}
   .menu .grid,.builder .grid,.labels .grid,.cart .grid,.book .grid,.faq .grid{grid-template-columns:1fr}
+  .menu .grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .menu .grid>div:first-child{display:contents}
+  .menu .showcup{order:1;margin:26px 0 6px;position:sticky;top:70px;z-index:2;aspect-ratio:auto;height:min(52svh,420px)}
+  .menu .dlist{order:2}.menu .fnote{order:3}
   .showcup .ttl{left:20px;top:18px}
   .showcup .pg{right:18px;top:18px}
   .drow{grid-template-columns:34px 1fr auto}
