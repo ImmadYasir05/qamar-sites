@@ -353,7 +353,7 @@ footer .totop:hover i{background:var(--gold2);color:var(--ink)}
   .hero{align-items:flex-end}
   .hero .w{padding-bottom:110px}
   .hero h1{font-size:clamp(50px,13.5vw,72px)}
-  .hero-shade{background:linear-gradient(180deg,rgba(9,8,7,.5) 0%,rgba(9,8,7,0) 20%,rgba(9,8,7,.15) 45%,rgba(9,8,7,.86) 72%,rgba(9,8,7,.96) 100%)}
+  .hero-shade{background:linear-gradient(180deg,rgba(9,8,7,.45) 0%,rgba(9,8,7,0) 16%,rgba(9,8,7,0) 34%,rgba(9,8,7,.82) 52%,rgba(9,8,7,.96) 100%)}
   .badge{display:none}
   .playbtn{top:92px}
   .strip{bottom:20px;gap:10px;font-size:9px}
@@ -637,7 +637,7 @@ function sequin(id,x,y,w,h,opt){
   '<clipPath id="'+id+'c"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath>'+
   '<filter id="'+id+'n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="'+(1.6/sz).toFixed(3)+'" numOctaves="2" seed="'+(opt.seed||7)+'"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  5 0 0 0 -3.1"/></filter>'+
   '<filter id="'+id+'m" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="'+(.9/sz).toFixed(3)+'" numOctaves="1" seed="'+((opt.seed||7)+5)+'"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .07  0 0 0 0 .02  2.6 0 0 0 -1.25"/></filter></defs>';
-  var s='<g clip-path="url(#'+id+'c)"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#'+id+'p)"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" filter="url(#'+id+'n)" opacity=".85"/>';
+  var s='<g clip-path="url(#'+id+'c)"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#'+id+'p)"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" filter="url(#'+id+'n)" opacity=".6"/>';
   /* soft vertical folds */
   for(var i=0;i<Math.ceil(w/90);i++){s+='<rect x="'+(x+i*90+40)+'" y="'+y+'" width="40" height="'+h+'" fill="#000" opacity=".16"/><rect x="'+(x+i*90+12)+'" y="'+y+'" width="18" height="'+h+'" fill="#FFF4D6" opacity=".06"/>'}
   s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#'+id+'s)"/>';
@@ -761,7 +761,7 @@ $('#marq').innerHTML=one+one;
   '<g transform="translate(830 128) scale(.88)">'+booth('hb1',{reflect:refl})+'</g>'+
   '<g mask="url(#hrmask)" opacity=".5"><g transform="translate(830 1383) scale(.88 -.88)">'+booth('hb2',{reflect:refl,screen:''})+'</g></g>';
   $('#heroSvg').innerHTML=s;
-  function frame(){$('#heroSvg').setAttribute('viewBox',MOB.matches?'532 40 860 980':'0 0 1440 900')}
+  function frame(){$('#heroSvg').setAttribute('viewBox',MOB.matches?'522 65 881 1585':'0 0 1440 900')}
   frame();MOB.addEventListener?MOB.addEventListener('change',frame):MOB.addListener(frame);
   var hero=$('#hero'),pb=$('#playBtn');
   pb.addEventListener('click',function(){var p=hero.classList.toggle('paused');pb.setAttribute('aria-label',p?'Play the motion':'Pause the motion');$('#playIco').innerHTML=p?'<path d="M2 1 L11 6 L2 11Z" fill="currentColor"/>':'<rect x="2" y="1" width="2.6" height="10" fill="currentColor"/><rect x="7.4" y="1" width="2.6" height="10" fill="currentColor"/>'});
