@@ -1007,7 +1007,7 @@ function drawPour(p,t){
   // shaker
   var inK=ez(seg(p,.16,.24)),outK=ez(seg(p,.56,.64)),tilt=ez(seg(p,.22,.28))*(1-ez(seg(p,.54,.6)));
   var sx=300-(1-inK)*0+outK*260, sy=-260+inK*430-outK*500;
-  var ang=-tilt*62;
+  var ang=180+tilt*118;
   P.pShaker.setAttribute('transform','translate('+(250+outK*220).toFixed(1)+' '+sy.toFixed(1)+') rotate('+ang.toFixed(1)+')');
   // level
   var lv=ez(seg(p,.26,.56))*.86,yl=380-lv*312,w=hw(yl);
