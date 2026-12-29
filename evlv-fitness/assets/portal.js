@@ -25,7 +25,7 @@
   var defaults = {
     name: 'Demo client',
     done: { 0: true, 1: true },
-    week: [true, false, true, false, false, false, false],
+    week: (function () { var d = (new Date().getDay() + 6) % 7; return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return i < d && i % 2 === 0; }); })(),
     habits: { 'Train as planned': [1, 0, 1, 0, 0, 0, 0], 'Drink water': [1, 1, 1, 0, 0, 0, 0], 'Walk 20 minutes': [1, 0, 1, 1, 0, 0, 0] },
     checkins: [{ date: fmt(today(-7)), energy: 4, recovery: 3, sessions: 3, wins: 'Finished every session this week.', challenges: 'Busy Thursday.', reply: 'Great consistency. Next week we add a little load to the squat.' }],
     prefs: { email: true, sms: false, reminders: true, photos: false }

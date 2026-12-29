@@ -805,3 +805,6 @@ body.leaving main,body.leaving .footer{opacity:0;transition:opacity .3s var(--ea
 .apply-page .apply-nav{position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(8,8,10,0),var(--obsidian) 22%);margin-top:24px}
 .apply-page .preview-bar{top:calc(var(--nav-h) + 26px);bottom:auto}
 .preview-bar [data-pb-close]{font-size:18px;line-height:1}
+[tabindex="-1"]:focus{outline:none}
+.app-side,.kanban,.scroll-x,.table-scroll,.mobile-menu{scrollbar-width:thin;scrollbar-color:rgba(245,244,242,.18) transparent}
+html{scrollbar-color:rgba(245,244,242,.22) var(--obsidian)}
