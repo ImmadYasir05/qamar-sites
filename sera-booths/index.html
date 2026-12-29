@@ -177,8 +177,8 @@ section{position:relative}
 .steps li.cur p{max-height:80px}
 .stage{position:relative;height:calc(100vh - 140px);height:calc(100svh - 140px);max-height:820px;display:grid;place-items:center}
 .stage svg{width:100%;height:100%}
-.stage .counter{position:absolute;right:0;top:4%;font-family:var(--serif);font-style:italic;font-size:15px;color:#A99E90;letter-spacing:.06em}
-.stage .counter b{font-size:44px;font-weight:300;color:var(--gold2);font-style:normal;margin-right:6px}
+.stage .counter{position:absolute;right:3%;top:5%;padding:6px 16px 6px 14px;border-radius:999px;background:rgba(15,14,13,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--serif);font-style:italic;font-size:15px;color:#A99E90;letter-spacing:.06em}
+.stage .counter b{font-size:30px;font-weight:300;color:var(--gold2);font-style:normal;margin-right:6px}
 .mcap{display:none}
 
 /* setting */
@@ -289,7 +289,7 @@ section{position:relative}
 .chip{height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(244,238,228,.2);font-size:14px;transition:all .35s var(--ease)}
 .chip:hover{border-color:rgba(230,210,162,.6)}
 .chip.on{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
-.stepper{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(244,238,228,.2);border-radius:999px;padding:4px}
+.stepper{justify-self:start;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(244,238,228,.2);border-radius:999px;padding:4px}
 .stepper button{width:40px;height:40px;border-radius:50%;font-size:20px;transition:background .3s}
 .stepper button:hover{background:rgba(255,255,255,.08)}
 .stepper output{min-width:92px;text-align:center;font-family:var(--serif);font-size:22px}
@@ -430,10 +430,6 @@ footer .totop:hover i{background:var(--gold2);color:var(--ink)}
       <a href="#moment" class="pill line">See the booth</a>
     </div>
   </div>
-  <div class="badge fade" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><defs><path id="bc" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0"/></defs><text font-family="Jost,sans-serif" font-size="13" letter-spacing="6.4" fill="#E6D2A2"><textPath href="#bc">SERA BOOTHS ✦ SYDNEY ✦ LUXURY PHOTO BOOTH ✦ </textPath></text></svg>
-    <span class="core">S</span>
-  </div>
   <div class="strip"><span>Mirror booth</span><b>✦</b><span>Gold sequin</span><b>✦</b><span>Ivory drapes</span><b>✦</b><span>Guest books</span></div>
 </section>
 
@@ -447,7 +443,7 @@ footer .totop:hover i{background:var(--gold2);color:var(--ink)}
   </div>
 </section>
 
-<section class="moment" id="moment" aria-label="How a photo strip is made">
+<section class="moment dark" id="moment" aria-label="How a photo strip is made">
   <div class="stick">
     <div class="txt">
       <div class="eyebrow caps"><i></i>The moment</div>
@@ -519,7 +515,7 @@ footer .totop:hover i{background:var(--gold2);color:var(--ink)}
 <section class="sec kind" id="reviews">
   <div class="w">
     <div class="eyebrow caps rv"><i></i>Kind words</div>
-    <h2 class="h2 rv">From our <span class="it">couples.</span></h2>
+    <h2 class="h2 rv">Loved by our <span class="it">clients.</span></h2>
     <div class="cards">
       <figure class="kcard rv"><blockquote class="q">[CLIENT REVIEW]</blockquote><figcaption class="who caps">[NAME] · [EVENT]</figcaption></figure>
       <figure class="kcard rv d1"><blockquote class="q">[CLIENT REVIEW]</blockquote><figcaption class="who caps">[NAME] · [EVENT]</figcaption></figure>
@@ -625,7 +621,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* ================= art library ================= */
 function rnd(seed){var s=seed||1;return function(){s=(s*9301+49297)%233280;return s/233280}}
-function star(x,y,s,d,cls){return '<path class="'+(cls||'fleck')+'" style="animation-delay:'+d+'s" d="M'+x+' '+(y-s)+' L'+(x+s*.2)+' '+(y-s*.2)+' L'+(x+s)+' '+y+' L'+(x+s*.2)+' '+(y+s*.2)+' L'+x+' '+(y+s)+' L'+(x-s*.2)+' '+(y+s*.2)+' L'+(x-s)+' '+y+' L'+(x-s*.2)+' '+(y-s*.2)+'Z" fill="#FFF6DE"/>'}
+function star(x,y,s,d,cls){x=+x;y=+y;s=+s;return '<path class="'+(cls||'fleck')+'" style="animation-delay:'+d+'s" d="M'+x+' '+(y-s)+' L'+(x+s*.2)+' '+(y-s*.2)+' L'+(x+s)+' '+y+' L'+(x+s*.2)+' '+(y+s*.2)+' L'+x+' '+(y+s)+' L'+(x-s*.2)+' '+(y+s*.2)+' L'+(x-s)+' '+y+' L'+(x-s*.2)+' '+(y-s*.2)+'Z" fill="#FFF6DE"/>'}
 /* gold sequin wall: pattern + light sweep + twinkles */
 function sequin(id,x,y,w,h,opt){
   opt=opt||{};var r=rnd(opt.seed||7),sz=opt.size||14;
@@ -634,10 +630,12 @@ function sequin(id,x,y,w,h,opt){
   '<pattern id="'+id+'p" width="'+sz+'" height="'+sz+'" patternUnits="userSpaceOnUse"><rect width="'+sz+'" height="'+sz+'" fill="#5A4119"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+(sz*.46)+'" fill="url(#'+id+'a)"/><circle cx="0" cy="0" r="'+(sz*.46)+'" fill="url(#'+id+'b)"/><circle cx="'+sz+'" cy="0" r="'+(sz*.46)+'" fill="url(#'+id+'b)"/><circle cx="0" cy="'+sz+'" r="'+(sz*.46)+'" fill="url(#'+id+'b)"/><circle cx="'+sz+'" cy="'+sz+'" r="'+(sz*.46)+'" fill="url(#'+id+'b)"/></pattern>'+
   '<radialGradient id="'+id+'s" cx="'+(opt.cx||.5)+'" cy="'+(opt.cy||.42)+'" r=".7"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".42"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>'+
   '<linearGradient id="'+id+'w" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6DC" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
-  '<clipPath id="'+id+'c"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath></defs>';
-  var s='<g clip-path="url(#'+id+'c)"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#'+id+'p)"/>';
+  '<clipPath id="'+id+'c"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath>'+
+  '<filter id="'+id+'n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="'+(1.6/sz).toFixed(3)+'" numOctaves="2" seed="'+(opt.seed||7)+'"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .8  3.4 0 0 0 -2.05"/></filter>'+
+  '<filter id="'+id+'m" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="'+(.9/sz).toFixed(3)+'" numOctaves="1" seed="'+((opt.seed||7)+5)+'"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .07  0 0 0 0 .02  2.6 0 0 0 -1.25"/></filter></defs>';
+  var s='<g clip-path="url(#'+id+'c)"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#'+id+'p)"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" filter="url(#'+id+'m)" opacity=".8"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" filter="url(#'+id+'n)" opacity=".85"/>';
   /* soft vertical folds */
-  for(var i=0;i<Math.ceil(w/90);i++){s+='<rect x="'+(x+i*90+40)+'" y="'+y+'" width="34" height="'+h+'" fill="#000" opacity=".13"/>'}
+  for(var i=0;i<Math.ceil(w/90);i++){s+='<rect x="'+(x+i*90+40)+'" y="'+y+'" width="40" height="'+h+'" fill="#000" opacity=".16"/><rect x="'+(x+i*90+12)+'" y="'+y+'" width="18" height="'+h+'" fill="#FFF4D6" opacity=".06"/>'}
   s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#'+id+'s)"/>';
   if(!opt.still)s+='<g class="sweep"><rect x="'+(x+w/2-110)+'" y="'+(y-60)+'" width="220" height="'+(h+120)+'" fill="url(#'+id+'w)" transform="rotate(14 '+(x+w/2)+' '+(y+h/2)+')"/></g>';
   var n=opt.stars||26;for(var k=0;k<n;k++){s+=star((x+r()*w).toFixed(1),(y+r()*h).toFixed(1),(2+r()*5).toFixed(1),(r()*3.2).toFixed(2))}
@@ -684,7 +682,7 @@ function booth(id,o){
   '<rect class="led" x="40" y="60" width="220" height="500" rx="18" fill="none" stroke="#FFF4DE" stroke-width="7" filter="url(#'+id+'gw)"/>'+
   '<rect x="40" y="60" width="220" height="500" rx="18" fill="none" stroke="#FFF8EC" stroke-width="2.5"/>'+
   '<rect x="44" y="64" width="212" height="492" rx="14" fill="url(#'+id+'gl)"/>'+
-  '<g clip-path="url(#'+id+'mc)">'+(o.reflect||'')+'<g id="'+id+'scr">'+(o.screen!==undefined?o.screen:'<text class="pose" x="150" y="300" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="62" fill="#FFF1D6">Strike a pose</text><text x="150" y="340" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" letter-spacing="4" fill="#E6D2A2" opacity=".8">TOUCH TO START</text>')+'</g>'+
+  '<g clip-path="url(#'+id+'mc)">'+(o.reflect||'')+'<g id="'+id+'scr">'+(o.screen!==undefined?o.screen:'<text class="pose" x="150" y="300" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="46" fill="#FFF1D6">Strike a pose</text><text x="150" y="336" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" letter-spacing="4" fill="#E6D2A2" opacity=".8">TOUCH TO START</text>')+'</g>'+
   '<path d="M44 64 L150 64 L44 260Z" fill="url(#'+id+'rf)"/><path d="M200 64 L256 64 L256 120 L80 556 L44 556 L44 500Z" fill="#fff" opacity=".035"/></g>'+
   '<rect x="98" y="588" width="104" height="8" rx="4" fill="#0C0B0A"/><rect x="98" y="588" width="104" height="2" rx="1" fill="#000" opacity=".5"/>'+
   '<text x="150" y="626" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="30" fill="#A88A52">Sera</text>';
@@ -750,7 +748,7 @@ $('#marq').innerHTML=one+one;
   '<filter id="hb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>'+
   '<rect width="1440" height="900" fill="url(#hbg)"/>'+
   '<g class="bokeh" filter="url(#hb)">'+bok+'</g>'+
-  sequin('hs',640,96,760,670,{seed:5,size:13,stars:40,cx:.42,cy:.4})+
+  sequin('hs',640,96,760,670,{seed:5,size:8,stars:40,cx:.42,cy:.4})+
   '<rect x="630" y="86" width="780" height="12" rx="6" fill="url(#hpole)"/><rect x="634" y="86" width="8" height="684" rx="4" fill="url(#hpole)"/><rect x="1398" y="86" width="8" height="684" rx="4" fill="url(#hpole)"/>'+
   '<rect x="0" y="760" width="1440" height="140" fill="url(#hfl)"/>'+
   '<rect x="0" y="759" width="1440" height="1.5" fill="#E6D2A2" opacity=".18"/>'+
@@ -785,13 +783,15 @@ var STEPS=[
 ];
 $('#steps').innerHTML=STEPS.map(function(s,i){return '<li><span class="n">0'+(i+1)+'</span><b>'+s[0]+'</b><p>'+s[1]+'</p></li>'}).join('');
 (function(){
-  var scr='<g id="mPose"><text class="pose" x="150" y="290" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="62" fill="#FFF1D6">Strike a pose</text><text x="150" y="330" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" letter-spacing="4" fill="#E6D2A2" opacity=".8">TOUCH TO START</text></g>'+
+  var scr='<g id="mPose"><text class="pose" x="150" y="290" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="46" fill="#FFF1D6">Strike a pose</text><text x="150" y="326" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" letter-spacing="4" fill="#E6D2A2" opacity=".8">TOUCH TO START</text></g>'+
     '<text id="mCount" x="150" y="350" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="300" font-size="200" fill="#FFF1D6" opacity="0">3</text>'+
+    '<text id="mDone" x="150" y="300" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="54" fill="#FFF1D6" opacity="0">Beautiful.</text>'+
     '<g id="mShot" opacity="0"><g transform="translate(60 210) scale(1.5)" id="mShotIn"></g><text id="mShotN" x="150" y="400" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" letter-spacing="4" fill="#E6D2A2">1 / 4</text></g>';
   var s='<defs><radialGradient id="mfl" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#FFF8EA" stop-opacity=".7"/><stop offset="1" stop-color="#FFF8EA" stop-opacity="0"/></radialGradient><clipPath id="mslot"><rect x="0" y="0" width="900" height="2000"/></clipPath>'+
-    '<linearGradient id="mtb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F0E6"/><stop offset="1" stop-color="#DCD0BC"/></linearGradient></defs>'+
-    sequin('ms',0,0,900,690,{seed:3,size:15,stars:34,cy:.36})+
-    '<rect x="0" y="690" width="900" height="130" fill="#0D0C0B"/><rect x="0" y="689" width="900" height="1.5" fill="#E6D2A2" opacity=".2"/>'+
+    '<linearGradient id="mtb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F0E6"/><stop offset="1" stop-color="#DCD0BC"/></linearGradient>'+
+    '<clipPath id="mcard"><rect x="0" y="0" width="900" height="820" rx="34"/></clipPath><radialGradient id="mvg" cx=".45" cy=".45" r=".75"><stop offset=".55" stop-color="#0F0E0D" stop-opacity="0"/><stop offset="1" stop-color="#0F0E0D" stop-opacity=".7"/></radialGradient></defs><g clip-path="url(#mcard)">'+
+    sequin('ms',0,0,900,690,{seed:3,size:9,stars:34,cy:.36})+
+    '<rect x="0" y="690" width="900" height="400" fill="#1C1916"/><rect x="0" y="689" width="900" height="1.5" fill="#E6D2A2" opacity=".2"/>'+
     /* table + book */
     '<g transform="translate(540 560)"><path d="M0 130 L330 130 L346 260 L-16 260Z" fill="url(#mtb)"/><rect x="0" y="118" width="330" height="14" fill="#F6F0E6"/>'+
     '<g transform="translate(-6 -10) scale(.95)">'+guestBook('mgb')+'</g>'+bouquet(14,128,.5,null,4)+'</g>'+
@@ -800,10 +800,11 @@ $('#steps').innerHTML=STEPS.map(function(s,i){return '<li><span class="n">0'+(i+
       '<g id="mClip" clip-path="url(#mStripClip)"><g id="mStrip" style="transform:translate(110px,596px) translateY(-300px)"><g transform="scale(1)">'+stripSvg('ms1',0)+'</g></g></g></g>'+
     '<defs><clipPath id="mStripClip"><rect x="60" y="592" width="400" height="700"/></clipPath></defs>'+
     '<g id="mSpk" opacity="0">'+star(700,640,9,0)+star(820,612,7,.5)+star(746,600,5,1)+'</g>'+
+    '<rect x="0" y="0" width="900" height="1100" fill="url(#mvg)" pointer-events="none"/></g>'+
     '<rect id="mFlash" x="-200" y="-200" width="1300" height="1220" fill="url(#mfl)" opacity="0" pointer-events="none"/>';
   $('#mSvg').innerHTML=s;
 })();
-var mSec=$('#moment'),mStrip=document.getElementById('mStrip'),mClip=document.getElementById('mClip'),mPose=document.getElementById('mPose'),mCount=document.getElementById('mCount'),mShot=document.getElementById('mShot'),mShotIn=document.getElementById('mShotIn'),mShotN=document.getElementById('mShotN'),mFlash=document.getElementById('mFlash'),mLove=document.getElementById('mLove'),mSpk=document.getElementById('mSpk');
+var mDone=document.getElementById('mDone'),mSec=$('#moment'),mStrip=document.getElementById('mStrip'),mClip=document.getElementById('mClip'),mPose=document.getElementById('mPose'),mCount=document.getElementById('mCount'),mShot=document.getElementById('mShot'),mShotIn=document.getElementById('mShotIn'),mShotN=document.getElementById('mShotN'),mFlash=document.getElementById('mFlash'),mLove=document.getElementById('mLove'),mSpk=document.getElementById('mSpk');
 var devs=$$('#mStrip .dev'),stepLis=$$('#steps li'),lastShot=-1,lastStep=-1;
 function cl(x){return Math.max(0,Math.min(1,x))}
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
@@ -818,14 +819,14 @@ function moment(p){
   mFlash.setAttribute('opacity',(fl*.92).toFixed(3));
   if(shot!==lastShot){lastShot=shot;if(shot>=0){mShotIn.innerHTML=frameScene('msh'+shot,shot);mShotN.textContent=(shot+1)+' / 4'}}
   mShot.setAttribute('opacity',shot>=0&&p<.46?1:0);
-  if(p>=.46&&p<.62){mCount.textContent='';}
+  mDone.setAttribute('opacity',p>=.46?1:0);
   /* print */
   var pr=ease(cl((p-.44)/.24));
   var land=ease(cl((p-.72)/.18));
   if(land>0){mClip.removeAttribute('clip-path')}else{mClip.setAttribute('clip-path','url(#mStripClip)')}
-  var y0=-300+pr*300;
+  var L=300*.78,y0=-L+pr*L;
   /* landing target in booth-local units: book page sits near (708,610) in stage, booth group is at 110,40 scale .92 */
-  var tx=110+land*((704-110)/.92-110),ty=596+y0+land*((702-40)/.92-596),rot=land*-84,sc=1-land*.5;
+  var tx=118.8+land*((704-110)/.92-118.8),ty=596+y0+land*((702-40)/.92-596),rot=land*-84,sc=.78-land*.28;
   mStrip.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
   devs.forEach(function(g,k){var t=cl((p-(.5+k*.04))/.1);g.style.opacity=t.toFixed(2);g.style.filter='sepia('+(1-t).toFixed(2)+') brightness('+(1.5-t*.5).toFixed(2)+')'});
   mLove.setAttribute('opacity',cl((p-.9)/.06).toFixed(2));
@@ -846,7 +847,7 @@ var BDS=[
 (function(){
   var W=800,H=1000;
   var floor='<rect x="0" y="830" width="800" height="170" fill="#1A1714"/><rect x="0" y="829" width="800" height="1.5" fill="#E6D2A2" opacity=".2"/>';
-  var gold='<g class="bd" data-bd="gold">'+sequin('sg',0,0,800,830,{seed:2,size:16,stars:30,cy:.36})+'</g>';
+  var gold='<g class="bd" data-bd="gold">'+sequin('sg',0,0,800,830,{seed:2,size:10,stars:30,cy:.36})+'</g>';
   var iv='<g class="bd" data-bd="ivory" style="opacity:0">'+drape('si',0,0,800,830,{swag:1})+bouquet(150,800,1.3,null,5)+bouquet(660,806,1.2,[['#FBF6EE','#D9C9B2'],['#7A1E2C','#4A0F18']],8)+'</g>';
   var hedge='';var r=rnd(21);for(var i=0;i<220;i++){hedge+=leaf((r()*820-10).toFixed(0),(r()*600).toFixed(0),(26+r()*26).toFixed(0),(r()*360).toFixed(0),['#4F5E43','#6F7D5E','#5E6E4D','#8E9B79'][i%4])}
   var bl='<g class="bd" data-bd="bloom" style="opacity:0"><rect width="800" height="830" fill="#3D4A35"/>'+hedge+'<rect width="800" height="830" fill="#000" opacity=".12"/>'+
@@ -867,7 +868,7 @@ var BDS=[
 (function(){
   var EV=[
    ['01','Weddings','From the first dance to the last song, a booth your guests keep coming back to.',function(id){return drape(id+'d',0,0,400,340,{swag:1})+'<rect y="290" width="400" height="50" fill="#E3D8C6"/>'+'<g transform="translate(130 70) scale(.98)"><rect x="-10" y="-10" width="160" height="200" rx="6" fill="#FFFDF8"/>'+'<g transform="translate(0 0) scale(1.17)">'+frameScene(id+'w',0,'ivory')+'</g><g transform="translate(0 112) scale(1.17)">'+frameScene(id+'w2',3,'ivory')+'</g></g>'+bouquet(70,300,.8,null,2)+bouquet(336,306,.7,[['#7A1E2C','#4A0F18'],['#FBF6EE','#D9C9B2']],6)}],
-   ['02','Engagements and showers','Soft, pretty setups for the celebrations before the big day.',function(id){return sequin(id+'s',0,0,400,340,{seed:9,size:12,stars:18,still:1})+'<g transform="translate(120 60) rotate(-6 80 120)"><rect width="80" height="300" rx="3" fill="#FFFDF8"/>'+'<g transform="scale(1)">'+stripSvg(id+'st',1)+'</g></g><g transform="translate(210 50) rotate(8 40 150)">'+stripSvg(id+'st2',1,'ivory')+'</g>'}],
+   ['02','Engagements and showers','Soft, pretty setups for the celebrations before the big day.',function(id){return sequin(id+'s',0,0,400,340,{seed:9,size:7,stars:18,still:1})+'<g transform="translate(120 60) rotate(-6 80 120)"><rect width="80" height="300" rx="3" fill="#FFFDF8"/>'+'<g transform="scale(1)">'+stripSvg(id+'st',1)+'</g></g><g transform="translate(210 50) rotate(8 40 150)">'+stripSvg(id+'st2',1,'ivory')+'</g>'}],
    ['03','Birthdays and milestones','A glamorous corner of the room where every guest gets their moment.',function(id){var r=rnd(4),c='';for(var i=0;i<30;i++)c+=star((r()*400).toFixed(0),(r()*340).toFixed(0),(2+r()*5).toFixed(1),(r()*3).toFixed(1));return '<rect width="400" height="340" fill="#1A1714"/><radialGradient id="'+id+'g" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#3A3127"/><stop offset="1" stop-color="#121010"/></radialGradient><rect width="400" height="340" fill="url(#'+id+'g)"/>'+c+'<g transform="translate(140 24) scale(.42)">'+booth(id+'b')+'</g>'}]
   ];
   $('#ecards').innerHTML=EV.map(function(e,i){return '<article class="ecard rv'+(i?' d'+i:'')+'" style="background:#171513;box-shadow:inset 0 0 0 1px rgba(244,238,228,.1)"><div class="art"><svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+e[3]('ev'+i)+'</svg><span class="ph">'+e[1]+'</span></div><div class="meta"><span class="tag caps" style="color:var(--gold2)">'+e[0]+'</span><h3>'+e[1]+'</h3><p style="color:#ABA195">'+e[2]+'</p></div></article>'}).join('');
@@ -876,9 +877,9 @@ var BDS=[
 /* ================= gallery ================= */
 (function(){
   var T=[
-   ['Gold sequin wall',function(id){return sequin(id+'s',0,0,400,500,{seed:31,size:14,stars:24,cy:.4})+'<text x="200" y="250" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="34" fill="#FFF8EA">Sydney\u2019s newest</text><text x="200" y="290" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="34" fill="#FFF8EA">luxury photo booth</text>'}],
+   ['Gold sequin wall',function(id){return sequin(id+'s',0,0,400,500,{seed:31,size:8,stars:24,cy:.4})+'<text x="200" y="250" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="34" fill="#FFF8EA">Sydney\u2019s newest</text><text x="200" y="290" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="34" fill="#FFF8EA">luxury photo booth</text>'}],
    ['The mirror booth',function(id){return drape(id+'d',0,0,400,500)+'<rect y="430" width="400" height="70" fill="#D8CCB8"/><g transform="translate(118 70) scale(.55)">'+booth(id+'b')+'</g>'}],
-   ['Draped wall and florals',function(id){return drape(id+'d',0,0,400,500,{swag:1})+bouquet(110,440,1,[['#FBF6EE','#D9C9B2'],['#7A1E2C','#4A0F18']],15)+bouquet(310,450,.9,null,16)+'<rect x="150" y="300" width="100" height="160" rx="50" fill="#FFFDF8" opacity=".9"/><rect x="150" y="380" width="100" height="80" fill="#FFFDF8" opacity=".9"/>'}],
+   ['Draped wall and florals',function(id){return drape(id+'d',0,0,400,500,{swag:1})+bouquet(110,440,1,[['#FBF6EE','#D9C9B2'],['#7A1E2C','#4A0F18']],15)+bouquet(310,450,.9,null,16)+''}],
    ['The guest book',function(id){return '<rect width="400" height="500" fill="#EDE5D7"/><g transform="translate(20 140)">'+guestBook(id+'g')+'</g><g transform="translate(226 220) rotate(10) scale(.5)">'+stripSvg(id+'s',1)+'</g><g transform="translate(70 230) rotate(-8) scale(.5)">'+stripSvg(id+'t',1,'ivory')+'</g>'+bouquet(330,440,.7,null,17)}],
    ['Photo strips',function(id){var s='<rect width="400" height="500" fill="#171513"/>';[[-18,70],[-6,140],[6,210],[18,280]].forEach(function(a,i){s+='<g transform="translate('+a[1]+' 70) rotate('+a[0]+' 40 300)">'+stripSvg(id+i,1,i%2?'ivory':0)+'</g>'});return s}],
    ['Garden setup',function(id){var r=rnd(41),h='<rect width="400" height="500" fill="#3D4A35"/>';for(var i=0;i<110;i++)h+=leaf((r()*420-10).toFixed(0),(r()*380).toFixed(0),(22+r()*20).toFixed(0),(r()*360).toFixed(0),['#4F5E43','#6F7D5E','#5E6E4D','#8E9B79'][i%4]);return h+'<rect y="380" width="400" height="120" fill="#C9BDA6"/>'+bouquet(90,390,.9,[['#F2C6CF','#C98C9A'],['#FBF6EE','#D9C9B2']],18)+bouquet(320,396,.8,[['#E9A8B6','#B66A7C']],19)+'<g transform="translate(150 120) scale(.38)">'+booth(id+'b')+'</g>'}]
