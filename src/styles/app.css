@@ -318,7 +318,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0 }
 .checklist { display: flex; flex-direction: column } .checklist label { display: flex; gap: 10px; align-items: center; padding: 7px 0; cursor: pointer; border-bottom: 1px solid var(--line) } .checklist label:last-child { border-bottom: 0 } .checklist .done { color: var(--text-3); text-decoration: line-through }
 
 /* ---------- guided demo */
-.guide { position: fixed; right: 18px; bottom: 18px; width: min(370px, calc(100vw - 24px)); z-index: 75; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-3); animation: up .24s var(--ease); overflow: hidden }
+.guide { position: fixed; right: 18px; bottom: 72px; width: min(370px, calc(100vw - 24px)); z-index: 55; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-3); animation: up .24s var(--ease); overflow: hidden }
 .guide-h { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; gap: 10px }
 .guide-b { padding: 12px 14px; font-size: 13px; max-height: 46vh; overflow-y: auto } .guide-b ol { margin: 8px 0 0; padding-left: 18px; color: var(--text-2) } .guide-b li + li { margin-top: 5px } .guide-b li.done { color: var(--text-3); text-decoration: line-through }
 .guide-f { display: flex; gap: 6px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line) }
@@ -339,7 +339,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0 }
   .mnav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line) }
   .mnav a, .mnav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; color: var(--text-3); border: 0; background: none; cursor: pointer }
   .mnav .on { color: var(--text) } .mnav svg { width: 20px; height: 20px }
-  .guide { bottom: calc(68px + env(safe-area-inset-bottom)); right: 10px }
+  .guide { bottom: calc(112px + env(safe-area-inset-bottom)); right: 10px }
   .toasts { bottom: calc(72px + env(safe-area-inset-bottom)) }
   .drawer, .drawer.wide { width: 100vw }
   .modal { top: auto; bottom: 0; border-radius: 14px 14px 0 0; max-height: 92vh; width: 100vw; animation: sheet .24s var(--ease) }
