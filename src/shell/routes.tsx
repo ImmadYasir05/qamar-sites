@@ -1,7 +1,17 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 export interface PageProps { params: string[]; query: URLSearchParams }
 type L = LazyExoticComponent<ComponentType<PageProps>>
-const p = (f: () => Promise<{ default: ComponentType<PageProps> }>): L => lazy(f)
+const LOADERS: (() => Promise<unknown>)[] = []
+const p = (f: () => Promise<{ default: ComponentType<PageProps> }>): L => { LOADERS.push(f); return lazy(f) }
+let preloaded = false
+/** Fetches every page chunk in the background once the first page is up, so later navigation is instant. */
+export function preloadPages() {
+  if (preloaded) return
+  preloaded = true
+  const run = () => { LOADERS.reduce((chain, f) => chain.then(() => f().catch(() => undefined)), Promise.resolve() as Promise<unknown>) }
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+  if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 }); else setTimeout(run, 1500)
+}
 export const PAGES = {
   overview: p(() => import('@/pages/overview/Overview')),
   analytics: p(() => import('@/pages/analytics/Analytics')),

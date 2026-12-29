@@ -12,6 +12,10 @@ import { Icon } from '@/ui/icons'
 import { fullName, fmtDate, today, addDays, plural } from '@/lib/format'
 import { STATUS_LABEL, STATUS_ORDER, KIND_LABEL, STATUS_TONE, SOURCE_LABEL, isDecision, changeStatus, followUpState, FollowUpTag, RequestInfoModal, PipelineSettings, Answers, History, InternalNotes, ExperienceCapacity, ReviewerFollowUp, DecisionButtons, SafeAnswer, useApp } from './shared'
 
+const ANSWER_LABELS: Record<string, string> = { firstName: 'First name', lastName: 'Last name', email: 'Email', phone: 'Phone', city: 'City', region: 'Region', experience: 'Experience', travelled: 'Travelled before', why: 'Why this experience', hope: 'Hopes', heard: 'Heard about us', goals: 'Goals', days: 'Days per week', level: 'Experience level', interest: 'Interest' }
+function answerLabel(k: string) { return ANSWER_LABELS[k] ?? (k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, c => c.toUpperCase()).toLowerCase().replace(/^./, c => c.toUpperCase())) }
+
+
 const FILTER_KEYS = ['kind', 'experience', 'status', 'reviewer', 'division', 'q', 'followup'] as const
 type FilterKey = typeof FILTER_KEYS[number]
 type LocalView = { id: string; name: string; query: Record<string, string> }
@@ -224,7 +228,7 @@ function Partials({ division }: { division: DivisionId | '' }) {
     { key: 'who', header: 'Person', sort: p => p.name ?? p.email ?? '', render: p => <div style={{ minWidth: 0 }}><div className="strong ellipsis">{p.name ?? <span className="faint">Name not given yet</span>}</div><div className="xs faint ellipsis">{p.email ?? 'No email yet'}</div></div> },
     { key: 'form', header: 'Form', sort: p => meta[p.formKey].title, render: p => <div><div className="small">{meta[p.formKey].title}</div><DivTag id={meta[p.formKey].division} short /></div> },
     { key: 'step', header: 'Progress', sort: p => p.step / p.totalSteps, render: p => <div style={{ width: 110 }}><div className="xs muted" style={{ marginBottom: 4 }}>Step {p.step} of {p.totalSteps}</div><Progress value={p.step} max={p.totalSteps} /></div> },
-    { key: 'answers', header: 'Answers so far', render: p => <div className="col" style={{ gap: 2, maxWidth: 340 }}>{Object.entries(p.answers).map(([k, v]) => <div key={k} className="xs" style={{ lineHeight: 1.45 }}><span className="faint">{k}: </span><SafeAnswer text={v} /></div>)}</div> },
+    { key: 'answers', header: 'Answers so far', render: p => <div className="col" style={{ gap: 2, maxWidth: 340 }}>{Object.entries(p.answers).map(([k, v]) => <div key={k} className="xs" style={{ lineHeight: 1.45 }}><span className="faint">{answerLabel(k)}: </span><SafeAnswer text={v} /></div>)}</div> },
     { key: 'status', header: 'Status', sort: p => p.status, render: p => <Status value={p.status} /> },
     { key: 'upd', header: 'Last activity', sort: p => p.updatedAt, render: p => <span className="small muted"><When iso={p.updatedAt} /></span> },
     { key: 'act', header: '', render: p => open(p) ? actions(p, 'xs') : p.convertedTo ? <A to={p.convertedTo.startsWith('app') ? `/applications/${p.convertedTo}` : `/community/${p.convertedTo}`} className="small">Open record</A> : null },

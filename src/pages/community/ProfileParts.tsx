@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import type { Contact, DivisionId, LeadSource } from '@/data/types'
 import { useDB } from '@/data/db'
 import { contacts as contactsSvc, finance, programmes, applications as appsSvc, core } from '@/services'
-import { byCurrency, fmtDate, fmtDateTime, fmtMoney, fmtRange, dateInTz, fullName, plural, relDay } from '@/lib/format'
+import { byCurrency, fmtDate, fmtDateTime, fmtMoney, fmtRange, dateInTz, fullName, plural, relDay, dueLabel } from '@/lib/format'
 import { Panel, A, Badge, Status, DivTag, Verified, Simulated, UserAvatar, When, Empty, Modal, Field, Btn, Switch, Callout, attempt, confirm, toast } from '@/ui/kit'
 import { Icon } from '@/ui/icons'
 import { DIVISIONS, SOURCES, likelyDuplicates } from './helpers'
@@ -102,7 +102,7 @@ export function RelationshipPanels({ contactId }: { contactId: string }) {
       <Head>Conversations</Head>
       {s.threads.length ? <div className="divide">{s.threads.map(t => <Row key={t.id} to={`/inbox?thread=${t.id}`} right={<Status value={t.status} />}><span className="small strong ellipsis" style={{ display: 'block' }}>{t.subject}</span><Sub>Updated <When iso={t.updatedAt} /></Sub></Row>)}</div> : <None>No inbox conversations.</None>}
       <Head>Open tasks</Head>
-      {v.tasks.length ? <div className="divide">{v.tasks.map(t => <Row key={t.id} to={`/operations?task=${t.id}`} right={<Status value={t.status} />}><span className="small ellipsis" style={{ display: 'block' }}>{t.title}</span><Sub><span className="row gap4"><UserAvatar id={t.assigneeId} />{t.dueDate ? `Due ${relDay(t.dueDate)}` : 'No due date'}</span></Sub></Row>)}</div> : <None>No open tasks.</None>}
+      {v.tasks.length ? <div className="divide">{v.tasks.map(t => <Row key={t.id} to={`/operations?task=${t.id}`} right={<Status value={t.status} />}><span className="small ellipsis" style={{ display: 'block' }}>{t.title}</span><Sub><span className="row gap4"><UserAvatar id={t.assigneeId} />{t.dueDate ? dueLabel(t.dueDate) : 'No due date'}</span></Sub></Row>)}</div> : <None>No open tasks.</None>}
     </Panel>
   </>
 }

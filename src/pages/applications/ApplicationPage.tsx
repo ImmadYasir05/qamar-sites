@@ -6,7 +6,7 @@ import { PageHeader, Btn, Badge, Status, Panel, Empty, Callout, Capacity, DivTag
 import { EmailPreview } from '@/ui/records'
 import { Icon } from '@/ui/icons'
 import { NewTask } from '@/shell/QuickCreate'
-import { fullName, fmtDate, plural, relDay } from '@/lib/format'
+import { fullName, fmtDate, plural, relDay, dueLabel } from '@/lib/format'
 import { STATUS_LABEL, KIND_LABEL, SOURCE_LABEL, Answers, History, InternalNotes, ExperienceCapacity, ReviewerFollowUp, DecisionButtons, RequestInfoModal, emailExtras, useApp, useRelatedTasks, latestAcceptRun, type DecideResult } from './shared'
 
 type TplKey = 'app_received' | 'app_accepted' | 'info_requested'
@@ -82,7 +82,7 @@ export default function ApplicationPage({ params }: PageProps) {
         <Panel title="Review"><ReviewerFollowUp a={a} /></Panel>
 
         <Panel title="Related tasks" actions={<Btn size="xs" variant="ghost" icon="plus" perm="tasks.write" onClick={() => setTask(true)}>Task</Btn>} tight>
-          {tasks.length ? <div className="divide">{tasks.map(t => <A key={t.id} to={`/operations?task=${t.id}`} className="list-row"><Icon name={t.status === 'done' ? 'checkCircle' : 'checks'} size={15} /><div className="grow" style={{ minWidth: 0 }}><div className="small ellipsis" style={t.status === 'done' ? { textDecoration: 'line-through', color: 'var(--text-3)' } : undefined}>{t.title}</div><div className="xs faint">{t.dueDate ? `Due ${relDay(t.dueDate)}` : 'No due date'}</div></div><Status value={t.status} /></A>)}</div> : <div className="faint small" style={{ padding: '8px 14px' }}>No related tasks.</div>}
+          {tasks.length ? <div className="divide">{tasks.map(t => <A key={t.id} to={`/operations?task=${t.id}`} className="list-row"><Icon name={t.status === 'done' ? 'checkCircle' : 'checks'} size={15} /><div className="grow" style={{ minWidth: 0 }}><div className="small ellipsis" style={t.status === 'done' ? { textDecoration: 'line-through', color: 'var(--text-3)' } : undefined}>{t.title}</div><div className="xs faint">{t.dueDate ? dueLabel(t.dueDate) : 'No due date'}</div></div><Status value={t.status} /></A>)}</div> : <div className="faint small" style={{ padding: '8px 14px' }}>No related tasks.</div>}
         </Panel>
       </div>
     </div>

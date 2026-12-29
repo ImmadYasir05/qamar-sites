@@ -5,7 +5,7 @@ import { workspace, core } from '@/services'
 import { Btn, DataTable, Status, DivTag, Panel, Field, Modal, Empty, Callout, Badge, Capacity, KV, UserAvatar, UserSelect, Verified, attempt, confirm, Seg } from '@/ui/kit'
 import { BarChart, Legend } from '@/ui/charts'
 import { useScope, inScope } from '@/shell/division'
-import { fmtDate, fmtRange, relDay, today, plural, cx } from '@/lib/format'
+import { fmtDate, fmtRange, relDay, today, diffDays, plural, cx } from '@/lib/format'
 import { navigate, setQuery } from '@/lib/router'
 import { uid } from '@/lib/ids'
 import { clone, goTab, weeklyApplications, MK_FOLDERS } from './shared'
@@ -147,7 +147,7 @@ function CampaignWorkspace({ id }: { id: string }) {
           <div className="mt4"><Verified v={ctx.exp.verification} compact /></div>
           <div className="mt12"><Capacity taken={ctx.cap.taken} capacity={ctx.cap.capacity} /></div>
           <div className="mt12"><KV items={[
-            ['Applications close', ctx.exp.applicationDeadline ? <span>{fmtDate(ctx.exp.applicationDeadline, { year: true })} <span className="faint">· {relDay(ctx.exp.applicationDeadline)}</span></span> : <span className="faint">No deadline set</span>],
+            ['Applications close', ctx.exp.applicationDeadline ? <span>{fmtDate(ctx.exp.applicationDeadline, { year: true })}{Math.abs(diffDays(ctx.exp.applicationDeadline, today())) < 7 && <span className="faint"> · {relDay(ctx.exp.applicationDeadline)}</span>}</span> : <span className="faint">No deadline set</span>],
             ['Applications', <span className="tnum">{ctx.apps.length}</span>],
             ['In review', <span className="tnum">{ctx.cap.pending}</span>],
             ['Accepted', <span className="tnum">{ctx.apps.filter(a => a.status === 'accepted').length}</span>],

@@ -7,7 +7,7 @@ import { Btn, Menu, Avatar, OverlayHost, toast, confirm, Drawer, Seg, Skeleton, 
 import { cx } from '@/lib/format'
 import { core } from '@/services'
 import { useScope, type DivisionScope } from './division'
-import { PAGES, resolve } from './routes'
+import { PAGES, resolve, preloadPages } from './routes'
 import { CommandPalette, usePaletteHotkey } from './Palette'
 import { QuickCreate, type QuickKind } from './QuickCreate'
 import { DemoGuide, useGuide } from './DemoGuide'
@@ -39,6 +39,7 @@ export function Shell() {
   const [quick, setQuick] = useState<QuickKind | null>(null)
   const guide = useGuide()
   usePaletteHotkey(() => setPalette(true))
+  useEffect(() => { const t = setTimeout(preloadPages, 2500); return () => clearTimeout(t) }, [])
   useEffect(() => { setMopen(false); window.scrollTo({ top: 0 }) }, [route.path])
   useEffect(() => {
     const h = (e: KeyboardEvent) => {

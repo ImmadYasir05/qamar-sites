@@ -206,7 +206,7 @@ function Editor({ entry }: { entry: ContentEntry }) {
           {entry.revisions.length ? <div className="divide">{entry.revisions.map((r, i) => <div key={r.id}>
             <button className="list-row" onClick={() => setShowRev(showRev === r.id ? null : r.id)} aria-expanded={showRev === r.id}>
               <Icon name="history" size={14} style={{ color: 'var(--text-3)', flex: 'none' }} />
-              <span className="grow"><span className="small ellipsis" style={{ display: 'block' }}>{r.note}</span><span className="xs faint"><When iso={r.at} /> · {ctx.users.find(u => u.id === r.by)?.name ?? 'Sahra Command'}{i === 0 ? ' · previous version' : ''}</span></span>
+              <span className="grow"><span className="small ellipsis" style={{ display: 'block' }}>{r.note}</span><span className="xs faint"><When iso={r.at} /> · {ctx.users.find(u => u.id === r.by)?.name ?? 'Sahra Command'}{i === 0 ? ' · most recent' : ''}</span></span>
               <Icon name={showRev === r.id ? 'chevronUp' : 'chevronDown'} size={14} />
             </button>
             {showRev === r.id && <div style={{ padding: '4px 14px 12px' }} className="col gap8">

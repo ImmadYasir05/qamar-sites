@@ -147,3 +147,5 @@ export function download(name: string, text: string, type = 'text/csv') {
   const a = document.createElement('a'); a.href = url; a.download = name; a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+/** "Due in 2 days", "Due today", "Due Jan 4": relative words lower-cased after a prefix. */
+export function dueLabel(d: DateOnly, prefix = 'Due ') { const r = relDay(d); return prefix + (/^(Today|Tomorrow|Yesterday|In )/.test(r) ? r.charAt(0).toLowerCase() + r.slice(1) : r) }

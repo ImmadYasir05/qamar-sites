@@ -73,7 +73,7 @@ function useFocusFirst(ref: React.RefObject<HTMLElement | null>, on: boolean) {
   useEffect(() => {
     if (!on) return
     const prev = document.activeElement as HTMLElement | null
-    const t = setTimeout(() => { const el = ref.current?.querySelector<HTMLElement>('[data-autofocus], input:not([type=hidden]):not([disabled]), textarea, select, button:not([disabled])'); el?.focus() }, 20)
+    const t = setTimeout(() => { const r = ref.current; const el = r?.querySelector<HTMLElement>('[data-autofocus]') ?? r?.querySelector<HTMLElement>('.modal-b input:not([type=hidden]):not([disabled]), .modal-b textarea, .modal-b select, .drawer-b input:not([type=hidden]):not([disabled]), .drawer-b textarea') ?? r?.querySelector<HTMLElement>('button:not([disabled])'); el?.focus() }, 20)
     return () => { clearTimeout(t); prev?.focus?.() }
   }, [on, ref])
 }
@@ -166,7 +166,7 @@ export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: { id: 
   const ref = useRef<HTMLDivElement>(null)
   const [ink, setInk] = useState({ x: 0, w: 0 })
   useLayoutEffect(() => { const el = ref.current?.querySelector<HTMLElement>(`[data-tab="${value}"]`); if (el) setInk({ x: el.offsetLeft, w: el.offsetWidth }) }, [value, tabs.length])
-  useEffect(() => { const el = ref.current?.querySelector<HTMLElement>(`[data-tab="${value}"]`); el?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [value])
+  useEffect(() => { const c = ref.current, el = c?.querySelector<HTMLElement>(`[data-tab="${value}"]`); if (c && el) { if (el.offsetLeft < c.scrollLeft) c.scrollLeft = el.offsetLeft - 8; else if (el.offsetLeft + el.offsetWidth > c.scrollLeft + c.clientWidth) c.scrollLeft = el.offsetLeft + el.offsetWidth - c.clientWidth + 8 } }, [value])
   return <div className="tabs" role="tablist" ref={ref} onKeyDown={e => { const i = tabs.findIndex(t => t.id === value); if (e.key === 'ArrowRight') onChange(tabs[(i + 1) % tabs.length].id); if (e.key === 'ArrowLeft') onChange(tabs[(i - 1 + tabs.length) % tabs.length].id) }}>
     {tabs.map(t => <button key={t.id} role="tab" data-tab={t.id} aria-selected={t.id === value} tabIndex={t.id === value ? 0 : -1} onClick={() => onChange(t.id)}>{t.label}{t.count !== undefined && <span className="count">{t.count}</span>}</button>)}
     <span className="ink" style={{ width: ink.w, transform: `translateX(${ink.x}px)` }} />

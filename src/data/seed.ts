@@ -6,7 +6,7 @@ import type * as T from './types'
 import { rng, uid } from '@/lib/ids'
 import { addDays, today, zonedToISO, weekday, slugify, startOfMonth, endOfMonth, addMonths, ORG_TZ, toMinor, dateInTz } from '@/lib/format'
 
-export const DEMO_VERSION = 4
+export const DEMO_VERSION = 5
 export const VERIFIED_AT = '2026-12-29T07:49:00Z'
 const SITE = 'sahraandsoul.com'
 
@@ -19,7 +19,8 @@ export function createSeed(now = new Date()): T.DB {
   const R = rng(20261229)
   const T0 = today()
   const d = (n: number) => addDays(T0, n)
-  const at = (n: number, time = '10:00') => zonedToISO(d(n), time)
+  // Never create activity in the future: anything that would land later today moves back a day.
+  const at = (n: number, time = '10:00') => { const iso = zonedToISO(d(n), time); return n <= 0 && iso > now.toISOString() ? zonedToISO(d(n - 1), time) : iso }
   const usd = (n: number): T.Money => ({ amount: toMinor(n, 'USD'), currency: 'USD' })
   const nowISO = now.toISOString()
 
@@ -446,10 +447,10 @@ export function createSeed(now = new Date()): T.DB {
   exp({ division: 'soul', experienceId: 'exp_umrah', category: 'food', description: 'Group meals (demo)', amount: SAR(14000), date: '2027-01-15', status: 'forecast', vendor: 'Various' })
   exp({ division: 'soul', experienceId: 'exp_umrah', category: 'facilitators', description: 'Spiritual guide honorarium (demo)', amount: usd(2500), date: '2027-01-10', status: 'forecast', vendor: 'Facilitator' })
   exp({ division: 'soul', experienceId: 'exp_umrah', category: 'processing', description: 'Card processing fees (est., demo)', amount: usd(2100), date: '2026-12-15', status: 'actual', vendor: 'Stripe (demo)' })
-  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'accommodation', description: 'Guesthouse, 13 nights (demo)', amount: BDT(950000), date: '2027-03-01', status: 'forecast', vendor: 'Guesthouse (demo)' })
-  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'transportation', description: 'Domestic flights and local transport (demo)', amount: BDT(620000), date: '2027-03-01', status: 'forecast', vendor: 'Various (demo)' })
-  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'activities', description: 'Partner programme contribution (demo)', amount: usd(3500), date: '2027-03-10', status: 'forecast', vendor: 'Local partner (demo)' })
-  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'food', description: 'Meals (demo)', amount: BDT(380000), date: '2027-03-20', status: 'forecast', vendor: 'Various' })
+  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'accommodation', description: 'Guesthouse, 13 nights (demo)', amount: BDT(520000), date: '2027-03-01', status: 'forecast', vendor: 'Guesthouse (demo)' })
+  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'transportation', description: 'Domestic flights and local transport (demo)', amount: BDT(380000), date: '2027-03-01', status: 'forecast', vendor: 'Various (demo)' })
+  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'activities', description: 'Partner programme contribution (demo)', amount: usd(2500), date: '2027-03-10', status: 'forecast', vendor: 'Local partner (demo)' })
+  exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'food', description: 'Meals (demo)', amount: BDT(240000), date: '2027-03-20', status: 'forecast', vendor: 'Various' })
   exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'marketing', description: 'Instagram ads test (demo)', amount: usd(240), date: d(-12), status: 'actual', vendor: 'Meta (demo)' })
   exp({ division: 'soul', experienceId: 'exp_bangladesh', category: 'facilitators', description: 'First-aider travel (demo)', amount: usd(1600), date: '2027-02-15', status: 'forecast', vendor: 'Facilitator' })
   exp({ division: 'soul', experienceId: 'exp_appalachia', category: 'accommodation', description: 'Cabins (demo)', amount: usd(3900), date: '2026-10-01', status: 'actual', vendor: 'Cabins (demo)' })

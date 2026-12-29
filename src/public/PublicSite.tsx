@@ -192,8 +192,8 @@ function Tagline({ text }: { text: string }) {
   if (i < 0) return <>{text}</>
   return <>{text.slice(0, i)}<span className="gold">(our)</span>{text.slice(i + 5)}</>
 }
-export function Mark({ ok, light }: { ok: boolean; light?: boolean }) {
-  return <span className={`ps-mark${ok ? '' : ' demo'}`} style={light ? { color: ok ? 'var(--gold)' : '#8E877A' } : undefined} title={ok ? 'Checked against sahraandsoul.com on Dec 29, 2026' : 'Fictional demonstration detail'}>{ok ? 'Verified' : 'Demo'}</span>
+export function Mark({ ok, light, what }: { ok: boolean; light?: boolean; what?: string }) {
+  return <span className={`ps-mark${ok ? '' : ' demo'}`} style={light ? { color: ok ? 'var(--gold)' : '#8E877A' } : undefined} title={ok ? `${what ?? 'Checked'} against sahraandsoul.com on Dec 29, 2026` : 'Fictional demonstration detail'}>{ok ? 'Verified' : 'Demo'}</span>
 }
 function ListingRow({ l }: { l: Listing }) {
   return <a className="ps-row" href={go(`/experience/${l.slug}`)}>
@@ -205,7 +205,7 @@ function ListingRow({ l }: { l: Listing }) {
       {l.placesLeft !== undefined && <span className="ps-pill gold">{l.placesLeft === 0 ? 'No places left' : `${l.placesLeft} place${l.placesLeft === 1 ? '' : 's'} left`}</span>}
       {l.destination && <span>{l.destination}</span>}
       <span>· {l.isFree ? 'Free' : l.price ? fmtMoney(l.price) : 'Price to come'}</span>
-      <Mark ok={l.verified} />
+      <Mark ok={l.verified} what="Title, place and dates checked" />
     </span>
   </a>
 }
@@ -241,7 +241,7 @@ function ExperiencePage({ slug, preview }: { slug: string; preview: boolean }) {
         {e && <span>{fmtRange(e.startDate, e.endDate)}{e.startTime ? ` · ${e.startTime}–${e.endTime}` : ''}</span>}
         <span className={`ps-pill on-dark${full ? ' gold' : ''}`}>{status}</span>
         {r.listing?.placesLeft !== undefined && <span className="ps-pill on-dark gold">{r.listing.placesLeft} left</span>}
-        <Mark ok={verified} light />
+        <Mark ok={verified} light what="Title, place and dates checked" />
       </div>
     </div></section>
     <div className="ps-w"><div className="ps-detail">
@@ -251,7 +251,7 @@ function ExperiencePage({ slug, preview }: { slug: string; preview: boolean }) {
         <dl className="ps-facts">
           {e && <div><dt>Dates</dt><dd>{fmtRange(e.startDate, e.endDate)} <Mark ok={verified} /></dd></div>}
           {e?.destination && <div><dt>Where</dt><dd>{e.destination}</dd></div>}
-          <div><dt>Price</dt><dd>{price}</dd></div>
+          <div><dt>Price</dt><dd>{price}{verified && price !== 'Free' && price !== 'To come' && <> <Mark ok={false} /></>}</dd></div>
           <div><dt>How to join</dt><dd>{apply ? 'By application' : 'Open registration'}</dd></div>
           {e?.applicationDeadline && apply && <div><dt>Applications close</dt><dd>{fmtDate(e.applicationDeadline, { year: true })}</dd></div>}
         </dl>
