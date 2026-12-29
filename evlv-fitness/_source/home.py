@@ -12,7 +12,7 @@ def home(P=''):
   </div>
   <div class="wrap hero-content">
     <span class="eyebrow fade-in">Personal training &middot; Online coaching &middot; Group classes</span>
-    <h1 id="hero-title" class="display-xxl"><span class="line"><span>Train with</span></span><span class="line"><span>purpose.</span></span><span class="line"><span class="accent">Transform</span></span><span class="line"><span class="accent">for life.</span></span></h1>
+    <h1 id="hero-title" class="display-xxl"><span class="line"><span>Train with purpose.</span></span><span class="line"><span class="accent">Transform for life.</span></span></h1>
     <div class="hero-foot">
       <div>
         <p class="lede fade-in d2">Personalised coaching designed to build strength, confidence and sustainable habits that extend far beyond the gym.</p>

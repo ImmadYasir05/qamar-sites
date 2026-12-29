@@ -18,7 +18,7 @@ def app_page(path, title, desc, rid, script):
 <template id="ph-tpl">{ph_tpl}</template>
 <div id="{rid}"><noscript><p style="padding:40px">This area needs JavaScript enabled.</p></noscript></div>
 <div class="preview-bar" role="region" aria-label="Preview build notice"><span class="pb-text">Preview build: demo data only</span><button type="button" data-view-toggle>View as launch</button></div>
-<button type="button" class="btn btn-light btn-sm" data-view-preview hidden style="position:fixed;z-index:96;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom))">Back to preview view</button>
+<button type="button" class="btn btn-light btn-sm" data-view-preview hidden style="position:fixed;z-index:96;left:14px;bottom:calc(14px + env(safe-area-inset-bottom))">Back to preview view</button>
 <script src="{P}assets/content.js?v={VERSION}"></script>
 <script src="{P}assets/app.js?v={VERSION}"></script>
 <script src="{P}assets/{script}?v={VERSION}"></script>
