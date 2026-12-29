@@ -130,7 +130,7 @@ section{position:relative}
 .ready .mini{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .7s cubic-bezier(.3,1.5,.5,1)}
 .lari{transform:translateY(-560px)}
 .ready .lari{transform:none;transition:transform 1.8s cubic-bezier(.3,1.25,.45,1)}
-.lari g{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}
+.sw{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 .cartin{opacity:0;transform:translateY(30px)}
 .ready .cartin{opacity:1;transform:none;transition:opacity 1.2s var(--ease) .2s,transform 1.6s var(--ease) .2s}
@@ -347,7 +347,7 @@ form{display:grid;gap:18px}
   .brand img{width:34px;height:34px}
   .hero .copy{bottom:calc(36px + env(safe-area-inset-bottom))}
   .hero .side{display:none}
-  .hero h1{font-size:clamp(34px,9.4vw,44px)}
+  .hero h1{font-size:clamp(31px,8.6vw,42px)}
   .card{top:72px;height:min(78svh,640px);border-radius:22px}
   .card .tx,.card .tx.r{left:22px;right:22px;text-align:left;bottom:26px}
   .card .grad.r,.card .grad.l{background:linear-gradient(0deg,rgba(16,11,7,.8) 0%,rgba(16,11,7,.25) 48%,rgba(16,11,7,0) 70%)}
@@ -732,7 +732,7 @@ function lari(x,len,seed,rad){
   var r=R(seed),s='<line x1="'+f1(x)+'" y1="-20" x2="'+f1(x)+'" y2="'+f1(len)+'" stroke="#5A3A14" stroke-width="1.2"/>',st=rad*2.05;
   for(var y=0;y<len;y+=st){var c=r()<.5?'mari':'mariY';if(r()<.12)s+='<ellipse cx="'+f1(x+(r()<.5?-rad:rad))+'" cy="'+f1(y)+'" rx="'+f1(rad*.9)+'" ry="'+f1(rad*.4)+'" fill="#3F6B22" transform="rotate('+f1(r()*60-30)+' '+f1(x)+' '+f1(y)+')"/>';s+=mari(x+(r()-.5)*2,y,rad*(.9+r()*.2),c)}
   s+='<path d="M'+f1(x)+' '+f1(len)+'l-4 18M'+f1(x)+' '+f1(len)+'l4 18M'+f1(x)+' '+f1(len)+'v20" stroke="#E0B54A" stroke-width="1.4"/>';
-  return '<g>'+s+'</g>';
+  return '<g class="sw">'+s+'</g>';
 }
 function swag(x0,x1,y,sag,rad,seed){
   var r=R(seed),s='',n=Math.round((x1-x0)/(rad*1.9));
