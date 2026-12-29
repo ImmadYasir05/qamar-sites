@@ -10,7 +10,7 @@ export const contactName = (id?: string, d: DB = getDB()) => (id ? fullName(cont
 
 export function findDuplicates(c: Pick<Contact, 'firstName' | 'lastName' | 'email' | 'phone'> & { id?: string }, d: DB = getDB()) {
   const n = (s: string) => s.trim().toLowerCase()
-  return d.contacts.filter(x => x.id !== c.id && x.status === 'active' && (n(x.email) === n(c.email) || (n(x.firstName) === n(c.firstName) && n(x.lastName) === n(c.lastName)) || (!!c.phone && x.phone === c.phone)))
+  return d.contacts.filter(x => x.id !== c.id && x.status === 'active' && (n(x.email) === n(c.email) || (n(x.firstName) === n(c.firstName) && n(x.lastName) === n(c.lastName)) || (!!c.phone && x.phone === c.phone && n(x.lastName) === n(c.lastName))))
 }
 export function duplicateGroups(d: DB = getDB()) {
   const seen = new Set<string>(); const groups: Contact[][] = []

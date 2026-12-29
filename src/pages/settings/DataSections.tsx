@@ -24,11 +24,11 @@ export function DataSection() {
     <div className="grid g2">
       <Panel title="Import contacts" sub="From the current spreadsheets, Jotform or Google Forms exports">
         <div className="small muted">The importer maps columns, previews duplicates and records consent exactly as given. Nothing is imported without a review step.</div>
-        <div className="row mt12"><Btn size="sm" icon="upload" to="/community?tab=import">Open the importer</Btn></div>
+        <div className="row mt12"><Btn size="sm" icon="upload" to="/community">Open the importer</Btn></div>
       </Panel>
       <Panel title="Export contacts" sub="Filtered CSV exports">
         <div className="small muted">Exports respect the current filters and division, leave out restricted fields and are written to the audit history.</div>
-        <div className="row mt12"><Btn size="sm" icon="download" to="/community?tab=export">Open exports</Btn></div>
+        <div className="row mt12"><Btn size="sm" icon="download" to="/community">Open exports</Btn></div>
       </Panel>
     </div>
     <Panel title="Export all demo data" className="mt16" footer={<div className="row"><span className="xs faint grow">Requires settings.manage. The export is recorded in the audit history.</span><Btn icon="download" variant="primary" disabled={!canExport} onClick={exportAll}>Export all demo data as JSON</Btn></div>}>

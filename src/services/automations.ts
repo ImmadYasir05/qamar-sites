@@ -3,7 +3,7 @@
 import type { DB, Automation, AutomationEvent, AutomationRun, Ref, AutomationActionType, AutomationCondition } from '@/data/types'
 import { mutate, getDB } from '@/data/db'
 import { uid } from '@/lib/ids'
-import { onDomainEvent, notify, audit, userName } from './core'
+import { onDomainEvent, notify, audit, userName, require } from './core'
 import { addDays, today, fullName, fmtMoney } from '@/lib/format'
 
 export const EVENT_LABEL: Record<AutomationEvent, string> = {
@@ -132,11 +132,12 @@ export function testRun(automationId: string): AutomationRun {
   mutate(dd => { dd.automationRuns.unshift(run) })
   return run
 }
-export function setEnabled(id: string, enabled: boolean) { mutate(d => { const a = d.automations.find(x => x.id === id)!; a.enabled = enabled; a.updatedAt = new Date().toISOString(); audit(d, 'automation.toggle', { type: 'automation', id, label: a.name }, enabled ? 'Enabled' : 'Disabled') }) }
-export function saveAutomation(a: Automation) { mutate(d => { const i = d.automations.findIndex(x => x.id === a.id); a.updatedAt = new Date().toISOString(); if (i >= 0) d.automations[i] = a; else d.automations.unshift(a); audit(d, 'automation.save', { type: 'automation', id: a.id, label: a.name }) }) }
-export function deleteAutomation(id: string) { mutate(d => { d.automations = d.automations.filter(a => a.id !== id) }) }
+export function setEnabled(id: string, enabled: boolean) { require('automations.manage'); mutate(d => { const a = d.automations.find(x => x.id === id)!; a.enabled = enabled; a.updatedAt = new Date().toISOString(); audit(d, 'automation.toggle', { type: 'automation', id, label: a.name }, enabled ? 'Enabled' : 'Disabled') }) }
+export function saveAutomation(a: Automation) { require('automations.manage'); mutate(d => { const i = d.automations.findIndex(x => x.id === a.id); a.updatedAt = new Date().toISOString(); if (i >= 0) d.automations[i] = a; else d.automations.unshift(a); audit(d, 'automation.save', { type: 'automation', id: a.id, label: a.name }) }) }
+export function deleteAutomation(id: string) { require('automations.manage'); mutate(d => { d.automations = d.automations.filter(a => a.id !== id) }) }
 /** Simulate a scheduled trigger firing now (e.g. the daily overdue check) across matching records. */
 export function runScheduled(event: AutomationEvent) {
+  require('automations.manage')
   let count = 0
   mutate(d => {
     if (event === 'payment.overdue') {

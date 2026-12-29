@@ -113,7 +113,7 @@ export function toggleFootballAttendance(sessionId: string, contactId: string) {
     else { d.attendance.push({ id: uid('att'), sessionId, contactId, at: new Date().toISOString(), by: d.settings.currentUserId, method: 'check-in' }); activity(d, { contactId, division: 'strikers', type: 'attended', label: 'Attended Soul Strikers training', related: { type: 'session', id: sessionId } }) }
   })
 }
-export function updateEquipment(id: string, patch: Partial<import('@/data/types').Equipment>) { mutate(d => { Object.assign(d.equipment.find(x => x.id === id)!, patch) }) }
+export function updateEquipment(id: string, patch: Partial<import('@/data/types').Equipment>) { require('football.write'); mutate(d => { Object.assign(d.equipment.find(x => x.id === id)!, patch) }) }
 
 // ------------------------------------------------------------------ academy
 export function saveResource(r: Resource, note?: string) {

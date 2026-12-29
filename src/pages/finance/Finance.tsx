@@ -26,7 +26,7 @@ const SHOW: Record<Tab, FilterKey[]> = {
 const DEFAULT_PERIOD: Record<Tab, PeriodChoice> = { overview: 'year', transactions: 'all', invoices: 'all', outstanding: 'all', expenses: 'all', refunds: 'all', reports: 'year' }
 
 export default function Finance({ query }: PageProps) {
-  const q = query.get('tab') as Tab | null
+  const q0 = query.get('tab'); const q = (q0 === 'payments' ? 'transactions' : q0) as Tab | null
   const tab: Tab = q && TABS.includes(q) ? q : 'overview'
   const f = useFilters(query, DEFAULT_PERIOD[tab])
   const counts = useDB(d => ({ tx: d.payments.length, inv: d.invoices.length, out: finance.outstanding(d).length, overdue: finance.outstandingTotal(d).overdue.length, ex: d.expenses.length, rf: d.refunds.length }))

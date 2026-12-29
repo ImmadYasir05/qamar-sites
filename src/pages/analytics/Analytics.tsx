@@ -418,7 +418,7 @@ function FootballReport({ c }: { c: Ctx }) {
       </Panel>
       <Panel title="Members">
         <div className="eyebrow mb8">By status</div>
-        <HBars rows={data.status.map(([s, n]) => ({ label: <Status value={s} />, value: n, color: DIV_COLORS.strikers, onClick: () => navigate(`/football?status=${s}`) }))} />
+        <HBars rows={data.status.map(([s, n]) => ({ label: <Status value={s} />, value: n, color: DIV_COLORS.strikers, onClick: () => navigate(`/football?tab=members`) }))} />
         <div className="eyebrow mt16 mb8">By membership</div>
         <HBars rows={data.type.map(([s, n]) => ({ label: s.charAt(0).toUpperCase() + s.slice(1), value: n, color: DIV_COLORS.strikers }))} />
         <div className="eyebrow mt16 mb8">By group</div>
@@ -579,8 +579,8 @@ function TasksReport({ c }: { c: Ctx }) {
     <div className="stats">
       <Stat label="Due in period" value={fmtNum(data.cur.due)} delta={chg(c, data.cur.due, data.prev.due)} hint={prevHint(c, data.prev.due)} />
       <Stat label="Completion rate" value={data.cur.due ? fmtPct(data.cur.done / data.cur.due) : '—'} hint={c.compare && data.prev.due ? <>Previous: {fmtPct(data.prev.done / data.prev.due)}</> : `${data.cur.done} of ${data.cur.due}`} />
-      <Stat label="Overdue now" value={<span className={data.overdue ? 'down' : ''}>{fmtNum(data.overdue)}</span>} to="/operations?filter=overdue" />
-      <Stat label="Blocked" value={fmtNum(data.blocked)} to="/operations?status=blocked" />
+      <Stat label="Overdue now" value={<span className={data.overdue ? 'down' : ''}>{fmtNum(data.overdue)}</span>} to="/operations" />
+      <Stat label="Blocked" value={fmtNum(data.blocked)} to="/operations" />
       <Stat label="Created by automations" value={fmtNum(data.auto)} hint={c.p.label} />
     </div>
     <Panel title="By division" tight><DataTable rows={data.byDiv as R[]} rowKey={r => r.id} dense columns={cols('Division', r => `/operations?division=${r.id}`)} /></Panel>

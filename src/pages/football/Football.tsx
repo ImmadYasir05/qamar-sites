@@ -286,8 +286,8 @@ function Volunteers() {
 // ================================================================== Sponsorship
 function Sponsorship() {
   const threads = useDB(d => d.threads.filter(t => t.category === 'partnerships').sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)))
-  return <Panel title="Sponsorship and partnership enquiries" sub="Handled in the shared inbox" tight actions={<Btn size="xs" icon="inbox" to="/inbox?category=partnerships">Open in inbox</Btn>}>
-    <div className="divide">{threads.map(t => <a key={t.id} href={`#/inbox?category=partnerships&thread=${t.id}`} className="list-row">
+  return <Panel title="Sponsorship and partnership enquiries" sub="Handled in the shared inbox" tight actions={<Btn size="xs" icon="inbox" to="/inbox?cat=partnerships">Open in inbox</Btn>}>
+    <div className="divide">{threads.map(t => <a key={t.id} href={`#/inbox?cat=partnerships&thread=${t.id}`} className="list-row">
       <Icon name="mail" />
       <div className="grow" style={{ minWidth: 0 }}><div className="strong ellipsis">{t.subject}</div><div className="xs faint ellipsis">{t.name} · {t.email} · {relTime(t.updatedAt)}</div></div>
       <Status value={t.status} /><UserAvatar id={t.assigneeId} />

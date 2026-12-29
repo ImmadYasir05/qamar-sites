@@ -155,7 +155,7 @@ export default function Overview({ query }: PageProps) {
     <PageHeader title="Overview" sub={<>{fmtDate(today(), { weekday: true, year: true })} · {scopeName} · {p.label}{per.key === 'custom' ? ` (${fmtRange(p.from, p.to)})` : ''}</>}
       actions={<>
         <PeriodControl value={per.key} custom={per.custom} onKey={per.setKey} onCustom={per.setCustom} />
-        <Btn size="sm" icon="grid" onClick={() => setCustomOpen(true)}>Customize</Btn>
+        <Btn size="sm" icon="grid" onClick={() => setCustomOpen(true)}>Customise</Btn>
         <Btn size="sm" icon="chart" to="/analytics">Analytics</Btn>
       </>} />
 
@@ -280,7 +280,7 @@ export default function Overview({ query }: PageProps) {
 
 function MetricsModal({ open, onClose, value, onChange, scope }: { open: boolean; onClose: () => void; value: MetricId[]; onChange: (v: MetricId[]) => void; scope: Scope }) {
   const toggle = (id: MetricId, on: boolean) => onChange(on ? METRIC_META.map(m => m.id).filter(x => x === id || value.includes(x)) : value.filter(x => x !== id))
-  return <Modal open={open} onClose={onClose} title="Customize key figures" sub="Choose which metrics show on the overview. Saved for this browser session."
+  return <Modal open={open} onClose={onClose} title="Customise key figures" sub="Choose which metrics show on the overview. Saved for this browser session."
     footer={<><Btn variant="ghost" onClick={() => onChange(DEFAULT_METRICS)}>Reset to default</Btn><Btn variant="primary" onClick={onClose}>Done</Btn></>}>
     <div className="ov-cust">{METRIC_META.map(m => <label key={m.id}>
       <Switch checked={value.includes(m.id)} onChange={v => toggle(m.id, v)} />

@@ -6,7 +6,7 @@ import type * as T from './types'
 import { rng, uid } from '@/lib/ids'
 import { addDays, today, zonedToISO, weekday, slugify, startOfMonth, endOfMonth, addMonths, ORG_TZ, toMinor, dateInTz } from '@/lib/format'
 
-export const DEMO_VERSION = 3
+export const DEMO_VERSION = 4
 export const VERIFIED_AT = '2026-12-29T07:49:00Z'
 const SITE = 'sahraandsoul.com'
 
@@ -85,7 +85,7 @@ export function createSeed(now = new Date()): T.DB {
     const c: T.Contact = {
       id: p.id ?? uid('con'), firstName: p.firstName, lastName: p.lastName,
       email: p.email ?? `${p.firstName}.${p.lastName}`.toLowerCase().replace(/[^a-z.]/g, '') + '@example.com',
-      phone: p.phone ?? `(555) 01${String(R.int(0, 99)).padStart(2, '0')}`,
+      phone: p.phone ?? `(555) ${String(100 + contacts.length).padStart(3, '0')}-01${String(contacts.length % 100).padStart(2, '0')}`,
       city, region, divisions: p.divisions ?? ['soul'], tags: p.tags ?? [], ownerId: p.ownerId ?? R.pick(owners),
       source: p.source ?? R.pick(['website', 'instagram', 'referral', 'event', 'jotform', 'google-forms', 'whatsapp'] as const),
       communityMember: p.communityMember ?? R.chance(0.7), newsletter: p.newsletter ?? R.chance(0.75),
@@ -570,7 +570,7 @@ export function createSeed(now = new Date()): T.DB {
   task('Final briefing call agenda', { projectId: 'prj_umrah', division: 'soul', assigneeId: 'u_ameena', dueDate: d(8), related: E('exp_umrah') })
   task('Book coach Jeddah → Makkah', { projectId: 'prj_umrah', division: 'soul', assigneeId: 'u_noor', status: 'done', related: E('exp_umrah') })
   task('Packing guide sent to participants', { projectId: 'prj_umrah', division: 'soul', assigneeId: 'u_noor', status: 'done', related: E('exp_umrah') })
-  task('Train tickets Makkah → Madinah (opens 30 days before)', { projectId: 'prj_umrah', division: 'soul', assigneeId: 'u_noor', dueDate: d(-2), priority: 'high', related: E('exp_umrah'), status: 'blocked', description: 'Waiting for ticket release (demo).' })
+  task('Train tickets Makkah → Madinah (opens 30 days before)', { id: 'tsk_train', projectId: 'prj_umrah', division: 'soul', assigneeId: 'u_noor', dueDate: d(-2), priority: 'high', related: E('exp_umrah'), status: 'blocked', description: 'Waiting for ticket release (demo).' })
   const t1 = task('Review new Bangladesh applications', { projectId: 'prj_bd', division: 'soul', assigneeId: 'u_noor', dueDate: d(0), priority: 'high', related: E('exp_bangladesh'), status: 'in-progress' })
   task('Visa guidance pack for accepted participants', { projectId: 'prj_bd', division: 'soul', assigneeId: 'u_noor', dueDate: d(6), related: E('exp_bangladesh'), dependsOn: [t1.id] })
   task('Confirm partner programme schedule', { projectId: 'prj_bd', division: 'soul', assigneeId: 'u_ameena', dueDate: d(10), priority: 'high', related: E('exp_bangladesh') })
@@ -643,7 +643,7 @@ export function createSeed(now = new Date()): T.DB {
     { id: uid('ntf'), kind: 'content', title: 'Email ready for your approval', body: 'Bangladesh: email to alumnae.', at: at(-1, '16:20'), read: false, href: '/marketing?tab=email&id=em_bd_alumnae', division: 'soul' },
     { id: uid('ntf'), kind: 'class', title: 'Fajr Move Club tomorrow', body: 'Next class and registrations.', at: at(0, '05:00'), read: true, href: '/strength?tab=classes', division: 'strength' },
     { id: uid('ntf'), kind: 'integration', title: 'Automation could not finish', body: 'Payment overdue: missing invoice link while Stripe is in demo mode.', at: at(-1, '08:01'), read: false, href: '/automations?id=auto_overdue', division: undefined },
-    { id: uid('ntf'), kind: 'task', title: 'Task overdue: train tickets', body: 'Blocked, waiting for ticket release.', at: at(-1, '09:00'), read: true, href: '/operations?task=x', division: 'soul' },
+    { id: uid('ntf'), kind: 'task', title: 'Task overdue: train tickets', body: 'Blocked, waiting for ticket release.', at: at(-1, '09:00'), read: true, href: '/operations?task=tsk_train', division: 'soul' },
     { id: uid('ntf'), kind: 'pass', title: '6 class passes expire this week', body: 'Renewal opportunities.', at: at(-1, '07:00'), read: true, href: '/strength?tab=passes', division: 'strength' },
   ]
   const activity: T.Activity[] = []

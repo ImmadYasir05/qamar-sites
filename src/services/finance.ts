@@ -53,6 +53,8 @@ export function updateInvoice(id: string, patch: Partial<Invoice>) { require('fi
 export function recordSimulatedPayment(p: { contactId: string; invoiceId?: string; division: DivisionId; experienceId?: string; amount: Money; method: Payment['method']; kind: Payment['kind']; description: string }) {
   require('finance.write')
   let pay!: Payment
+  if (p.amount.amount <= 0) throw new Error('Enter an amount above zero.')
+  if (p.invoiceId) { const inv = getDB().invoices.find(i => i.id === p.invoiceId); if (inv) { if (inv.currency !== p.amount.currency) throw new Error(`This invoice is in ${inv.currency}.`); const bal = invoiceBalance(inv); if (p.amount.amount > bal) throw new Error(`That is more than the ${fmtMoney({ amount: bal, currency: inv.currency })} balance.`) } }
   mutate(d => {
     pay = { ...p, id: uid('pay'), reference: `DEMO-PAY-${Math.floor(Math.random() * 90000 + 10000)}`, status: 'succeeded', at: new Date().toISOString(), simulated: true, recordedBy: d.settings.currentUserId }
     d.payments.unshift(pay)
