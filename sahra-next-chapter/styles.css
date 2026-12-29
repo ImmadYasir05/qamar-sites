@@ -644,3 +644,8 @@ body.is-present .ch.open,body.is-present .ch.close{background:#20160f}
   .road__panel{display:grid!important}
   .pricing{display:none!important}
 }
+
+/* ---------- Narrow screens: keep grid children inside the page ---------- */
+:where(.split,.split--even,.obs,.partner,.journey__panel,.cmd__body,.cmd-live,.eco,.campaign,.preview-pair,.emails,.estage,.segments,.dlg__in,.cal,.manage)>*{min-width:0}
+html{overflow-x:hidden}
+body{overflow-x:clip}
