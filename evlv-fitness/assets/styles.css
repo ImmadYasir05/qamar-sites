@@ -801,3 +801,7 @@ body.leaving main,body.leaving .footer{opacity:0;transition:opacity .3s var(--ea
 .app-mobile-top{display:none;justify-content:space-between;align-items:center;margin:-8px 0 22px}
 .app-mobile-top .side-logo{width:78px;color:var(--white)}
 @media (min-width:1041px) and (max-width:1280px){.span-3{grid-column:span 6}}
+.apply-page .footer{display:none}
+.apply-page .apply-nav{position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(8,8,10,0),var(--obsidian) 22%);margin-top:24px}
+.apply-page .preview-bar{top:calc(var(--nav-h) + 26px);bottom:auto}
+.preview-bar [data-pb-close]{font-size:18px;line-height:1}

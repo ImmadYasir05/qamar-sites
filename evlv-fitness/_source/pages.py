@@ -292,9 +292,9 @@ def challenges(P='../'):
     <div><span class="eyebrow reveal">Register</span><h2 id="reg-title" class="display-m reveal" style="margin-top:24px">Be first<br>for the next<br><span class="accent">intake.</span></h2>
       <p class="muted reveal d1" style="margin-top:20px">Leave your details and you will hear as soon as dates and registration open. No payment is taken here.</p></div>
     <div class="reveal d1">
-      <form name="challenge-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ajax data-done="reg-done" action="{P}challenges/" novalidate>
-        <input type="hidden" name="form-name" value="challenge-interest">
-        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <form name="evlv-challenge-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ajax data-done="reg-done" action="{P}challenges/" novalidate>
+        <input type="hidden" name="form-name" value="evlv-challenge-interest">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form-grid">
           <div class="field"><label for="ci-name">Name</label><input id="ci-name" name="name" autocomplete="name" required data-err="Please add your name."><span class="err" id="ci-name-err"></span></div>
           <div class="field"><label for="ci-email">Email</label><input id="ci-email" name="email" type="email" autocomplete="email" required data-err="Please add a valid email address."><span class="err" id="ci-email-err"></span></div>
@@ -441,9 +441,9 @@ def contact(P='../'):
       <div class="dev-note dev-only" style="margin-top:24px">No phone number or street address has been published. Add them here only if Amina wants them public.</div>
     </div>
     <div class="reveal d1">
-      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ajax data-done="contact-done" action="{P}contact/" novalidate>
-        <input type="hidden" name="form-name" value="contact">
-        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <form name="evlv-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ajax data-done="contact-done" action="{P}contact/" novalidate>
+        <input type="hidden" name="form-name" value="evlv-contact">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form-grid">
           <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required data-err="Please add your name."><span class="err" id="c-name-err"></span></div>
           <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required data-err="Please add a valid email address."><span class="err" id="c-email-err"></span></div>

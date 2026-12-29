@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var U = window.EVLV_UTIL, $ = U.$, $$ = U.$$;
-  var form = $('form[name="coaching-application"]');
+  var form = $('form[name="evlv-coaching-application"]');
   if (!form) return;
   var screens = $$('.q-screen[data-step]', form).filter(function (s) { return s.getAttribute('data-step') !== 'intro'; });
   var intro = $('.q-intro', form);
@@ -11,6 +11,7 @@
   var label = $('[data-step-label]'), bar = $('.apply-progress'), fill = $('.apply-progress i');
   var total = screens.length; // questions + details + review
   var idx = -1;
+  var fromReview = false;
   var reviewIdx = total - 1, detailsIdx = total - 2;
 
   // Preselect from ?type=
@@ -80,20 +81,20 @@
   }
   form.addEventListener('click', function (e) {
     var ed = e.target.closest('[data-edit]');
-    if (ed) { show(parseInt(ed.getAttribute('data-edit'), 10), -1); }
+    if (ed) { fromReview = true; show(parseInt(ed.getAttribute('data-edit'), 10), -1); }
   });
   $('[data-begin]', form).addEventListener('click', function () { show(0, 1); });
   prev.addEventListener('click', function () { if (idx <= 0) { screens.forEach(function (s) { s.classList.remove('active'); }); intro.classList.add('active'); nav.hidden = true; idx = -1; fill.style.width = '0%'; label.textContent = 'Question 1 of ' + (total - 1); return; } show(idx - 1, -1); });
   next.addEventListener('click', function () {
     if (!validate(idx)) return;
-    if (idx < reviewIdx) { show(idx + 1, 1); return; }
+    if (idx < reviewIdx) { if (fromReview) { fromReview = false; show(reviewIdx, 1); return; } show(idx + 1, 1); return; }
     submit();
   });
   // Auto advance on single choice
   $$('input[type=radio]', form).forEach(function (r) {
     r.addEventListener('change', function () {
       var err = $('[data-err]', screens[idx]); if (err) err.textContent = '';
-      setTimeout(function () { if (screens[idx] && screens[idx].contains(r)) show(idx + 1, 1); }, 320);
+      setTimeout(function () { if (screens[idx] && screens[idx].contains(r)) { if (fromReview) { fromReview = false; show(reviewIdx, 1); } else show(idx + 1, 1); } }, 320);
     });
   });
   $$('input[data-group]', form).forEach(function (c) {

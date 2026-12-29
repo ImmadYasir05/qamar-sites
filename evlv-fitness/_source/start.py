@@ -60,9 +60,9 @@ def start(P='../'):
     body = f'''<div class="apply-shell wrap">
   <div class="apply-top"><span class="eyebrow">Start your journey</span><span class="caps muted" data-step-label aria-live="polite">Question 1 of {n+1}</span></div>
   <div class="apply-progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-  <form class="apply-stage" name="coaching-application" method="POST" action="{P}start/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-    <input type="hidden" name="form-name" value="coaching-application">
-    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <form class="apply-stage" name="evlv-coaching-application" method="POST" action="{P}start/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="evlv-coaching-application">
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     <div class="q-intro q-screen active" data-step="intro">
       <span class="eyebrow">Coaching application</span>
       <h1 class="display-xl" style="margin:24px 0 24px">Your next chapter<br><span class="accent">starts here.</span></h1>
@@ -85,4 +85,4 @@ def start(P='../'):
     <div class="btn-row" style="margin-top:36px"><a class="btn btn-primary" href="{P}">Back to home {ARROW}</a><a class="btn btn-ghost" href="https://www.instagram.com/ev0lve.fitness/" target="_blank" rel="noopener">Follow on Instagram</a></div>
   </div>
 </div>'''
-    return page('start/', 'Start Your Journey | EVLV Fitness Coaching Application', 'Apply for personal training, online coaching, group classes or the 8 week challenge with Amina at EVLV Fitness. Nine short questions, about two minutes.', 'apply', body, P, scripts=('apply.js',), mobile_cta=False)
+    return page('start/', 'Start Your Journey | EVLV Fitness Coaching Application', 'Apply for personal training, online coaching, group classes or the 8 week challenge with Amina at EVLV Fitness. Nine short questions, about two minutes.', 'apply', body, P, scripts=('apply.js',), mobile_cta=False, body_cls='apply-page')

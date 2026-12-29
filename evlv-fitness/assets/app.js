@@ -51,6 +51,11 @@
       location.reload();
     });
   }
+  var pbc = $('[data-pb-close]');
+  if (pbc) {
+    try { if (sessionStorage.getItem('evlv-pb-hidden')) bar.classList.add('hide'); } catch (e) {}
+    pbc.addEventListener('click', function () { bar.classList.add('hide'); try { sessionStorage.setItem('evlv-pb-hidden', '1'); } catch (e) {} });
+  }
   var back = $('[data-view-preview]');
   if (back) {
     try { if (sessionStorage.getItem('evlv-view') === 'production' && C.mode !== 'production') back.hidden = false; } catch (e) {}

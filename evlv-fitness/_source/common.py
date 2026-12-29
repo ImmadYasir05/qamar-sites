@@ -149,7 +149,7 @@ def footer(P, mobile_cta=True):
   </div>
 </footer>
 {mcta}
-<div class="preview-bar" role="region" aria-label="Preview build notice"><span class="pb-text">Preview build: marked placeholders are hidden at launch</span><button type="button" data-view-toggle>View as launch</button></div>
+<div class="preview-bar" role="region" aria-label="Preview build notice"><span class="pb-text">Preview build: marked placeholders are hidden at launch</span><button type="button" data-view-toggle>View as launch</button><button type="button" data-pb-close aria-label="Hide this notice" style="background:transparent;color:var(--ink);padding:8px">&times;</button></div>
 <button type="button" class="btn btn-light btn-sm" data-view-preview hidden style="position:fixed;z-index:96;left:14px;bottom:calc(14px + env(safe-area-inset-bottom))">Back to preview view</button>'''
 
 def page(path, title, desc, active, body, P, scripts=(), noindex=False, mobile_cta=True, schema='', body_cls='', with_final=False):
