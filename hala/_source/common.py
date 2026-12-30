@@ -3,7 +3,7 @@ import os, json, html, math, random
 HERE = os.path.dirname(__file__)
 BASE = '/hala/'                                   # change to '/' on Hala's own domain
 SITE = 'https://qamar-sites.netlify.app/hala/'    # canonical root; change at launch
-VERSION = '3'
+VERSION = '4'
 IG_HANDLE = 'halaveildesigner'
 IG_URL = 'https://www.instagram.com/halaveildesigner/'
 
@@ -124,14 +124,15 @@ def veil_hero_svg():
                 sc += f' Q{mx:.0f},{my:.0f} {x:.0f},{y:.0f}'
             d = (f'M{ax},{ay} C{a[2]:.0f},{a[3]:.0f} {a[4]:.0f},{a[5]:.0f} {a[0]:.0f},{a[1]:.0f}{sc} '
                  f'C{b[4]:.0f},{b[5]:.0f} {b[2]:.0f},{b[3]:.0f} {ax},{ay}Z')
-            o = op*(0.35 + 0.65*((i*5+L) % 4)/3)
-            parts.append(f'<path d="{d}" fill="url(#tulle)" fill-opacity="{o:.2f}"/>')
+            o = op*(0.45 + 0.55*((i*5+L) % 4)/3)
+            fill = 'url(#shade)' if (i + L) % 3 == 1 else 'url(#tulle)'
+            parts.append(f'<path d="{d}" fill="{fill}" fill-opacity="{o:.2f}"/>')
         for f in folds:
             parts.append(f'<path d="M{ax},{ay} C{f[2]:.0f},{f[3]:.0f} {f[4]:.0f},{f[5]:.0f} {f[0]:.0f},{f[1]:.0f}" fill="none" stroke="#A99A8B" stroke-opacity=".28" stroke-width="1"/>')
         layers.append(f'<g class="sway sway{L}" style="transform-origin:{ax}px {ay}px;animation-duration:{dur}s">{"".join(parts)}</g>')
     return (f'<svg class="veil-art" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
             f'<defs><linearGradient id="tulle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#FBF7F1"/><stop offset="1" stop-color="#EDE3D6"/></linearGradient>'
-            f'<radialGradient id="glow" cx=".62" cy=".2" r=".8"><stop offset="0" stop-color="#FFFDF9"/><stop offset=".55" stop-color="#F3ECE2"/><stop offset="1" stop-color="#E6DACB"/></radialGradient></defs>'
+            f'<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECE3"/><stop offset=".6" stop-color="#E6D9C8"/><stop offset="1" stop-color="#D9C8B2"/></linearGradient><radialGradient id="glow" cx=".62" cy=".2" r=".8"><stop offset="0" stop-color="#FFFDF9"/><stop offset=".55" stop-color="#F3ECE2"/><stop offset="1" stop-color="#E6DACB"/></radialGradient></defs>'
             f'<rect width="{W}" height="{H}" fill="url(#glow)"/>{"".join(layers)}</svg>')
 
 # ---------------------------------------------------------------- navigation

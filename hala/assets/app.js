@@ -58,10 +58,18 @@
   function initReveal() {
     var els = $$('.rv, .split, .mask');
     if (!('IntersectionObserver' in window) || reduced) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    // clipped elements (.mask) can read as invisible, so watch their parent instead
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(function (e) { io.observe(e); });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var t = en.target._revealTarget || en.target;
+        t.classList.add('in'); io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+    els.forEach(function (e) {
+      if (e.classList.contains('mask') && e.parentElement) { var w = e.parentElement; if (!w._revealTarget) { w._revealTarget = e; io.observe(w); } else e.classList.add('in'); }
+      else io.observe(e);
+    });
   }
 
   /* ---------------- nav */

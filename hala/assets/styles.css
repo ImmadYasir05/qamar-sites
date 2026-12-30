@@ -118,7 +118,7 @@ html:not(.js) .loader{display:none}
 
 /* ---------- placeholders */
 .ph{position:relative;margin:0;overflow:hidden;background:linear-gradient(160deg,#F5EFE7 0%,#EDE3D6 55%,#E4D6C4 100%);color:#B9A58C;isolation:isolate;aspect-ratio:4/5}
-.ph-art{position:absolute;inset:-4%;width:108%;height:108%;transition:transform 1.6s var(--ease)}
+.ph-art{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;transition:transform 1.6s var(--ease)}
 .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 10%,rgba(255,253,249,.7),transparent 60%);z-index:0;pointer-events:none}
 .ph-cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:4px;color:var(--esp)}
 .ph-tag{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
@@ -703,3 +703,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .testi-slide{display:none;flex-direction:column;align-items:center;gap:22px}
 .testi-slide.on{display:flex;animation:fadeup 1s var(--ease)}
 .testi-who{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.mmenu[hidden]{display:none}
+.lb[hidden]{display:none}
+.story-num,.svc-n,.countdown b,.stat b,.mi-n,.tile-meta,.list-num li::before,.pillar .k,.j-meta{font-variant-numeric:lining-nums}
+.foot-base{padding-bottom:64px}
+@media (max-width:860px){.sticky-cta{bottom:calc(74px + env(safe-area-inset-bottom))}.preview-note{bottom:calc(136px + env(safe-area-inset-bottom))}}
