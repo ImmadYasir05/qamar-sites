@@ -53,21 +53,24 @@ header.solid{background:rgba(18,28,51,.96)}
 }
 
 /* hero */
-.hero{position:relative;min-height:100svh;background:var(--navy);color:var(--white);overflow:hidden;display:grid;align-items:end;padding:120px 0 56px}
-.garlands{position:absolute;inset:0 0 auto;height:62%;pointer-events:none;display:flex;justify-content:space-between;padding:0 4%}
+.hero{position:relative;min-height:100svh;background:var(--navy);color:var(--white);overflow:hidden;display:grid;align-items:end;padding:calc(96px + clamp(80px,20vh,190px)) 0 56px}
+.garlands{position:absolute;left:0;right:0;top:72px;height:clamp(80px,20vh,190px);pointer-events:none;display:flex;justify-content:space-between;padding:0 4%}
 .garlands svg{height:100%;width:auto;transform-origin:top center;animation:drop 1.4s cubic-bezier(.2,.8,.2,1) both}
 .garlands svg:nth-child(2n){height:78%;animation-delay:.12s}
 .garlands svg:nth-child(3n){height:56%;animation-delay:.24s}
 @keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
-.hero h1{font-size:clamp(3rem,9.5vw,8rem);line-height:.95}
+.hero h1{font-size:clamp(2.8rem,7.6vw,6.6rem);line-height:.98}
 .hero p{margin:24px 0 32px;font-size:1.2rem;max-width:34ch;color:#E6DFCF}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-ph{aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r)}
+.hero-ph.ph{aspect-ratio:4/5;border-radius:240px 240px var(--r) var(--r)}
+.hero-ph.ph::after{border-radius:232px 232px 10px 10px}
 @media (max-width:860px){
-  .hero{padding-top:96px}
+  .hero{padding-top:calc(84px + clamp(60px,12vh,110px))}
+  .garlands{height:clamp(60px,12vh,110px)}
   .hero-grid{grid-template-columns:1fr;gap:32px}
-  .hero-ph{order:-1;aspect-ratio:5/4;max-height:42svh;border-radius:160px 160px var(--r) var(--r)}
+  .hero-ph.ph{order:-1;aspect-ratio:5/4;max-height:40svh;border-radius:180px 180px var(--r) var(--r)}
+  .hero-ph.ph::after{border-radius:172px 172px 10px 10px}
 }
 
 /* placeholders */
