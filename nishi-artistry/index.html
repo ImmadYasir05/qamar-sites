@@ -462,7 +462,7 @@ html.veil-ready .veil-label .vl-light{opacity:0}
 
   /* Cover */
   .cover{min-height:auto;padding-top:var(--nav-h);display:block}
-  .cover-inner{display:flex;flex-direction:column;min-height:0;padding:22px 0 64px;--mh:clamp(4.4rem,26vw,8.4rem)}
+  .cover-inner{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:22px 0 64px;--mh:clamp(4.4rem,26vw,8.4rem)}
   .cover-text .label{order:1}.masthead{order:2}.cover-visual{order:3}.cover-copy{order:4}
   .cover-text{padding:0}
   .masthead{margin-top:14px}
@@ -480,8 +480,8 @@ html.veil-ready .veil-label .vl-light{opacity:0}
   .veil{height:88svh;min-height:560px}
   .veil-portrait{left:62%;top:46%;width:58vw}
   .veil-copy{top:auto;bottom:16%;transform:none}
-  .veil-copy .vc-1{font-size:clamp(2.9rem,14vw,4.4rem)}
-  .veil-copy .vc-2{font-size:clamp(2.9rem,14vw,4.4rem);margin-left:.9em}
+  .veil-copy .vc-1{font-size:clamp(2.4rem,12.6vw,4.4rem)}
+  .veil-copy .vc-2{font-size:clamp(2.4rem,12.6vw,4.4rem);margin-left:.7em}
   .veil-caption{left:var(--margin);right:auto;bottom:24px;font-size:10.5px;letter-spacing:.16em}
   .veil-label{top:28px}
 
@@ -511,13 +511,15 @@ html.veil-ready .veil-label .vl-light{opacity:0}
   .p4{grid-column:1/13;margin-top:64px}
   .spread-two{margin-top:0}
   .col-foot{flex-direction:column;align-items:flex-start}
-  .col-foot .big{font-size:clamp(2rem,9vw,2.8rem)}
+  .col-foot .big{font-size:clamp(2rem,9vw,2.8rem);display:inline}
+  .col-foot .big .arr-ne{display:inline-block;vertical-align:.12em;margin-left:.2em}
+  .col-foot a{display:grid;gap:10px}
 
   /* Artist */
   .artist .grid{display:flex;flex-direction:column}
-  .artist-head{order:1}
+  .artist-head{order:1;align-self:stretch}
   .artist-visual{order:2;margin-top:40px;width:88%}
-  .artist-body{order:3;margin-top:40px}
+  .artist-body{order:3;margin-top:40px;align-self:stretch}
   .artist-head h2{font-size:clamp(3rem,14vw,4.6rem)}
 
   /* Press */
@@ -1571,7 +1573,7 @@ html.veil-ready .veil-label .vl-light{opacity:0}
         onUpdate: function () { Veil.render(state.p); }
       });
       st = ScrollTrigger.create({
-        trigger: '#edit', start: 'top 62%',
+        trigger: '#edit', start: 'top 52%',
         onEnter: function () { tween.play(); },
         onLeaveBack: function () { tween.reverse(); }
       });
@@ -1635,7 +1637,7 @@ html.veil-ready .veil-label .vl-light{opacity:0}
       var to = dir === 'diag' ? 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' : 'inset(0 0 0 0)';
       if (dir === 'diag') from = 'polygon(0 0, 0 0, 0 0, 0 0)';
       var inner = $('.material-study', fr);
-      var tl = gsap.timeline({ scrollTrigger: { trigger: fr, start: 'top 88%', once: true }, onComplete: function () { gsap.set(fr, { clearProps: 'clipPath' }); } });
+      var tl = gsap.timeline({ scrollTrigger: { trigger: fr, start: 'top 94%', once: true }, onComplete: function () { gsap.set(fr, { clearProps: 'clipPath' }); } });
       tl.fromTo(fr, { clipPath: from }, { clipPath: to, duration: 1.15, ease: EASE_REVEAL }, 0);
       if (inner) tl.fromTo(inner, { scale: 1.045 }, { scale: 1, duration: 1.5, ease: EASE_SOFT, clearProps: 'transform' }, 0);
       track(tl);
