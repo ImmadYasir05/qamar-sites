@@ -306,7 +306,9 @@ a.wm:hover .qf-grow,a.wm:focus-visible .qf-grow{transform:scale(1.08,1.12)}
 .location{background:radial-gradient(60% 80% at 100% 50%,rgba(48,22,32,.6),transparent 70%),linear-gradient(180deg,var(--ink),var(--aubergine) 50%,#1B0F17);padding:clamp(64px,6vw,104px) 0}
 .location .grid{align-items:end}
 .loc-l{grid-column:1/8}
-.loc-l .display{margin-top:26px;font-size:clamp(54px,8vw,124px)}
+.loc-l .display{margin-top:26px;font-size:clamp(54px,6.4vw,112px)}
+.loc-l .display .ln{display:block;white-space:nowrap}
+.loc-l .display .amp{margin-right:.22em}
 .amp{display:inline-block;font-style:italic;color:var(--antique-brass);font-size:1.34em;line-height:.6;margin-right:.04em;vertical-align:-.06em}
 .loc-r{grid-column:9/13;padding-bottom:1.1em}
 .loc-r .lede{font-size:clamp(24px,2.3vw,34px)}
@@ -726,7 +728,7 @@ a.wm:hover .qf-grow,a.wm:focus-visible .qf-grow{transform:scale(1.08,1.12)}
     <div class="grid">
       <div class="loc-l">
         <p class="label rv"><span class="ln"></span>Based in Manchester</p>
-        <h2 class="display rvt" id="location-title">Cheetham Hill<br><span class="amp" aria-hidden="true">&amp;</span><span class="vh">and </span>Crumpsall.</h2>
+        <h2 class="display rvt" id="location-title"><span class="ln">Cheetham Hill</span> <span class="ln"><span class="amp" aria-hidden="true">&amp;</span><span class="vh">and </span>Crumpsall.</span></h2>
       </div>
       <div class="loc-r">
         <p class="lede rv">I’m based in Manchester, and I can travel to you.</p>
