@@ -232,7 +232,7 @@ em { font-style: italic; }
   position: fixed; inset: 0; z-index: 55; display: none; flex-direction: column; justify-content: space-between;
   padding: calc(max(22px, env(safe-area-inset-top)) + 96px) var(--margin) calc(28px + env(safe-area-inset-bottom));
   background: radial-gradient(120% 80% at 15% 0%, #1b4a37 0%, var(--ceremonial) 45%, var(--forest) 100%);
-  color: var(--rice); overflow-y: auto;
+  color: var(--rice); overflow-y: auto; overflow-x: hidden;
 }
 .mobile-menu.is-open { display: flex; }
 .mobile-menu .bg-whisk { position: absolute; right: -30vw; bottom: -12vh; width: 110vw; color: var(--rice); opacity: 0.08; pointer-events: none; }
@@ -701,7 +701,7 @@ em { font-style: italic; }
     </div>
   </div>
 </header>
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+<div class="mobile-menu on-dark" id="mobile-menu" aria-hidden="true">
   <svg class="whisk-svg bg-whisk" viewBox="0 0 400 460" aria-hidden="true" focusable="false"><use href="#whisk"/></svg>
   <nav aria-label="Mobile">
     <ul>
