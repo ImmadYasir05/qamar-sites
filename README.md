@@ -83,3 +83,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `sahra-command/` — Sahra Command, demo admin platform for Sahra & Soul (built output; source on branch sahra-command-source). Fictional data.
 - `evlv-fitness/` — EVLV Fitness (Amina, personal trainer and online coach, multi page site with application flow, client portal and coach dashboard demos)
 - `sweet-eclipse/` — Sweet Eclipse (@sweet_eclipse_cafe, Bay Area mobile coffee cart; 18 page site, refined logo family, eclipse hero film, menu, gallery, 8 step booking flow; built output with concept images, forms in demo mode)
+- `hala/` — Hala Bridal Veil & Styling Atelier (DMV bridal veil and hijab stylist, multi page site, inquiry concierge, portal and dashboard demos)

@@ -1,0 +1,5 @@
+# Move to the domain root at launch.
+User-agent: *
+Disallow: /hala/portal/
+Disallow: /hala/admin/
+Sitemap: https://qamar-sites.netlify.app/hala/sitemap.xml
