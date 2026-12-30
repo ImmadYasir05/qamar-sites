@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dhoom Matcha Le · Matcha cart for events in Texas (design concept)</title>
+<meta name="description" content="Design concept for Dhoom Matcha Le, a premium matcha cart in Texas where Pakistani flavors meet Japanese tradition.">
+<meta name="theme-color" content="#15143A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#15143A; --indigo:#24215C; --dusk:#332D78;
+  --matcha:#8DBA4E; --matcha-deep:#4F7A2A;
+  --crimson:#C8163F; --crimson-deep:#9E0F31;
+  --rose:#F7D4DA; --rosemilk:#FBE7EA; --saffron:#F2B33D; --cream:#F4EEDD;
+  --ink:#15143A;
+  --r:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--rose);background:var(--night);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:.95;letter-spacing:-.02em;font-variation-settings:"wdth" 82}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--crimson);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 5px 0 var(--crimson-deep);transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--crimson-deep)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--crimson-deep)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--rose);color:var(--ink);padding:10px 14px;border-radius:10px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--night)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:24px;letter-spacing:-.02em;font-variation-settings:"wdth" 78;color:var(--rose)}
+.brand svg{width:30px;height:30px}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-weight:600;padding:12px 0}
+.nav ul a:hover{color:var(--matcha)}
+.nav .btn{min-height:46px;padding:0 20px;font-size:16px}
+@media (max-width:820px){.nav ul .hide-s{display:none}.nav ul{gap:0}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 0}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--rose);opacity:0;animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(52px,9vw,124px);color:var(--rosemilk)}
+.hero h1 .g{color:var(--matcha)}
+.hero h1 .r{color:#FF6F8E}
+.hero p.lede{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:26px 0 32px;color:var(--rose)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-weight:600;font-size:15px;color:#CFC9F2}
+.hero .meta span{display:inline-flex;gap:8px;align-items:center}
+.hero .meta span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--matcha)}
+.hero-copy{padding-bottom:64px}
+.horizon{position:relative;display:grid;margin-top:0}
+.horizon span{height:22px}
+.horizon span:nth-child(1){background:var(--dusk);height:18px}
+.horizon span:nth-child(2){background:var(--crimson);height:16px}
+.horizon span:nth-child(3){background:#FF8FA6;height:14px}
+.horizon span:nth-child(4){background:var(--rose);height:12px}
+.horizon span:nth-child(5){background:var(--matcha);height:30px}
+
+/* art directed photo slots */
+.shot{position:relative;overflow:hidden;background:var(--bg,var(--indigo));color:var(--fg,var(--rose));display:flex;align-items:flex-end;isolation:isolate}
+.shot .motif{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.shot figcaption{margin:16px;background:var(--night);color:var(--rose);font-size:14px;font-weight:600;line-height:1.35;padding:9px 14px;border-radius:14px;max-width:calc(100% - 32px)}
+.shot figcaption b{color:var(--matcha);font-weight:700}
+.arch{border-radius:999px 999px 0 0;aspect-ratio:3/4}
+
+/* menu */
+.menu{background:var(--indigo);padding:110px 0 120px;position:relative}
+.sec-h{font-size:clamp(42px,6.4vw,84px);color:var(--rosemilk);max-width:14ch}
+.sec-p{max-width:44ch;margin-top:18px;font-size:19px}
+.picker{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:64px;align-items:center;margin-top:64px}
+.stage{position:relative;display:grid;place-items:center;padding:24px 0}
+.stage .moon{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--dusk);top:2%}
+.glass{position:relative;width:min(300px,72vw);aspect-ratio:5/7}
+.liquid{position:absolute;left:7%;right:7%;top:9%;bottom:3%;clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);display:flex;flex-direction:column-reverse;background:rgba(251,231,234,.06)}
+.layer{height:0;flex:none;position:relative;transition:height .75s cubic-bezier(.6,.1,.2,1),background-color .75s}
+.layer::after{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-radius:50%;background:inherit}
+.layer.t-pist{background-image:radial-gradient(circle,#B5D98A 0 3px,transparent 3.5px),radial-gradient(circle,#6E9A3A 0 2.5px,transparent 3px);background-size:22px 16px,17px 13px;background-position:0 0,8px 6px}
+.layer.t-coco{background-image:radial-gradient(ellipse 5px 2px,#B07A3C 0 100%,transparent 100%),radial-gradient(ellipse 4px 2px,#D9A465 0 100%,transparent 100%);background-size:20px 14px,15px 11px;background-position:0 0,7px 6px}
+.layer.t-dash{background-image:repeating-linear-gradient(135deg,rgba(247,212,218,.18) 0 10px,transparent 10px 20px)}
+.straw{position:absolute;width:7%;height:62%;left:58%;top:-12%;transform:rotate(10deg);transform-origin:bottom;border-radius:8px;background:repeating-linear-gradient(180deg,var(--crimson) 0 16px,var(--rosemilk) 16px 32px);z-index:-1}
+.glass svg.outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flavors{display:flex;flex-wrap:wrap;gap:10px}
+.flavors button{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer;transition:transform .12s,background .2s,color .2s}
+.flavors button:active{transform:scale(.95)}
+.flavors button[aria-pressed="true"]{background:var(--rose);color:var(--ink)}
+.flavor-card{margin-top:34px;min-height:290px}
+.flavor-card h3{font-size:clamp(38px,5vw,64px);color:var(--rosemilk)}
+.flavor-card p{margin-top:12px;font-size:19px;max-width:38ch}
+.layers-list{list-style:none;margin-top:24px;display:grid;gap:10px}
+.layers-list li{display:flex;align-items:center;gap:12px;font-weight:600}
+.layers-list i{width:30px;height:18px;border-radius:9px;flex:none;border:2px solid rgba(247,212,218,.5)}
+.price-gap{margin-top:22px;display:inline-block;font-weight:700;color:var(--saffron)}
+
+/* craft */
+.craft{background:var(--rosemilk);color:var(--ink);padding:120px 0}
+.craft-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.craft h2{font-size:clamp(44px,6.6vw,92px);color:var(--ink)}
+.craft h2 .g{color:var(--matcha-deep)}
+.craft h2 .r{color:var(--crimson)}
+.craft p{font-size:19px;max-width:40ch;margin-top:22px}
+.craft .pair{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.craft .pair span{padding:10px 18px;border-radius:999px;font-weight:700;background:var(--ink);color:var(--rose)}
+.craft .pair span:nth-child(2){background:var(--matcha-deep);color:#fff}
+.craft .pair span:nth-child(3){background:var(--crimson);color:#fff}
+.craft .shot{border-radius:var(--r);aspect-ratio:4/5}
+
+/* events */
+.events{padding:120px 0;background:var(--night)}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;gap:16px;margin-top:56px}
+.tile{border-radius:var(--r);grid-column:span 2;grid-row:span 2;flex-direction:column;align-items:stretch;justify-content:space-between}
+.tile h3{font-size:clamp(30px,3.2vw,44px);margin:22px 22px 0;color:var(--fg,var(--rosemilk))}
+.tile.big{grid-column:span 4;grid-row:span 3}
+.tile.tall{grid-column:span 2;grid-row:span 3}
+.tile.wide{grid-column:span 3}
+.tile.big h3{font-size:clamp(40px,5vw,72px)}
+
+/* booking */
+.book{background:var(--matcha);color:var(--ink);padding:120px 0}
+.book h2{font-size:clamp(44px,6.6vw,92px);color:var(--ink);max-width:13ch}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.steps div{background:var(--ink);color:var(--rose);border-radius:var(--r);padding:28px}
+.steps div:last-child{background:var(--crimson);color:#fff}
+.steps h3{font-size:34px;margin-bottom:12px}
+.steps ul{list-style:none;display:grid;gap:6px;font-size:19px;font-weight:600}
+.steps li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:12px;vertical-align:middle;opacity:.7}
+form{margin-top:56px;background:var(--rosemilk);border-radius:36px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}
+form h3{grid-column:1/-1;font-size:clamp(32px,4vw,48px)}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label,.lbl{font-weight:700;font-size:16px}
+input,select,textarea{font:inherit;font-size:17px;min-height:52px;padding:12px 16px;border-radius:16px;border:2px solid #CDB8C0;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--dusk);box-shadow:0 0 0 3px rgba(51,45,120,.25)}
+.f.bad input,.f.bad select{border-color:var(--crimson)}
+.err{color:var(--crimson-deep);font-size:15px;font-weight:600;min-height:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:999px;border:2px solid #CDB8C0;background:#fff;cursor:pointer;font-weight:600}
+.chips input{width:20px;height:20px;min-height:0;accent-color:var(--crimson)}
+.form-end{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.form-end small{font-size:15px;color:#5A4F6B}
+.done{grid-column:1/-1;display:none;background:var(--ink);color:var(--rose);border-radius:24px;padding:28px;font-size:20px;font-weight:700}
+form.sent .done{display:block}
+form.sent .hide-sent{display:none}
+
+/* faq */
+.faq{background:var(--indigo);padding:110px 0}
+.faq h2{font-size:clamp(40px,5.6vw,76px);color:var(--rosemilk)}
+.faq-list{margin-top:40px;display:grid;gap:12px;max-width:820px}
+details{background:var(--night);border-radius:22px;padding:0 24px}
+summary{cursor:pointer;list-style:none;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;color:var(--matcha);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;font-size:18px}
+.gap{color:var(--saffron);font-weight:700}
+
+/* footer */
+footer{background:var(--night);padding:80px 0 40px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.foot .display{font-size:clamp(46px,7vw,96px);color:var(--rosemilk)}
+.foot .display .g{color:var(--matcha)}
+.links{display:grid;gap:10px;font-size:19px;font-weight:600}
+.links a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.links a:hover{color:var(--matcha)}
+.concept{margin-top:56px;padding-top:24px;border-top:2px solid var(--dusk);font-size:15px;color:#BDB6E6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:900px){
+  .hero-grid,.picker,.craft-grid,.foot{grid-template-columns:1fr}
+  .hero-copy{padding-bottom:8px}
+  .hero .arch{max-width:420px;width:100%;margin:0 auto}
+  .picker{gap:28px}
+  .flavor-card{min-height:0}
+  .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .tile,.tile.wide,.tile.tall{grid-column:span 1;grid-row:span 2}
+  .tile.big{grid-column:span 2;grid-row:span 2}
+  .tile:last-child{grid-column:span 2}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  form{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .menu,.craft,.events,.book,.faq{padding:80px 0}
+  .tile h3{font-size:28px;margin:16px 16px 0}
+  .tile figcaption{font-size:13px;margin:10px;padding:7px 10px}
+  .nav .btn{padding:0 16px;font-size:15px}
+  .brand{font-size:21px}
+}
+@media (max-width:360px){.mosaic{grid-template-columns:1fr}.tile,.tile.big,.tile:last-child{grid-column:span 1}.brand span{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Dhoom Matcha Le home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#8DBA4E"/><path d="M24 8a12 12 0 1 0 9 19a10 10 0 1 1 -9 -19z" fill="#15143A"/><circle cx="29" cy="12" r="2" fill="#F7D4DA"/></svg>
+      <span>Dhoom Matcha Le</span>
+    </a>
+    <ul>
+      <li class="hide-s"><a href="#menu">Menu</a></li>
+      <li class="hide-s"><a href="#events">Events</a></li>
+      <li class="hide-s"><a href="#how">How it works</a></li>
+      <li><a class="btn" href="#book">Book the cart</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span class="r">Rose,</span> mango, cardamom. <span class="g">Then matcha.</span></h1>
+      <p class="lede">A premium matcha cart in Texas that comes to your event. Every drink is made to order with homemade syrups, where Pakistani flavors meet Japanese tradition.</p>
+      <a class="btn" href="#book">Book the cart</a>
+      <div class="meta"><span>Made to order</span><span>Homemade syrups</span><span>Comes to you</span></div>
+    </div>
+    <figure class="shot arch" style="--bg:#24215C">
+      <svg class="motif" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="210" cy="96" r="44" fill="#F7D4DA"/><circle cx="230" cy="84" r="40" fill="#24215C"/>
+        <path d="M0 150 Q75 196 150 160 T300 150" fill="none" stroke="#F7D4DA" stroke-width="2" opacity=".6"/>
+        <g fill="#F2B33D"><circle cx="30" cy="164" r="6"/><circle cx="75" cy="178" r="6"/><circle cx="120" cy="170" r="6"/><circle cx="175" cy="154" r="6"/><circle cx="225" cy="150" r="6"/><circle cx="270" cy="156" r="6"/></g>
+        <rect x="40" y="270" width="220" height="130" rx="10" fill="#15143A"/>
+        <rect x="40" y="258" width="220" height="22" rx="8" fill="#C8163F"/>
+        <g><path d="M92 214h36l-5 48h-26z" fill="#8DBA4E"/><path d="M92 214h36l-1.5 14h-33z" fill="#FBE7EA"/></g>
+        <g><path d="M140 206h36l-5 56h-26z" fill="#C8163F"/><path d="M141 220h34l-3.8 42h-26z" fill="#8DBA4E"/></g>
+        <g><path d="M188 218h34l-5 44h-24z" fill="#F2B33D"/><path d="M189 218h32l-1.3 12h-29.4z" fill="#8DBA4E"/></g>
+        <g fill="#F7D4DA"><circle cx="40" cy="60" r="2"/><circle cx="90" cy="34" r="1.6"/><circle cx="140" cy="70" r="2.2"/><circle cx="60" cy="110" r="1.4"/><circle cx="270" cy="40" r="1.8"/></g>
+      </svg>
+      <figcaption><b>Shot:</b> the cart lit up under string lights at a late night sahoor</figcaption>
+    </figure>
+  </div>
+  <div class="horizon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="menu-h">Pick a flavor. Watch the glass.</h2>
+    <p class="sec-p">Four signatures, all made to order. Tap one to see what goes in.</p>
+    <div class="picker">
+      <div class="stage">
+        <div class="moon" aria-hidden="true"></div>
+        <div class="glass" role="img" id="glass" aria-label="Illustrated glass showing the layers of Roofaza Matcha">
+          <div class="straw" aria-hidden="true"></div>
+          <div class="liquid" id="liquid" aria-hidden="true">
+            <div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div>
+          </div>
+          <svg class="outline" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 10 L95 10 L84 137 L16 137 Z" fill="none" stroke="#FBE7EA" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <path d="M14 22 L22 120" stroke="#FBE7EA" stroke-width="3" stroke-linecap="round" opacity=".45" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="flavors" role="group" aria-label="Choose a flavor" id="flavors">
+          <button type="button" data-f="roofaza" aria-pressed="true">Roofaza</button>
+          <button type="button" data-f="gulab" aria-pressed="false">Gulab Jaamun</button>
+          <button type="button" data-f="mango" aria-pressed="false">Pakistani Mango</button>
+          <button type="button" data-f="coconut" aria-pressed="false">Coconut Cloud</button>
+          <button type="button" data-f="custom" aria-pressed="false">Your own</button>
+        </div>
+        <div class="flavor-card" aria-live="polite">
+          <h3 id="f-name">Roofaza Matcha</h3>
+          <p id="f-desc">Rose and matcha.</p>
+          <ul class="layers-list" id="f-layers"></ul>
+          <span class="price-gap" id="f-price">[PRICE]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="craft" aria-labelledby="craft-h">
+  <div class="wrap craft-grid">
+    <figure class="shot" style="--bg:#C8163F">
+      <svg class="motif" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="200" cy="200" r="150" fill="#9E0F31"/>
+        <rect x="130" y="150" width="140" height="190" rx="26" fill="#FBE7EA"/>
+        <rect x="150" y="120" width="100" height="40" rx="10" fill="#15143A"/>
+        <rect x="142" y="210" width="116" height="118" rx="18" fill="#C8163F"/>
+        <path d="M250 300 C300 300 310 360 300 430" stroke="#C8163F" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <circle cx="300" cy="448" r="12" fill="#C8163F"/>
+        <path d="M70 430 h120 l-12 70 h-96z" fill="#8DBA4E"/>
+      </svg>
+      <figcaption><b>Shot:</b> homemade syrup poured from the jar into a glass</figcaption>
+    </figure>
+    <div>
+      <h2 id="craft-h"><span class="r">Pakistani</span> flavors, <span class="g">Japanese</span> tradition.</h2>
+      <p>Every drink is made to order, right there at the cart, with syrups made in house. Pakistani flavors like rose, gulab jaamun and mango meet the Japanese tradition of matcha, one glass at a time.</p>
+      <div class="pair"><span>Made to order</span><span>Homemade syrups</span><span>Custom flavors on request</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events" aria-labelledby="events-h">
+  <div class="wrap">
+    <h2 class="sec-h" id="events-h">Weddings, sahoor and every party between.</h2>
+    <p class="sec-p">The cart rolls in for big days and late nights alike.</p>
+    <div class="mosaic">
+      <figure class="shot tile big" style="--bg:#24215C">
+        <svg class="motif" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="470" cy="120" r="70" fill="#F7D4DA"/><circle cx="500" cy="100" r="64" fill="#24215C"/>
+          <g fill="#F7D4DA"><circle cx="80" cy="90" r="3"/><circle cx="180" cy="50" r="2"/><circle cx="300" cy="110" r="2.6"/><circle cx="360" cy="40" r="2"/><circle cx="560" cy="250" r="2.4"/></g>
+          <path d="M0 400 V300 Q300 230 600 300 V400z" fill="#15143A"/>
+          <g><path d="M250 250h40l-6 70h-28z" fill="#8DBA4E"/><path d="M310 240h40l-6 80h-28z" fill="#C8163F"/><path d="M314 258h32l-4.6 62h-22.8z" fill="#8DBA4E"/></g>
+        </svg>
+        <h3>Ramadan sahoor</h3>
+        <figcaption><b>Shot:</b> green and crimson glasses on a sahoor table before dawn</figcaption>
+      </figure>
+      <figure class="shot tile tall" style="--bg:#F7D4DA;--fg:#15143A">
+        <svg class="motif" viewBox="0 0 300 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-10 60 Q150 170 310 60" fill="none" stroke="#9E0F31" stroke-width="2"/>
+          <g fill="#C8163F"><circle cx="20" cy="76" r="13"/><circle cx="60" cy="100" r="13"/><circle cx="102" cy="116" r="13"/><circle cx="150" cy="122" r="13"/><circle cx="198" cy="116" r="13"/><circle cx="240" cy="100" r="13"/><circle cx="280" cy="76" r="13"/></g>
+          <g fill="#F2B33D"><circle cx="40" cy="90" r="8"/><circle cx="126" cy="121" r="8"/><circle cx="174" cy="121" r="8"/><circle cx="260" cy="90" r="8"/></g>
+          <g><path d="M70 300h44l-6 90h-32z" fill="#C8163F"/><path d="M186 300h44l-6 90h-32z" fill="#C8163F"/><path d="M128 290h44l-6 100h-32z" fill="#8DBA4E"/></g>
+        </svg>
+        <h3>Weddings</h3>
+        <figcaption><b>Shot:</b> rose glasses lined up on the wedding cart</figcaption>
+      </figure>
+      <figure class="shot tile wide" style="--bg:#8DBA4E;--fg:#15143A">
+        <svg class="motif" viewBox="0 0 450 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 40 Q225 110 450 40" fill="none" stroke="#15143A" stroke-width="2"/>
+          <g><path d="M20 47l30 0l-15 40z" fill="#C8163F"/><path d="M80 62l30 4l-17 38z" fill="#15143A"/><path d="M145 72l30 2l-16 40z" fill="#F7D4DA"/><path d="M210 76l30 0l-15 40z" fill="#C8163F"/><path d="M275 72l30 -2l-14 40z" fill="#15143A"/><path d="M340 62l30 -4l-13 38z" fill="#F7D4DA"/><path d="M400 47l30 0l-15 40z" fill="#C8163F"/></g>
+        </svg>
+        <h3>Festivals</h3>
+        <figcaption><b>Shot:</b> a line of guests at the cart in daylight</figcaption>
+      </figure>
+      <figure class="shot tile wide" style="--bg:#C8163F;--fg:#FBE7EA">
+        <svg class="motif" viewBox="0 0 450 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g><rect x="40" y="40" width="16" height="8" rx="2" fill="#F2B33D" transform="rotate(30 48 44)"/><rect x="120" y="80" width="16" height="8" rx="2" fill="#8DBA4E" transform="rotate(-20 128 84)"/><rect x="220" y="30" width="16" height="8" rx="2" fill="#F7D4DA" transform="rotate(60 228 34)"/><rect x="320" y="90" width="16" height="8" rx="2" fill="#F2B33D" transform="rotate(10 328 94)"/><rect x="400" y="40" width="16" height="8" rx="2" fill="#8DBA4E" transform="rotate(-40 408 44)"/><circle cx="270" cy="120" r="5" fill="#F7D4DA"/><circle cx="80" cy="140" r="5" fill="#F2B33D"/><circle cx="380" cy="150" r="5" fill="#FBE7EA"/></g>
+        </svg>
+        <h3>Private parties</h3>
+        <figcaption><b>Shot:</b> friends clinking pink and green glasses</figcaption>
+      </figure>
+      <figure class="shot tile" style="--bg:#332D78" >
+        <svg class="motif" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 70 C80 40 120 110 200 80 S300 70 300 70 V100 C260 110 240 100 200 110 C120 140 80 70 0 100z" fill="#8DBA4E"/>
+          <circle cx="150" cy="92" r="16" fill="#C8163F"/>
+        </svg>
+        <h3>Office launches</h3>
+        <figcaption><b>Shot:</b> a tray of matcha on a launch table</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="how" aria-labelledby="book-h">
+  <div class="wrap">
+    <h2 id="book-h">Tell us the night. We bring the cart.</h2>
+    <div class="steps">
+      <div><h3>You tell us</h3><ul><li>The date</li><li>Your guest count</li><li>The location</li><li>The vibe</li></ul></div>
+      <div><h3>We handle</h3><ul><li>Setup</li><li>Service</li><li>Cleanup</li></ul></div>
+    </div>
+
+    <form id="book" novalidate aria-labelledby="form-h">
+      <h3 id="form-h" class="hide-sent">Book the cart</h3>
+      <div class="f hide-sent"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+      <div class="f hide-sent"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+      <div class="f hide-sent"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
+      <div class="f hide-sent"><label for="date">Event date</label><input id="date" name="date" type="date" required><span class="err" aria-live="polite"></span></div>
+      <div class="f hide-sent"><label for="type">Type of event</label>
+        <select id="type" name="type" required>
+          <option value="">Choose one</option><option>Wedding</option><option>Ramadan sahoor</option><option>Festival</option><option>Private party</option><option>Office launch</option><option>Something else</option>
+        </select><span class="err" aria-live="polite"></span></div>
+      <div class="f hide-sent"><label for="guests">Guest count</label><input id="guests" name="guests" type="number" min="1" inputmode="numeric" required><span class="err" aria-live="polite"></span></div>
+      <div class="f full hide-sent"><label for="loc">Location</label><input id="loc" name="location" placeholder="City and venue" required><span class="err" aria-live="polite"></span></div>
+      <fieldset class="f full hide-sent" style="border:0"><legend class="lbl" style="margin-bottom:8px">Flavors you have in mind</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="flavors" value="Roofaza">Roofaza</label>
+          <label><input type="checkbox" name="flavors" value="Gulab Jaamun">Gulab Jaamun</label>
+          <label><input type="checkbox" name="flavors" value="Pakistani Mango">Pakistani Mango</label>
+          <label><input type="checkbox" name="flavors" value="Coconut Cloud">Coconut Cloud</label>
+          <label><input type="checkbox" name="flavors" value="Custom">A custom flavor</label>
+        </div>
+      </fieldset>
+      <div class="f full hide-sent"><label for="vibe">The vibe</label><textarea id="vibe" name="vibe" placeholder="Colors, theme, the feeling you want"></textarea></div>
+      <div class="form-end hide-sent"><button class="btn" type="submit">Book the cart</button><small>This concept form is a preview and sends nothing.</small></div>
+      <div class="done" role="status" tabindex="-1" id="done">Preview only, nothing was sent.</div>
+    </form>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Good to know</h2>
+    <div class="faq-list">
+      <details><summary>What do you take care of at the event?</summary><p>Setup, service and cleanup. You tell us the date, guest count, location and vibe.</p></details>
+      <details><summary>Can we have a flavor that is not on the menu?</summary><p>Yes. Custom flavors are made on request.</p></details>
+      <details><summary>How much does it cost?</summary><p><span class="gap">[PRICING]</span></p></details>
+      <details><summary>Where do you travel?</summary><p>The cart is based in Texas. Service area: <span class="gap">[SERVICE AREA]</span></p></details>
+      <details><summary>How far ahead should we book?</summary><p><span class="gap">[BOOKING NOTICE]</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p class="display">Dhoom Matcha <span class="g">Le</span></p>
+      <div class="links">
+        <a href="mailto:hello@dhoommatchale.com">hello@dhoommatchale.com</a>
+        <a href="https://www.instagram.com/dhoom.matcha.le.dtx/" rel="noopener">Instagram @dhoom.matcha.le.dtx</a>
+        <a class="btn" href="#book" style="justify-self:start;margin-top:8px">Book the cart</a>
+      </div>
+    </div>
+    <div class="concept"><span>Design concept by SteepSites. Not the official website.</span><span>Premium matcha cart in Texas</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var C={crimson:'#C8163F',rose:'#E8577A',cardamom:'#EEE2BE',matcha:'#8DBA4E',cer:'#5E9632',mango:'#F2B33D',cocsyrup:'#F4EEDD',milk:'#FBF6F2',foam:'#FFFFFF',pist:'#9CC56A',toast:'#E9CFA2',dash:'#3A3485'};
+  var F={
+    roofaza:{n:'Roofaza Matcha',d:'Rose and matcha.',L:[['Rose',C.crimson,36],['Matcha',C.matcha,48]]},
+    gulab:{n:'Gulab Jaamun Matcha',d:'Cardamom, rose and pistachio.',L:[['Rose',C.rose,26],['Cardamom',C.cardamom,24],['Matcha',C.matcha,28],['Pistachio',C.pist,9,'t-pist']]},
+    mango:{n:'Pakistani Mango Matcha',d:'Coconut syrup, milk and ceremonial grade matcha.',L:[['Coconut syrup',C.cocsyrup,12],['Mango',C.mango,30],['Milk',C.milk,18],['Ceremonial grade matcha',C.cer,26]]},
+    coconut:{n:'Coconut Cloud Matcha',d:'Coconut syrup, cold foam and toasted coconut.',L:[['Coconut syrup',C.cocsyrup,18],['Matcha',C.matcha,38],['Cold foam',C.foam,22],['Toasted coconut',C.toast,7,'t-coco']]},
+    custom:{n:'Your own flavor',d:'Custom flavors on request. Tell us what you have in mind when you book.',L:[['Your base',C.dash,28,'t-dash'],['Your syrup',C.dash,26,'t-dash'],['Matcha',C.matcha,28]]}
+  };
+  var layers=[].slice.call(document.querySelectorAll('#liquid .layer'));
+  var nameEl=document.getElementById('f-name'),descEl=document.getElementById('f-desc'),listEl=document.getElementById('f-layers'),glass=document.getElementById('glass');
+  function show(k){
+    var f=F[k];
+    layers.forEach(function(el,i){var l=f.L[i];el.className='layer'+(l&&l[3]?' '+l[3]:'');if(l){el.style.backgroundColor=l[1];el.style.height=l[2]+'%';}else{el.style.height='0%';}});
+    nameEl.textContent=f.n;descEl.textContent=f.d;
+    listEl.innerHTML='';
+    f.L.slice().reverse().forEach(function(l){var li=document.createElement('li');li.innerHTML='<i style="background:'+l[1]+'"></i>'+l[0];listEl.appendChild(li);});
+    glass.setAttribute('aria-label','Illustrated glass showing the layers of '+f.n);
+    document.querySelectorAll('#flavors button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===k?'true':'false');});
+  }
+  document.getElementById('flavors').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.f);});
+  /* pour on load */
+  requestAnimationFrame(function(){setTimeout(function(){show('roofaza')},250)});
+
+  /* stars */
+  var s=document.getElementById('stars');
+  for(var i=0;i<38;i++){var d=document.createElement('i');d.style.left=(Math.random()*100)+'%';d.style.top=(Math.random()*80)+'%';d.style.animationDelay=(Math.random()*3.6)+'s';var z=Math.random()<.25?5:3;d.style.width=d.style.height=z+'px';s.appendChild(d);}
+
+  /* preview form: validates, sends nothing */
+  var form=document.getElementById('book');
+  function check(el){
+    var box=el.closest('.f'),err=box.querySelector('.err'),msg='';
+    var v=el.value.trim();
+    if(el.required&&!v)msg='Please fill this in.';
+    else if(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(v))msg='That email does not look right.';
+    else if(el.type==='tel'&&v.replace(/\D/g,'').length<7)msg='Please add a phone number we can reach.';
+    else if(el.type==='number'&&(+v<1))msg='How many guests are you expecting?';
+    box.classList.toggle('bad',!!msg);if(err)err.textContent=msg;return !msg;
+  }
+  var req=[].slice.call(form.querySelectorAll('[required]'));
+  req.forEach(function(el){el.addEventListener('blur',function(){if(el.value)check(el)});el.addEventListener('input',function(){if(el.closest('.f').classList.contains('bad'))check(el)});});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true,first=null;
+    req.forEach(function(el){if(!check(el)){ok=false;first=first||el;}});
+    if(!ok){first.focus();return;}
+    form.classList.add('sent');
+    var d=document.getElementById('done');d.focus();
+  });
+})();
+</script>
+</body>
+</html>
