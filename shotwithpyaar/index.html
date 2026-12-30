@@ -401,6 +401,7 @@ a:hover .ar--n,a:focus-visible .ar--n{transform:translateY(-3px)}
 /* hero opening sequence: native CSS, so the final state is the natural state */
 @media (prefers-reduced-motion:no-preference){
   .hero__plate .exposure__light{animation:expose 1.7s .05s var(--ease) backwards,drift 6.5s 1.9s ease-in-out}
+  .hero__plate .exposure__light{inset:-14%}
   .hero__spill{animation:fade 2s .05s var(--ease) backwards}
   .hero__leak{animation:leak 1.6s .35s var(--ease) backwards}
   .site-header .hdr{animation:navIn .7s .1s var(--ease) backwards}
@@ -538,7 +539,7 @@ a:hover .ar--n,a:focus-visible .ar--n{transform:translateY(-3px)}
 .svc-row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(223,202,239,.06),rgba(223,202,239,0) 70%);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
 .svc-row__n{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--t-light-2);padding-top:14px}
 .svc-row__t{font-family:var(--f-serif);font-optical-sizing:auto;font-weight:400;font-size:clamp(32px,calc(1.9vw + 14px),54px);line-height:1.06;letter-spacing:-.035em;transition:transform .45s var(--ease)}
-.svc-row__t .plus{font-style:normal;color:var(--lilac);margin-right:.18em}
+.svc-row__t .plus{font-style:normal;color:var(--lilac)}
 .svc-row__t .it{color:var(--lavender)}
 .svc-row__d p{color:var(--t-light-2);max-width:440px}
 .svc-row__d .svc-row__detail{margin-top:16px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac)}
@@ -1114,7 +1115,7 @@ a:hover .ar--n,a:focus-visible .ar--n{transform:translateY(-3px)}
       </li>
       <li class="svc-row" data-reveal>
         <span class="svc-row__n" aria-hidden="true">03</span>
-        <h3 class="svc-row__t"><span class="ln">Photography</span><span class="ln"><span class="plus">+</span>Content <span class="it">Creation</span></span></h3>
+        <h3 class="svc-row__t"><span class="ln">Photography</span><span class="ln"><span class="plus">+</span> Content <span class="it">Creation</span></span></h3>
         <div class="svc-row__d">
           <p>Edited photographs and next-day reels, bringing still moments and movement together.</p>
           <p class="svc-row__detail">Photography &nbsp;/&nbsp; Content creation</p>
