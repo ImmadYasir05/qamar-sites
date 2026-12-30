@@ -21,6 +21,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+section[id],form[id]{scroll-margin-top:84px}
 body{font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--rose);background:var(--night);overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
@@ -79,7 +80,7 @@ header{position:sticky;top:0;z-index:20;background:var(--night)}
 .picker{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:64px;align-items:center;margin-top:64px}
 .stage{position:relative;display:grid;place-items:center;padding:24px 0}
 .stage .moon{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--dusk);top:2%}
-.glass{position:relative;width:min(300px,72vw);aspect-ratio:5/7}
+.glass{position:relative;width:min(300px,72vw);aspect-ratio:5/7;isolation:isolate}
 .liquid{position:absolute;left:7%;right:7%;top:9%;bottom:3%;clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);display:flex;flex-direction:column-reverse;background:rgba(251,231,234,.06)}
 .layer{height:0;flex:none;position:relative;transition:height .75s cubic-bezier(.6,.1,.2,1),background-color .75s}
 .layer::after{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-radius:50%;background:inherit}
@@ -120,7 +121,7 @@ header{position:sticky;top:0;z-index:20;background:var(--night)}
 .tile h3{font-size:clamp(30px,3.2vw,44px);margin:22px 22px 0;color:var(--fg,var(--rosemilk))}
 .tile.big{grid-column:span 4;grid-row:span 3}
 .tile.tall{grid-column:span 2;grid-row:span 3}
-.tile.wide{grid-column:span 3}
+.tile.wide{grid-column:span 2}
 .tile.big h3{font-size:clamp(40px,5vw,72px)}
 
 /* booking */
@@ -182,7 +183,6 @@ footer{background:var(--night);padding:80px 0 40px}
   .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
   .tile,.tile.wide,.tile.tall{grid-column:span 1;grid-row:span 2}
   .tile.big{grid-column:span 2;grid-row:span 2}
-  .tile:last-child{grid-column:span 2}
 }
 @media (max-width:640px){
   body{font-size:16.5px}
@@ -194,7 +194,7 @@ footer{background:var(--night);padding:80px 0 40px}
   .nav .btn{padding:0 16px;font-size:15px}
   .brand{font-size:21px}
 }
-@media (max-width:360px){.mosaic{grid-template-columns:1fr}.tile,.tile.big,.tile:last-child{grid-column:span 1}.brand span{font-size:19px}}
+@media (max-width:360px){.mosaic{grid-template-columns:1fr}.tile,.tile.big{grid-column:span 1}.brand span{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -329,8 +329,8 @@ footer{background:var(--night);padding:80px 0 40px}
       </figure>
       <figure class="shot tile wide" style="--bg:#8DBA4E;--fg:#15143A">
         <svg class="motif" viewBox="0 0 450 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path d="M0 40 Q225 110 450 40" fill="none" stroke="#15143A" stroke-width="2"/>
-          <g><path d="M20 47l30 0l-15 40z" fill="#C8163F"/><path d="M80 62l30 4l-17 38z" fill="#15143A"/><path d="M145 72l30 2l-16 40z" fill="#F7D4DA"/><path d="M210 76l30 0l-15 40z" fill="#C8163F"/><path d="M275 72l30 -2l-14 40z" fill="#15143A"/><path d="M340 62l30 -4l-13 38z" fill="#F7D4DA"/><path d="M400 47l30 0l-15 40z" fill="#C8163F"/></g>
+          <g transform="translate(0 120)"><path d="M0 40 Q225 110 450 40" fill="none" stroke="#15143A" stroke-width="2"/>
+          <g><path d="M20 47l30 0l-15 40z" fill="#C8163F"/><path d="M80 62l30 4l-17 38z" fill="#15143A"/><path d="M145 72l30 2l-16 40z" fill="#F7D4DA"/><path d="M210 76l30 0l-15 40z" fill="#C8163F"/><path d="M275 72l30 -2l-14 40z" fill="#15143A"/><path d="M340 62l30 -4l-13 38z" fill="#F7D4DA"/><path d="M400 47l30 0l-15 40z" fill="#C8163F"/></g></g>
         </svg>
         <h3>Festivals</h3>
         <figcaption><b>Shot:</b> a line of guests at the cart in daylight</figcaption>
@@ -344,8 +344,8 @@ footer{background:var(--night);padding:80px 0 40px}
       </figure>
       <figure class="shot tile" style="--bg:#332D78" >
         <svg class="motif" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path d="M0 70 C80 40 120 110 200 80 S300 70 300 70 V100 C260 110 240 100 200 110 C120 140 80 70 0 100z" fill="#8DBA4E"/>
-          <circle cx="150" cy="92" r="16" fill="#C8163F"/>
+          <g transform="translate(0 110)"><path d="M0 70 C80 40 120 110 200 80 S300 70 300 70 V100 C260 110 240 100 200 110 C120 140 80 70 0 100z" fill="#8DBA4E"/>
+          <circle cx="150" cy="92" r="16" fill="#C8163F"/></g>
         </svg>
         <h3>Office launches</h3>
         <figcaption><b>Shot:</b> a tray of matcha on a launch table</figcaption>
