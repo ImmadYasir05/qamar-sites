@@ -661,6 +661,23 @@ em { font-style: italic; }
   .menu-row[aria-pressed="true"], .occ-row[aria-pressed="true"] { outline: 2px solid CanvasText; }
 }
 
+/* Phone recomposition refinements */
+@media (max-width: 860px) {
+  .hero-art { height: clamp(320px, 84vw, 620px); }
+  .hero-caption { left: var(--margin); bottom: 22px; transform: none; justify-items: start; text-align: left; font-size: 10px; gap: 6px; }
+  .hero-caption svg { width: 48px; }
+  .motion-toggle { top: clamp(34px, 8vw, 56px); bottom: auto; right: 14px; min-height: 32px; font-size: 10px; }
+}
+@media (max-width: 640px) {
+  .idea .display em { display: block; }
+  .pour-visual { position: sticky; top: 10px; z-index: 3; background: var(--ivory); padding-bottom: 4px; box-shadow: 0 18px 24px -18px rgba(11, 40, 31, 0.18); }
+  .pour-art { aspect-ratio: 1 / 1; }
+  .pour-art svg { height: 125%; top: -12.5%; }
+  .pour-meta { margin-top: 12px; padding-top: 10px; }
+  .pour-hint { margin-top: 14px; }
+  .custom-flavor .cf-title em { white-space: nowrap; }
+}
+
 </style>
 </head>
 <body>
