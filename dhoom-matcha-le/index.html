@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#123B2C">
-<title>Dhoom Matcha Le — Matcha Cart in Dallas–Fort Worth | Design Concept</title>
-<meta name="description" content="A premium matcha cart for events in Dallas–Fort Worth. Pakistani flavors meet Japanese tradition, with house-made syrups and drinks made to order. A SteepSites design concept.">
+<title>Dhoom Matcha Le — Matcha Cart in Dallas-Fort Worth | Design Concept</title>
+<meta name="description" content="A premium matcha cart for events in Dallas-Fort Worth. Pakistani flavors meet Japanese tradition, with house-made syrups and drinks made to order. A SteepSites design concept.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23123B2C%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23F8F5EC%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M29%2010C26.9%2019.6%2012.9%2030%2015.1%2044.4C16.2%2048.8%2019.4%2050%2021.2%2047.6%22%2F%3E%3Cpath%20d%3D%22M29.7%2010C28.1%2019.6%2017.2%2030%2018.9%2044.4C19.8%2048.8%2022.3%2050%2023.7%2047.6%22%2F%3E%3Cpath%20d%3D%22M30.4%2010C29.3%2019.6%2022%2030%2023.2%2044.4C23.6%2048.8%2025.3%2050%2026.3%2047.6%22%2F%3E%3Cpath%20d%3D%22M31.2%2010C30.6%2019.6%2026.6%2030%2027.2%2044.4C27.6%2048.8%2028.5%2050%2029%2047.6%22%2F%3E%3Cpath%20d%3D%22M32%2010C32%2019.6%2032%2030%2032%2044.4C32%2048.8%2032%2050%2032%2047.6%22%2F%3E%3Cpath%20d%3D%22M32.8%2010C33.4%2019.6%2037.3%2030%2036.7%2044.4C36.4%2048.8%2035.5%2050%2035%2047.6%22%2F%3E%3Cpath%20d%3D%22M33.6%2010C34.7%2019.6%2042.2%2030%2041.1%2044.4C40.4%2048.8%2038.7%2050%2037.7%2047.6%22%2F%3E%3Cpath%20d%3D%22M34.3%2010C35.9%2019.6%2046.6%2030%2044.9%2044.4C44.2%2048.8%2041.7%2050%2040.3%2047.6%22%2F%3E%3Cpath%20d%3D%22M35%2010C37.1%2019.6%2051%2030%2048.8%2044.4C47.8%2048.8%2044.6%2050%2042.8%2047.6%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210%22%20r%3D%222.4%22%20fill%3D%22%2394AD60%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +91,7 @@ em { font-style: italic; }
 
 .display {
   font-family: var(--serif); font-weight: 400; color: var(--ceremonial);
-  line-height: 0.98; letter-spacing: -0.052em; font-optical-sizing: auto;
+  line-height: 0.98; letter-spacing: -0.052em;
 }
 .display em { font-style: italic; font-weight: 400; letter-spacing: -0.045em; }
 .label {
@@ -681,6 +681,26 @@ em { font-style: italic; }
   .process-head .head, .menu-intro .head, .occ-head .head { grid-column: 1 / -1; }
 }
 
+/* Bodoni at a low optical size, so hairlines and crossbars hold up at display sizes */
+.display, .wm-dhoom, .wm-le, .mobile-menu nav a, .pour-name, .menu-name, .custom-flavor .cf-title, .occ-row .occ-name,
+.pause-line, .step-num, .step h3, .form-status p {
+  font-optical-sizing: none; font-variation-settings: "opsz" 18;
+}
+.mobile-menu nav a span.num { font-variation-settings: normal; }
+/* Phone: looser heading line height so ascenders and descenders never touch */
+@media (max-width: 640px) {
+  .display { line-height: 1.1; }
+  .hero-title { line-height: 1.04; }
+  .process-head .second { line-height: 1.12; }
+  .custom-flavor .cf-title { line-height: 1.16; }
+  .menu-name, .occ-row .occ-name, .step h3 { line-height: 1.12; }
+  .pause-line { line-height: 1.1; }
+  .mobile-menu nav a { line-height: 1.12; }
+}
+.wm-dhoom, .wm-le { font-weight: 600; }
+/* The wordmark runs very large in the footer, so it uses an even lower optical size for sturdy crossbars */
+.wm-dhoom, .wm-le { font-variation-settings: "opsz" 9; }
+
 </style>
 </head>
 <body>
@@ -712,7 +732,7 @@ em { font-style: italic; }
     </ul>
   </nav>
   <div class="menu-contact">
-    <p class="label">Dallas–Fort Worth, Texas</p>
+    <p class="label">Dallas-Fort Worth, Texas</p>
     <a href="mailto:hello@dhoommatchale.com">hello@dhoommatchale.com</a>
     <a href="https://www.instagram.com/dhoom.matcha.le.dtx/" target="_blank" rel="noopener noreferrer">@dhoom.matcha.le.dtx<span class="visually-hidden"> on Instagram (opens in a new tab)</span></a>
   </div>
@@ -724,7 +744,7 @@ em { font-style: italic; }
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-copy">
     <div class="hero-copy-inner">
-      <p class="label">Dallas–Fort Worth, Texas</p>
+      <p class="label">Dallas-Fort Worth, Texas</p>
       <h1 class="hero-title display" id="hero-title"><span class="line l1" style="--i:0"><span>Matcha<em>,</em></span></span><span class="line" style="--i:1"><span>made for</span></span><span class="line" style="--i:2"><span>the <em>occasion.</em></span></span></h1>
       <p class="hero-lede hero-rise">A premium matcha cart for your events. Pakistani flavors meet Japanese tradition, with house-made syrups and every drink made to order.</p>
       <div class="hero-actions hero-rise">
@@ -757,8 +777,8 @@ em { font-style: italic; }
 <g clip-path="url(#hpBowlClip)">
 <rect x="60" y="150" width="550" height="530" fill="url(#hpBowl)"/>
 <rect x="60" y="150" width="550" height="530" filter="url(#hpGrain)" opacity=".24"/>
-<text x="610" y="640" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="430" letter-spacing="-6" fill="#0B281F" fill-opacity=".14" transform="translate(3 4)">DML</text>
-<text x="610" y="640" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="430" letter-spacing="-6" fill="#D9E4C3" fill-opacity=".045">DML</text>
+<text x="610" y="640" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="430" letter-spacing="-6" fill="#0B281F" fill-opacity=".14" transform="translate(3 4)">DML</text>
+<text x="610" y="640" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="430" letter-spacing="-6" fill="#D9E4C3" fill-opacity=".045">DML</text>
 <g fill="none" stroke="#D9E4C3" stroke-opacity=".24" stroke-width="1"><path class="hc" d="M565.6 458.9C560.1 495.2 539.1 536.2 513.1 563.4C487.2 590.6 446.9 611.3 409.8 622.1C372.6 632.9 327.8 636.2 290.2 628.1C252.6 620.1 213.4 598.6 184.4 573.9C155.3 549.2 128 514.4 115.7 479.9C103.5 445.4 103.9 403 110.8 366.8C117.7 330.5 132.9 291.1 157 262.4C181.2 233.7 218.8 205.7 255.6 194.6C292.4 183.6 340 186.6 377.8 196.1C415.5 205.6 454.3 226.5 482.3 251.5C510.3 276.5 531.9 311.5 545.8 346.1C559.6 380.7 571 422.7 565.6 458.9Z"/><path class="hc" d="M510.9 512.6C496.4 539.9 465.9 565.1 437.4 579.1C408.9 593.1 371.7 598.7 340 596.6C308.3 594.4 274.7 582 247 566.1C219.3 550.1 191.9 527.4 173.8 501.1C155.8 474.8 140 439.4 138.7 408.4C137.3 377.4 149.9 342 165.7 315C181.6 287.9 206.2 261 233.7 246.1C261.1 231.2 298.3 224.2 330.3 225.6C362.3 226.9 398.1 237.8 425.5 254.2C452.9 270.6 478.3 297 494.7 323.8C511.2 350.7 521.7 384 524.3 415.5C527 446.9 525.4 485.3 510.9 512.6Z"/><path class="hc" d="M442.1 531.1C423.2 547.2 394.8 557.3 370 560.7C345.1 564.1 316.4 560.7 293 551.8C269.5 542.9 247.3 525.7 229.2 507.1C211 488.5 191.7 465 184.1 440.3C176.4 415.5 175.4 382.7 183.2 358.5C190.9 334.3 210.7 310.5 230.4 295C250 279.4 276.6 268.8 301 265.2C325.5 261.7 353 265.6 377.2 273.5C401.4 281.4 428.5 294.1 446.2 312.5C464 331 477.7 359 483.9 384.2C490.1 409.5 490.1 439.6 483.2 464C476.2 488.5 460.9 515 442.1 531.1Z"/><path class="hc" d="M379.8 516.8C362.7 523.7 342.3 527.5 323.9 525.4C305.4 523.4 284.5 515.9 269 504.5C253.6 493 239.8 475 231.1 456.9C222.4 438.8 215.1 415.6 216.6 396C218.2 376.4 228.4 354.4 240.3 339.4C252.2 324.4 270.7 312.3 288 306.1C305.4 299.8 325.8 299.4 344.2 301.9C362.6 304.3 382.2 310.2 398.5 320.7C414.8 331.3 433.4 347.2 442 365C450.6 382.9 452.6 408 450.1 427.8C447.5 447.5 438.4 468.7 426.7 483.5C415 498.4 397 509.8 379.8 516.8Z"/><path class="hc" d="M339.8 487.3C327.4 489.1 312.7 490.4 300.8 485.8C288.9 481.2 276.1 470.8 268.5 459.7C260.9 448.6 256.2 432.7 255.4 419.1C254.6 405.5 258 389.9 263.8 378.1C269.6 366.4 279.9 355.9 290.2 348.6C300.6 341.2 313.6 335.4 325.9 334.1C338.1 332.9 352 336.1 363.8 341.2C375.7 346.2 388.8 354.1 396.9 364.7C405.1 375.3 411.7 391.2 412.6 404.7C413.5 418.3 408.6 434.3 402.4 446C396.1 457.7 385.6 467.9 375.2 474.8C364.8 481.7 352.2 485.5 339.8 487.3Z"/></g>
 <path d="M30 300C150 300 210 362 282 404S420 500 520 466" fill="none" stroke="#BB5269" stroke-width="1.5" stroke-opacity=".9"/>
 <rect x="60" y="150" width="550" height="530" fill="url(#hpInner)"/>
@@ -883,7 +903,7 @@ em { font-style: italic; }
         <p class="label rv-up">The occasions</p>
         <h2 class="display" id="occ-title"><span class="line" style="--d:80"><span>Wherever you</span></span><span class="line" style="--d:190"><span>come <em>together.</em></span></span></h2>
       </div>
-      <p class="rv-up" style="--d:300">We bring the matcha cart to your event in Dallas–Fort Worth.</p>
+      <p class="rv-up" style="--d:300">We bring the matcha cart to your event in Dallas-Fort Worth.</p>
     </div>
     <div class="occ-body">
       <ul class="occ-list" aria-label="Occasions"><li><button class="occ-row" type="button" aria-pressed="true"><span class="occ-name">Weddings</span><span class="occ-num">01</span></button></li><li><button class="occ-row" type="button" aria-pressed="false"><span class="occ-name">Ramadan sahoor</span><span class="occ-num">02</span></button></li><li><button class="occ-row" type="button" aria-pressed="false"><span class="occ-name">Pop-ups</span><span class="occ-num">03</span></button></li><li><button class="occ-row" type="button" aria-pressed="false"><span class="occ-name">Festivals</span><span class="occ-num">04</span></button></li><li><button class="occ-row" type="button" aria-pressed="false"><span class="occ-name">Private parties</span><span class="occ-num">05</span></button></li><li><button class="occ-row" type="button" aria-pressed="false"><span class="occ-name">Office launches</span><span class="occ-num">06</span></button></li></ul>
@@ -899,10 +919,10 @@ em { font-style: italic; }
 <path d="M44 454a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0a6 6 0 0 1 12 0" fill="none" stroke="#BB5269" stroke-opacity=".55" stroke-width=".7"/>
 <g fill="none" stroke="#BB5269" stroke-opacity=".8" stroke-width=".8"><path d="M26 26l8 8M374 26l-8 8M26 474l8-8M374 474l-8-8"/></g>
 <g transform="translate(182 92) scale(.09)" fill="none" stroke="#BB5269" stroke-linecap="round"><path d="M186 24C176.2 120 21.9 224 42.1 368C52.2 412 82.4 424 99.2 400" stroke-width="9"/><path d="M187 24C178 120 33.7 224 52.3 368C63.1 412 91.1 424 106.6 400" stroke-width="9"/><path d="M188.1 24C179.7 120 50 224 67.2 368C74.1 412 99.8 424 114.1 400" stroke-width="9"/><path d="M189.1 24C181.5 120 60.7 224 76.4 368C85.1 412 108.6 424 121.7 400" stroke-width="9"/><path d="M190.2 24C183.3 120 74.8 224 88.9 368C96.3 412 117.5 424 129.3 400" stroke-width="9"/><path d="M191.2 24C185.1 120 89.8 224 102.4 368C107.6 412 126.5 424 137 400" stroke-width="9"/><path d="M192.3 24C187 120 101.4 224 112.4 368C119 412 135.6 424 144.8 400" stroke-width="9"/><path d="M193.4 24C188.8 120 116.7 224 126.2 368C130.5 412 144.7 424 152.6 400" stroke-width="9"/><path d="M194.5 24C190.7 120 130.8 224 138.6 368C142.2 412 154.1 424 160.6 400" stroke-width="9"/><path d="M195.7 24C192.6 120 144.2 224 150.4 368C154.2 412 163.5 424 168.8 400" stroke-width="9"/><path d="M196.8 24C194.6 120 159.9 224 164.5 368C166.4 412 173.2 424 177.1 400" stroke-width="9"/><path d="M198 24C196.6 120 174.6 224 177.5 368C179 412 183.3 424 185.7 400" stroke-width="9"/><path d="M199.3 24C198.8 120 190.7 224 191.8 368C192.3 412 193.9 424 194.8 400" stroke-width="9"/><path d="M200.7 24C201.2 120 209.1 224 208.1 368C207.7 412 206.1 424 205.2 400" stroke-width="9"/><path d="M202 24C203.4 120 225.5 224 222.7 368C221 412 216.7 424 214.3 400" stroke-width="9"/><path d="M203.2 24C205.4 120 240.5 224 236 368C233.6 412 226.8 424 222.9 400" stroke-width="9"/><path d="M204.3 24C207.4 120 254.7 224 248.5 368C245.8 412 236.5 424 231.2 400" stroke-width="9"/><path d="M205.5 24C209.3 120 270.3 224 262.5 368C257.8 412 245.9 424 239.4 400" stroke-width="9"/><path d="M206.6 24C211.2 120 283.2 224 273.7 368C269.5 412 255.3 424 247.4 400" stroke-width="9"/><path d="M207.7 24C213 120 297.3 224 286.2 368C281 412 264.4 424 255.2 400" stroke-width="9"/><path d="M208.8 24C214.9 120 312.4 224 299.8 368C292.4 412 273.5 424 263 400" stroke-width="9"/><path d="M209.8 24C216.7 120 323.6 224 309.4 368C303.7 412 282.5 424 270.7 400" stroke-width="9"/><path d="M210.9 24C218.5 120 338.9 224 323.2 368C314.9 412 291.4 424 278.3 400" stroke-width="9"/><path d="M211.9 24C220.3 120 352.5 224 335.3 368C325.9 412 300.2 424 285.9 400" stroke-width="9"/><path d="M213 24C222 120 363.1 224 344.4 368C336.9 412 308.9 424 293.4 400" stroke-width="9"/><path d="M214 24C223.8 120 379.7 224 359.6 368C347.8 412 317.6 424 300.8 400" stroke-width="9"/></g>
-<text x="200.8" y="286.8" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="66" letter-spacing="-3" fill="#FFFFFF" fill-opacity=".9">Weddings</text>
-<text x="200" y="286" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="66" letter-spacing="-3" fill="#123B2C">Weddings</text>
+<text x="200.8" y="286.8" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="66" letter-spacing="-3" fill="#FFFFFF" fill-opacity=".9">Weddings</text>
+<text x="200" y="286" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="66" letter-spacing="-3" fill="#123B2C">Weddings</text>
 <path d="M160 318h80" stroke="#B39A66" stroke-width=".8"/><path d="M200 313l5 5-5 5-5-5z" fill="#FFFCF4" stroke="#B39A66" stroke-width=".8"/>
-<g transform="translate(146 352) scale(0.72)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#557A35" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
+<g transform="translate(146 352) scale(0.72)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#557A35" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
 <!-- FUTURE PHOTO: Cart at a Ramadan sahoor gathering (4:5 portrait) -->
 <div class="occ-card" data-occ="1"><svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
 <defs><radialGradient id="oc2" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1C4B38"/><stop offset=".55" stop-color="#123B2C"/><stop offset="1" stop-color="#0B281F"/></radialGradient><radialGradient id="oc2g" cx=".5" cy=".42" r=".42"><stop offset="0" stop-color="#B39A66" stop-opacity=".22"/><stop offset="1" stop-color="#B39A66" stop-opacity="0"/></radialGradient></defs>
@@ -910,44 +930,44 @@ em { font-style: italic; }
 <g fill="none" stroke="#B39A66"><rect x="36" y="36" width="328" height="428" stroke-opacity=".55" stroke-width=".8"/><rect x="52" y="52" width="296" height="396" stroke-opacity=".3" stroke-width=".6"/><rect x="68" y="68" width="264" height="364" stroke-opacity=".16" stroke-width=".6"/><rect x="84" y="84" width="232" height="332" stroke-opacity=".1" stroke-width=".6"/></g>
 <g stroke="#B39A66" stroke-opacity=".22" stroke-width=".6"><path d="M120 404H280"/><path d="M114 412H286"/><path d="M108 420H292"/><path d="M102 428H298"/><path d="M96 436H304"/><path d="M90 444H310"/></g>
 <path d="M200 128l6 6-6 6-6-6z" fill="none" stroke="#B39A66" stroke-width=".9"/>
-<text x="200" y="232" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-size="56" letter-spacing="-2.6" fill="#F8F5EC">Ramadan</text>
-<text x="200" y="290" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="56" letter-spacing="-2.4" fill="#D9E4C3">sahoor</text>
-<g transform="translate(150 318) scale(0.66)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="15.5" letter-spacing="3.8" fill="#F8F5EC">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#B39A66" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="13" letter-spacing="2.6" fill="#F8F5EC">LE</text></g></svg></div>
+<text x="200" y="232" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-size="56" letter-spacing="-2.6" fill="#F8F5EC">Ramadan</text>
+<text x="200" y="290" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="56" letter-spacing="-2.4" fill="#D9E4C3">sahoor</text>
+<g transform="translate(150 318) scale(0.66)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="15.5" letter-spacing="3.8" fill="#F8F5EC">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#B39A66" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="13" letter-spacing="2.6" fill="#F8F5EC">LE</text></g></svg></div>
 <!-- FUTURE PHOTO: Cart at a pop-up (4:5 portrait) -->
 <div class="occ-card" data-occ="2"><svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
 <defs><linearGradient id="oc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#557A35"/><stop offset="1" stop-color="#94AD60"/></linearGradient></defs>
 <rect width="400" height="500" fill="url(#oc3)"/>
 <g stroke="#FFFCF4" stroke-opacity=".22" stroke-width=".6"><path d="M0 120H400M0 380H400M260 0V500"/></g>
-<text x="-14" y="312" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="198" letter-spacing="-14" fill="#FFFCF4">Pop-</text>
-<text x="56" y="458" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="198" letter-spacing="-14" fill="#FFFCF4" fill-opacity=".92">ups</text>
+<text x="-14" y="312" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="198" letter-spacing="-14" fill="#FFFCF4">Pop-</text>
+<text x="56" y="458" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="198" letter-spacing="-14" fill="#FFFCF4" fill-opacity=".92">ups</text>
 <text x="28" y="56" font-family="'DM Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="3.6" fill="#0B281F">POP-UPS</text>
-<g transform="translate(268 30) scale(0.6)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="15.5" letter-spacing="3.8" fill="#0B281F">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#0B281F" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="13" letter-spacing="2.6" fill="#0B281F">LE</text></g></svg></div>
+<g transform="translate(268 30) scale(0.6)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="15.5" letter-spacing="3.8" fill="#0B281F">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#0B281F" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="13" letter-spacing="2.6" fill="#0B281F">LE</text></g></svg></div>
 <!-- FUTURE PHOTO: Cart at a festival (4:5 portrait) -->
 <div class="occ-card" data-occ="3"><svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
 <rect width="400" height="500" fill="#F8F5EC"/>
 <g fill="none" stroke-linecap="round"><path d="M-30 150C80 90 160 200 260 150S420 60 450 120" stroke="#BB5269" stroke-width="34" stroke-opacity=".92"/><path d="M-30 210C70 170 190 270 300 220S410 170 440 196" stroke="#E7AA43" stroke-width="22"/><path d="M-20 262C90 240 170 312 280 286S400 250 430 268" stroke="#557A35" stroke-width="12"/><path d="M-20 300C80 290 200 338 300 318" stroke="#BB5269" stroke-width="1.4"/></g>
 <path d="M340 60l6 6-6 6-6-6z" fill="none" stroke="#B39A66"/>
-<text x="30" y="420" font-family="'Bodoni Moda', Didot, Georgia, serif" font-size="78" letter-spacing="-4.4" fill="#123B2C">Festivals</text>
+<text x="30" y="420" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-size="78" letter-spacing="-4.4" fill="#123B2C">Festivals</text>
 <path d="M32 446H190" stroke="#123B2C" stroke-opacity=".4" stroke-width=".8"/>
-<g transform="translate(30 30) scale(0.6)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#557A35" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
+<g transform="translate(30 30) scale(0.6)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#557A35" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
 <!-- FUTURE PHOTO: Cart at a private party (4:5 portrait) -->
 <div class="occ-card" data-occ="4"><svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
 <rect width="400" height="500" fill="#EDD0D3"/>
 <g fill="none" stroke="#123B2C" stroke-width=".9"><path d="M30 70V30H70M330 30H370V70M30 430V470H70M330 470H370V430"/><path d="M40 80V40H80M320 40H360V80M40 420V460H80M320 460H360V420" stroke-opacity=".45" stroke-width=".6"/><ellipse cx="200" cy="232" rx="128" ry="150" stroke-opacity=".55"/><ellipse cx="200" cy="232" rx="136" ry="158" stroke-opacity=".25" stroke-width=".6"/></g>
-<text x="200" y="218" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-size="54" letter-spacing="-2.6" fill="#123B2C">Private</text>
-<text x="200" y="272" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="54" letter-spacing="-2.4" fill="#123B2C">parties</text>
+<text x="200" y="218" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-size="54" letter-spacing="-2.6" fill="#123B2C">Private</text>
+<text x="200" y="272" text-anchor="middle" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="54" letter-spacing="-2.4" fill="#123B2C">parties</text>
 <path d="M200 300l5 5-5 5-5-5z" fill="none" stroke="#BB5269"/>
-<g transform="translate(146 400) scale(0.6)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#123B2C" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
+<g transform="translate(146 400) scale(0.6)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#123B2C" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
 <!-- FUTURE PHOTO: Cart at an office launch (4:5 portrait) -->
 <div class="occ-card" data-occ="5"><svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
 <rect width="400" height="500" fill="#FFFCF4"/>
 <g stroke="#123B2C" stroke-opacity=".08" stroke-width=".6"><path d="M40 0V500"/><path d="M80 0V500"/><path d="M120 0V500"/><path d="M160 0V500"/><path d="M200 0V500"/><path d="M240 0V500"/><path d="M280 0V500"/><path d="M320 0V500"/><path d="M360 0V500"/></g>
 <g stroke="#123B2C" stroke-width=".8"><path d="M40 300H360"/><path d="M40 304H360" stroke-opacity=".35"/></g>
 <g fill="none" stroke="#123B2C" stroke-opacity=".6" stroke-width=".7"><path d="M40 34v12M34 40h12M360 34v12M354 40h12M40 454v12M34 460h12M360 454v12M354 460h12"/></g>
-<text x="38" y="216" font-family="'Bodoni Moda', Didot, Georgia, serif" font-size="72" letter-spacing="-4" fill="#123B2C">Office</text>
-<text x="38" y="284" font-family="'Bodoni Moda', Didot, Georgia, serif" font-style="italic" font-size="72" letter-spacing="-3.6" fill="#123B2C">launches</text>
+<text x="38" y="216" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-size="72" letter-spacing="-4" fill="#123B2C">Office</text>
+<text x="38" y="284" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 18" font-style="italic" font-size="72" letter-spacing="-3.6" fill="#123B2C">launches</text>
 <path d="M352 328l5 5-5 5-5-5z" fill="none" stroke="#B39A66"/>
-<g transform="translate(40 350) scale(0.62)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#557A35" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" font-weight="500" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
+<g transform="translate(40 350) scale(0.62)"><text x="22" y="15" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="15.5" letter-spacing="3.8" fill="#123B2C">DHOOM</text><text x="2" y="58" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="50" fill="#557A35" transform="rotate(-4 2 44)">Matcha</text><text x="150" y="80" text-anchor="end" font-family="'Bodoni Moda', Didot, Georgia, serif" style="font-variation-settings:'opsz' 9" font-weight="600" font-size="13" letter-spacing="2.6" fill="#123B2C">LE</text></g></svg></div>
         </div>
         <p class="occ-caption" aria-hidden="true"><span>Occasion study</span><span class="cur">Weddings</span></p>
       </div>
@@ -998,7 +1018,7 @@ em { font-style: italic; }
         <div class="contact-list rv-up" style="--d:360">
           <a href="mailto:hello@dhoommatchale.com"><span>hello@dhoommatchale.com</span></a>
           <a href="https://www.instagram.com/dhoom.matcha.le.dtx/" target="_blank" rel="noopener noreferrer"><span>@dhoom.matcha.le.dtx</span><span class="visually-hidden"> on Instagram (opens in a new tab)</span></a>
-          <p class="small">Dallas–Fort Worth, Texas</p>
+          <p class="small">Dallas-Fort Worth, Texas</p>
         </div>
         <svg class="whisk-svg draw invite-emblem" viewBox="0 0 400 460" aria-hidden="true" focusable="false"><path d="M186 24C176.2 120 21.9 224 42.1 368C52.2 412 82.4 424 99.2 400" stroke-width="0.6" pathLength="1" style="--i:0"/><path d="M187 24C177.8 120 32.7 224 51.5 368C62.3 412 90.4 424 106.1 400" stroke-width="0.7" pathLength="1" style="--i:1"/><path d="M187.9 24C179.5 120 48.1 224 65.5 368C72.4 412 98.5 424 113 400" stroke-width="0.8" pathLength="1" style="--i:2"/><path d="M188.9 24C181.1 120 57.8 224 73.8 368C82.7 412 106.7 424 120 400" stroke-width="0.8" pathLength="1" style="--i:3"/><path d="M189.9 24C182.8 120 70.8 224 85.4 368C93 412 114.9 424 127 400" stroke-width="0.9" pathLength="1" style="--i:4"/><path d="M190.9 24C184.4 120 84.8 224 98 368C103.4 412 123.2 424 134.1 400" stroke-width="1" pathLength="1" style="--i:5"/><path d="M191.8 24C186.1 120 95.2 224 106.9 368C113.9 412 131.5 424 141.3 400" stroke-width="1.1" pathLength="1" style="--i:6"/><path d="M192.9 24C187.9 120 109.5 224 119.8 368C124.5 412 140 424 148.5 400" stroke-width="1.1" pathLength="1" style="--i:7"/><path d="M193.9 24C189.6 120 122.4 224 131.3 368C135.3 412 148.5 424 155.9 400" stroke-width="1.2" pathLength="1" style="--i:8"/><path d="M194.9 24C191.3 120 134.5 224 141.8 368C146.2 412 157.2 424 163.3 400" stroke-width="1.2" pathLength="1" style="--i:9"/><path d="M196 24C193.1 120 149.1 224 154.9 368C157.3 412 166 424 170.9 400" stroke-width="1.2" pathLength="1" style="--i:10"/><path d="M197 24C195 120 162.2 224 166.5 368C168.7 412 175.1 424 178.6 400" stroke-width="1.3" pathLength="1" style="--i:11"/><path d="M198.1 24C196.8 120 176.2 224 178.9 368C180.4 412 184.4 424 186.6 400" stroke-width="1.3" pathLength="1" style="--i:12"/><path d="M199.3 24C198.9 120 191.5 224 192.5 368C192.9 412 194.3 424 195.1 400" stroke-width="1.3" pathLength="1" style="--i:13"/><path d="M200.7 24C201.1 120 208.7 224 207.7 368C207.1 412 205.7 424 204.9 400" stroke-width="1.3" pathLength="1" style="--i:14"/><path d="M201.9 24C203.2 120 223.6 224 220.9 368C219.6 412 215.6 424 213.4 400" stroke-width="1.3" pathLength="1" style="--i:15"/><path d="M203 24C205 120 237.4 224 233.1 368C231.3 412 224.9 424 221.4 400" stroke-width="1.3" pathLength="1" style="--i:16"/><path d="M204 24C206.9 120 252 224 246.2 368C242.7 412 234 424 229.1 400" stroke-width="1.2" pathLength="1" style="--i:17"/><path d="M205.1 24C208.7 120 264.4 224 257.1 368C253.8 412 242.8 424 236.7 400" stroke-width="1.2" pathLength="1" style="--i:18"/><path d="M206.1 24C210.4 120 277.7 224 268.9 368C264.7 412 251.5 424 244.1 400" stroke-width="1.2" pathLength="1" style="--i:19"/><path d="M207.1 24C212.1 120 291.8 224 281.5 368C275.5 412 260 424 251.5 400" stroke-width="1.1" pathLength="1" style="--i:20"/><path d="M208.2 24C213.9 120 302.6 224 290.9 368C286.1 412 268.5 424 258.7 400" stroke-width="1.1" pathLength="1" style="--i:21"/><path d="M209.1 24C215.6 120 316.8 224 303.6 368C296.6 412 276.8 424 265.9 400" stroke-width="1" pathLength="1" style="--i:22"/><path d="M210.1 24C217.2 120 329.6 224 315 368C307 412 285.1 424 273 400" stroke-width="0.9" pathLength="1" style="--i:23"/><path d="M211.1 24C218.9 120 339.8 224 323.8 368C317.3 412 293.3 424 280 400" stroke-width="0.8" pathLength="1" style="--i:24"/><path d="M212.1 24C220.5 120 355.1 224 337.7 368C327.6 412 301.5 424 287 400" stroke-width="0.8" pathLength="1" style="--i:25"/><path d="M213 24C222.2 120 365.7 224 346.9 368C337.7 412 309.6 424 293.9 400" stroke-width="0.7" pathLength="1" style="--i:26"/><path d="M214 24C223.8 120 376.7 224 356.6 368C347.8 412 317.6 424 300.8 400" stroke-width="0.6" pathLength="1" style="--i:27"/></svg>
       </div>
@@ -1040,7 +1060,7 @@ em { font-style: italic; }
         <address>
           <a href="mailto:hello@dhoommatchale.com"><span>hello@dhoommatchale.com</span></a>
           <a href="https://www.instagram.com/dhoom.matcha.le.dtx/" target="_blank" rel="noopener noreferrer"><span>@dhoom.matcha.le.dtx</span><span class="visually-hidden"> on Instagram (opens in a new tab)</span></a>
-          <span>Dallas–Fort Worth, Texas</span>
+          <span>Dallas-Fort Worth, Texas</span>
         </address>
       </div>
       <div class="col-top"><a class="back-top" href="#top"><i><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 12.5V1.5M2.5 6 7 1.5 11.5 6"/></svg></i>Back to top</a></div>
