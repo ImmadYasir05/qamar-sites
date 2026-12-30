@@ -136,7 +136,8 @@ a.wm:hover .qf-grow,a.wm:focus-visible .qf-grow{transform:scale(1.08,1.12)}
 .menu-top .wm{font-size:25px}
 .menu-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;color:var(--pearl)}
 .menu-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.2;fill:none}
-.menu ul{list-style:none;margin:auto 0 0;padding:0}
+.menu nav{margin-top:auto}
+.menu ul{list-style:none;margin:0;padding:0}
 .menu li{border-top:1px solid var(--hair)}
 .menu li:last-child{border-bottom:1px solid var(--hair)}
 .menu li a{display:flex;align-items:center;justify-content:space-between;min-height:76px;font-family:var(--serif);font-size:clamp(38px,11vw,58px);letter-spacing:-.03em;line-height:1;color:var(--pearl)}
@@ -325,7 +326,7 @@ a.wm:hover .qf-grow,a.wm:focus-visible .qf-grow{transform:scale(1.08,1.12)}
 .c-wa{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:30px;border-bottom:1px solid var(--hair)}
 .c-wa .num{font-size:15px;color:var(--muted-pearl);letter-spacing:.04em}
 .c-wa .num a{color:var(--pearl);border-bottom:1px solid var(--hair-2);padding:6px 0}
-.c-row{display:grid;grid-template-columns:96px 1fr;align-items:center;min-height:62px;border-bottom:1px solid var(--hair)}
+.c-row{display:grid;grid-template-columns:118px 1fr;align-items:center;min-height:62px;border-bottom:1px solid var(--hair)}
 .c-row .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--quiet-text);font-weight:600}
 .c-row .tlink{font-size:15.5px;justify-self:start;word-break:break-all}
 .e-r{grid-column:7/13}
@@ -505,7 +506,7 @@ a.wm:hover .qf-grow,a.wm:focus-visible .qf-grow{transform:scale(1.08,1.12)}
   /* enquire */
   .form-card{padding:26px 20px 30px;margin:0 calc(var(--m)*-.35)}
   .f-grid{grid-template-columns:1fr;row-gap:22px}
-  .c-row{grid-template-columns:84px 1fr}
+  .c-row{grid-template-columns:112px 1fr}
   .c-wa .btn{width:100%;justify-content:space-between}
   /* footer */
   .ftr .wm{font-size:clamp(70px,22vw,110px);flex-direction:column;align-items:flex-start;gap:.06em}
@@ -975,7 +976,7 @@ a.wm:hover .qf-grow,a.wm:focus-visible .qf-grow{transform:scale(1.08,1.12)}
       var ax = +lead.getAttribute('data-ax'), ay = +lead.getAttribute('data-ay');
       var tx = +lead.getAttribute('data-tx'), ty = +lead.getAttribute('data-ty');
       var sc = 1 / (ctm.a || 1);
-      var dy = 26 * sc, run = Math.max((ax - p.x) * .84, 60 * sc);
+      var dy = (MOBILE.matches ? 11 : 26) * sc, run = Math.max((ax - p.x) * .84, 60 * sc);
       var mx = p.x + run, my = p.y + dy;
       var dpath = 'M' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) +
         'C' + (p.x + 2 * sc).toFixed(1) + ' ' + (p.y + dy * .9).toFixed(1) + ' ' +
