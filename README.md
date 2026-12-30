@@ -87,3 +87,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `hala/` — Hala Bridal Veil & Styling Atelier (DMV bridal veil and hijab stylist, multi page site, inquiry concierge, portal and dashboard demos)
 - `mariams-photography-crm/` — Mariam's Studio, demo client CRM for Mariam's Photography (dashboard, inquiry pipeline with drag and drop and Netlify CSV import, clients, session calendar with shot lists, gallery delivery tracker, invoices with payments and printable PDF, services, message templates, guided tour, dark mode; single file, data saved in the browser). Sample data only.
 - `malaika-khan-productions/` — Malaika Khan Productions (wedding photography and film studio concept, 48 pages, hash routing)
+- `photography-by-eiman-crm/` — Eiman's Studio client CRM for Photography By Eiman (copy of the Mariam's Studio CRM rebranded: her packages and travel fee, blush, cream and sage palette, demo clients and payments saved in the browser)
