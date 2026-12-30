@@ -273,6 +273,7 @@
   if (note) {
     var hid = false; try { hid = sessionStorage.getItem('hala_note') === '1'; } catch (e) {}
     if (hid) note.hidden = true;
+    else if (window.matchMedia('(max-width:860px)').matches) setTimeout(function () { note.classList.add('fade'); setTimeout(function () { note.hidden = true; }, 700); }, 7000);
     $('[data-preview-close]', note).addEventListener('click', function () { note.hidden = true; try { sessionStorage.setItem('hala_note', '1'); } catch (e) {} });
   }
   onScroll();
