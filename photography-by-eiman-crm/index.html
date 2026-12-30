@@ -520,6 +520,18 @@ body.dk .brand .bsub{color:#CBB196}
 .brand .lg svg.wm,.side .lg svg{height:36px;max-width:100%}
 .gc .cv:before{display:none}
 .gc .cv svg.big{display:none}
+/* phone fit 375 to 430 */
+@media (max-width:560px){
+  html{overflow-x:hidden;overflow-x:clip}
+  main{min-width:0;max-width:100vw;overflow-x:clip}
+  #view,.pg,.grid>*,.card{min-width:0}
+  .top{gap:10px}
+  .top h1{font-size:24px;flex:0 1 auto;min-width:0}
+  .top .mlogo{width:32px!important;height:32px!important;flex:none;background:url(../photography-by-eiman-v2/brand/monogram-dark.svg) center/contain no-repeat}
+  .top .mlogo svg{display:none!important}
+  body.dk .top .mlogo{background-image:url(../photography-by-eiman-v2/brand/monogram-light.svg)}
+  .bnav{left:10px;right:10px;max-width:calc(100vw - 20px)}
+}
 </style>
 </head>
 <body>
