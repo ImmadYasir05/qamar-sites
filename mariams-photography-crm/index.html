@@ -382,6 +382,8 @@ body.dk .fld input,body.dk .fld select{color-scheme:dark}
   .tbl.resp tr{display:grid;grid-template-columns:1fr auto;padding:12px 4px;border-bottom:1px solid var(--line)}
   .tbl.resp td{border:0;padding:3px 8px}
   .tbl.resp td.hm{display:none}
+  .tbl.resp td.tc{grid-column:2;text-align:right;font-weight:500}
+  .toasts{bottom:calc(150px + env(safe-area-inset-bottom))}
   .pipe{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto}
 }
 @media (max-width:560px){
@@ -763,7 +765,7 @@ V.invoices={t:'Invoices',r(){
  const m=today();const pm=D.invoices.flatMap(v=>v.payments).filter(p=>{const d=pd(p.date);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()}).reduce((s,p)=>s+(+p.amt),0);
  return `<div class="grid g4" style="margin-bottom:18px"><div class="card kpi hot still"><div class="l">Outstanding</div><div class="v">${money(out)}</div></div><div class="card kpi still"><div class="l">Overdue</div><div class="v" style="color:${od?'var(--bad)':'inherit'}">${money(od)}</div></div><div class="card kpi still"><div class="l">Paid this month</div><div class="v">${money(pm)}</div></div><div class="card kpi still"><div class="l">Drafts</div><div class="v">${all.filter(x=>x.s[0]==='Draft').length}</div></div></div>
  <div class="bar"><div class="filt">${['All','Draft','Sent','Partly paid','Overdue','Paid'].map(x=>`<button class="${f===x?'on':''}" data-act="vF" data-f="${x}">${x}</button>`).join('')}</div><span class="sp"></span><button class="btn pri" data-act="newInvoice">${ic('plus')}New invoice</button></div>
- <div class="card" style="padding:10px 12px"><table class="tbl resp"><thead><tr><th>Invoice</th><th class="hm">Client</th><th class="hm">Due</th><th>Status</th><th class="num">Total</th><th class="hm num">Balance</th></tr></thead><tbody>${list.map(({v,s,t})=>`<tr class="click" data-act="openInvoice" data-id="${v.id}"><td><b style="font-weight:500">${esc(v.no)}</b><div class="mo">${esc(cname(v.clientId))}</div></td><td class="hm">${esc(cname(v.clientId))}</td><td class="hm">${fd(v.due)}</td><td><span class="chip ${s[1]}">${s[0]}</span></td><td class="num">${money(t.total)}</td><td class="hm num">${money(t.bal)}</td></tr>`).join('')||'<tr><td colspan="6"><div class="empty">No invoices here.</div></td></tr>'}</tbody></table></div>`}};
+ <div class="card" style="padding:10px 12px"><table class="tbl resp"><thead><tr><th>Invoice</th><th class="hm">Client</th><th class="hm">Due</th><th>Status</th><th class="num">Total</th><th class="hm num">Balance</th></tr></thead><tbody>${list.map(({v,s,t})=>`<tr class="click" data-act="openInvoice" data-id="${v.id}"><td><b style="font-weight:500">${esc(v.no)}</b><div class="mo">${esc(cname(v.clientId))}</div></td><td class="hm">${esc(cname(v.clientId))}</td><td class="hm">${fd(v.due)}</td><td><span class="chip ${s[1]}">${s[0]}</span></td><td class="num tc">${money(t.total)}</td><td class="hm num">${money(t.bal)}</td></tr>`).join('')||'<tr><td colspan="6"><div class="empty">No invoices here.</div></td></tr>'}</tbody></table></div>`}};
 
 function invDoc(v){const c=cl(v.clientId);const t=tot(v);const [l,k]=vstat(v);const st=D.settings;
  return `<div class="doc"><div class="dh2"><span class="lg" data-logo></span><div><h2>Invoice</h2><div class="meta2">${esc(v.no)}<br>Issued ${fd(v.issued,{month:'long',day:'numeric',year:'numeric'})}<br>Due ${fd(v.due,{month:'long',day:'numeric',year:'numeric'})}</div></div></div>
