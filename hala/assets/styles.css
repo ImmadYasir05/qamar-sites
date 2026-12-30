@@ -720,3 +720,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 @media (max-width:520px){.cards.sm{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.choice.sm .card{padding:12px}.choice.sm .card b{font-size:17px}.choice .tick{right:10px;top:10px;width:16px;height:16px}}
 .choice.sm .card{padding-right:34px}
 .choice input[type=checkbox]+.card .tick,.choice input[type=checkbox]:checked+.card .tick::after{border-radius:3px}
+.drawer{box-shadow:none;visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
+.drawer.on{box-shadow:-30px 0 80px rgba(33,31,29,.18);visibility:visible;transition:transform .6s var(--ease)}
+.adm-side .nav-sig{width:90px;height:50px;flex:none}
+.cg-side .ph-cap,.gate .ph-cap{display:none}
+.tag-proposed{align-self:flex-start;width:max-content}
