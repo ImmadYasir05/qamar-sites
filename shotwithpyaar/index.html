@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ShotWithPyaar | Event photography and content for South Asian celebrations</title>
+<meta name="description" content="Design concept for ShotWithPyaar, event photography and content creation in Chicago and Dallas.">
+<meta name="theme-color" content="#121C33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#121C33; --navy2:#1B2A4A; --marigold:#F2A922; --marigold-deep:#C97E08;
+  --emerald:#0E5A43; --emerald-lt:#2E8A69; --white:#FAF6EC; --paper:#F3ECDC; --ink:#121C33;
+  --serif:"Gloock", Georgia, serif; --sans:"Figtree", system-ui, sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--white);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5.4vw,4rem)}
+.lede{font-size:1.15rem;max-width:36ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--marigold);color:var(--navy);font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .2s}
+.btn:hover{background:#FFBE3D}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px rgba(250,246,236,.5)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+header.solid{background:rgba(18,28,51,.96)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;color:var(--white)}
+.mark{font-family:var(--serif);font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark svg{width:28px;height:28px}
+.links{display:flex;gap:28px;align-items:center;list-style:none}
+.links a{text-decoration:none;font-weight:500;padding:10px 0}
+.links a:hover{color:var(--marigold)}
+.links .btn{min-height:44px;padding:0 20px}
+.menu-btn{display:none;background:none;border:0;color:var(--white);width:44px;height:44px;cursor:pointer}
+@media (max-width:860px){
+  .links{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--navy);padding:8px 20px 24px;display:none}
+  .links.open{display:flex}
+  .links li{width:100%}
+  .links a{display:block;padding:14px 0;font-size:1.15rem}
+  .links .btn{margin-top:12px;width:100%}
+  .menu-btn{display:grid;place-items:center}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--navy);color:var(--white);overflow:hidden;display:grid;align-items:end;padding:120px 0 56px}
+.garlands{position:absolute;inset:0 0 auto;height:62%;pointer-events:none;display:flex;justify-content:space-between;padding:0 4%}
+.garlands svg{height:100%;width:auto;transform-origin:top center;animation:drop 1.4s cubic-bezier(.2,.8,.2,1) both}
+.garlands svg:nth-child(2n){height:78%;animation-delay:.12s}
+.garlands svg:nth-child(3n){height:56%;animation-delay:.24s}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(3rem,9.5vw,8rem);line-height:.95}
+.hero p{margin:24px 0 32px;font-size:1.2rem;max-width:34ch;color:#E6DFCF}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-ph{aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r)}
+@media (max-width:860px){
+  .hero{padding-top:96px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero-ph{order:-1;aspect-ratio:5/4;max-height:42svh;border-radius:160px 160px var(--r) var(--r)}
+}
+
+/* placeholders */
+.ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg,var(--emerald));color:var(--fg,var(--white));display:grid;place-items:center}
+.ph svg.motif{width:58%;height:58%;color:var(--fg,var(--white))}
+.ph .tag{position:absolute;left:14px;bottom:14px;right:14px;font-size:.82rem;font-weight:600;letter-spacing:.02em;line-height:1.3;background:rgba(18,28,51,.78);color:var(--white);padding:7px 11px;border-radius:10px;width:max-content;max-width:calc(100% - 28px)}
+.ph::after{content:"";position:absolute;inset:10px;border:1px solid currentColor;opacity:.25;border-radius:calc(var(--r) - 8px);pointer-events:none}
+.pm{--bg:var(--marigold);--fg:var(--navy)}
+.pe{--bg:var(--emerald);--fg:var(--marigold)}
+.pn{--bg:var(--navy2);--fg:var(--marigold)}
+.pw{--bg:var(--paper);--fg:var(--emerald)}
+.hero-ph.ph .motif{animation:develop 1.6s ease .3s both}
+@keyframes develop{from{opacity:0;filter:blur(14px);transform:scale(.9)}to{opacity:1;filter:none;transform:none}}
+
+/* film strip */
+.film{background:var(--navy);color:var(--white);padding:96px 0}
+.film-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.film-head p{max-width:40ch;color:#D9D2C2}
+.chapters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chapters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(250,246,236,.3);background:none;color:var(--white);font:600 .95rem var(--sans);cursor:pointer}
+.chapters button[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:var(--navy)}
+.reel{position:relative;background:#0B1222;border-radius:14px;padding:34px 0;
+  background-image:radial-gradient(circle at 50% 50%,var(--white) 0 5px,transparent 5.5px),radial-gradient(circle at 50% 50%,var(--white) 0 5px,transparent 5.5px);
+  background-size:30px 34px,30px 34px;background-repeat:repeat-x;background-position:0 0,0 100%;background-blend-mode:normal}
+.reel::before,.reel::after{content:"";position:absolute;inset:0 auto 0 0;width:40px;background:linear-gradient(90deg,#0B1222,transparent);z-index:2;pointer-events:none;border-radius:14px 0 0 14px}
+.reel::after{inset:0 0 0 auto;background:linear-gradient(-90deg,#0B1222,transparent);border-radius:0 14px 14px 0}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 40px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.frame{flex:0 0 clamp(250px,30vw,380px);scroll-snap-align:center;display:flex;flex-direction:column;gap:10px}
+.frame .ph{aspect-ratio:3/4;border-radius:6px}
+.frame .ph::after{border-radius:2px}
+.edge{display:flex;justify-content:space-between;font:600 .72rem/1 var(--sans);letter-spacing:.14em;color:var(--marigold);opacity:.85}
+.frame h3{font-size:1.45rem;color:var(--white)}
+.frame p{font-size:.95rem;color:#CFC8B8}
+.reel-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:16px}
+.reel-ctrl .arrows{display:flex;gap:10px}
+.reel-ctrl .arrows button{width:52px;height:52px;border-radius:50%;border:2px solid rgba(250,246,236,.35);background:none;color:var(--white);cursor:pointer;display:grid;place-items:center}
+.reel-ctrl .arrows button:hover{border-color:var(--marigold);color:var(--marigold)}
+.progress{flex:1;height:3px;background:rgba(250,246,236,.18);border-radius:3px;overflow:hidden}
+.progress span{display:block;height:100%;width:20%;background:var(--marigold);transform-origin:left}
+@media (max-width:600px){.frame{flex-basis:76vw}.track{padding:0 24px}}
+
+/* style */
+.style{padding:110px 0}
+.style-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.style-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.style-grid figure{display:flex;flex-direction:column;gap:12px}
+.style-grid figcaption strong{font-family:var(--serif);font-weight:400;font-size:1.5rem;display:block;line-height:1.15}
+.style-grid figcaption span{color:#4A5266;font-size:.98rem}
+.s1{grid-column:1/8}.s1 .ph{aspect-ratio:16/10}
+.s2{grid-column:8/13}.s2 .ph{aspect-ratio:4/5}
+.s3{grid-column:1/5}.s3 .ph{aspect-ratio:1}
+.s4{grid-column:5/9;margin-top:60px}.s4 .ph{aspect-ratio:3/4}
+.s5{grid-column:9/13}.s5 .ph{aspect-ratio:1}
+.s6{grid-column:2/12}.s6 .ph{aspect-ratio:21/8}
+@media (max-width:860px){
+  .style-head{grid-template-columns:1fr}
+  .style-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .style-grid figure{grid-column:auto!important;margin:0!important}
+  .s1,.s6{grid-column:1/3!important}
+  .s1 .ph,.s6 .ph{aspect-ratio:16/10}
+  .s2 .ph,.s3 .ph,.s4 .ph,.s5 .ph{aspect-ratio:4/5}
+  .style-grid figcaption strong{font-size:1.2rem}
+  .style-grid figcaption span{font-size:.9rem}
+}
+
+/* quote band */
+.pyaar{background:var(--emerald);color:var(--white);padding:110px 0;text-align:center;position:relative;overflow:hidden}
+.pyaar blockquote{font-family:var(--serif);font-size:clamp(2rem,6vw,4.6rem);line-height:1.08;max-width:18ch;margin:0 auto}
+.pyaar cite{display:block;margin-top:24px;font-style:normal;color:var(--marigold);font-weight:600}
+.pyaar .bangles{position:absolute;width:220px;opacity:.18;color:var(--marigold)}
+.pyaar .b1{left:-50px;top:30px}.pyaar .b2{right:-40px;bottom:20px;transform:rotate(30deg)}
+.about{padding:96px 0;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about .ph{aspect-ratio:4/5;border-radius:var(--r) var(--r) 220px var(--r)}
+.about p{margin-top:20px;max-width:46ch}
+.facts{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap}
+.facts div strong{display:block;font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--emerald)}
+.facts div span{color:#4A5266}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:32px}.about .ph{aspect-ratio:5/4}}
+
+/* packages */
+.packages{background:var(--paper);padding:110px 0}
+.pk-list{margin-top:48px;border-top:2px solid var(--navy)}
+.pk{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:28px;align-items:center;padding:32px 0;border-bottom:1px solid rgba(18,28,51,.2)}
+.pk h3{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.pk p{color:#3A4357}
+.pk .price{font-weight:700;font-size:1.1rem;background:var(--white);border:2px dashed var(--marigold-deep);border-radius:12px;padding:10px 16px;white-space:nowrap}
+.pk-note{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+@media (max-width:760px){.pk{grid-template-columns:1fr;gap:10px}.pk .price{justify-self:start}}
+
+/* reviews */
+.reviews{padding:110px 0}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
+.rv{border-radius:var(--r);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:300px}
+.rv:nth-child(1){background:var(--marigold)}
+.rv:nth-child(2){background:var(--navy);color:var(--white)}
+.rv q{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;quotes:"\201C" "\201D"}
+.rv footer{font-weight:600}
+.rv footer span{display:block;font-weight:400;opacity:.8;font-size:.92rem}
+@media (max-width:760px){.rv-grid{grid-template-columns:1fr}.rv{padding:28px;min-height:0}}
+
+/* booking */
+.book{background:var(--navy);color:var(--white);padding:110px 0}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.book p.lede{color:#D9D2C2;margin-top:20px}
+.contact-list{margin-top:32px;display:grid;gap:12px}
+.contact-list a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;min-height:44px}
+.contact-list a:hover{color:var(--marigold)}
+.contact-list svg{width:22px;height:22px;color:var(--marigold)}
+form{background:var(--white);color:var(--ink);border-radius:var(--r);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/3}
+label,legend{font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;font-size:16px;min-height:50px;border:2px solid #CFC7B5;border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);outline:none;box-shadow:0 0 0 3px rgba(14,90,67,.2)}
+.err{color:#A3261A;font-size:.85rem;min-height:1.1em}
+.f.bad input,.f.bad select{border-color:#A3261A}
+fieldset{border:0;grid-column:1/3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #CFC7B5;font-weight:500;cursor:pointer}
+.chips input:checked+span{background:var(--emerald);border-color:var(--emerald);color:var(--white)}
+.chips input:focus-visible+span{outline:3px solid var(--marigold);outline-offset:2px}
+form .btn{grid-column:1/3;width:100%}
+.preview-note{grid-column:1/3;font-size:.88rem;color:#4A5266;text-align:center}
+.sent{grid-column:1/3;text-align:center;padding:40px 10px;display:none}
+.sent svg{width:90px;margin:0 auto 16px;color:var(--marigold-deep)}
+.sent h3{font-size:2rem}
+form.done > :not(.sent){display:none}
+form.done .sent{display:block}
+@media (max-width:860px){.book-grid{grid-template-columns:1fr;gap:40px}form{grid-template-columns:1fr;padding:24px}.f.full,fieldset,form .btn,.preview-note,.sent{grid-column:1}}
+
+/* footer */
+.foot{background:#0B1222;color:#D9D2C2;padding:56px 0 40px}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot .mark{color:var(--white)}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--marigold)}
+.concept{margin-top:36px;padding-top:24px;border-top:1px solid rgba(250,246,236,.15);font-size:.9rem;color:#A8A294}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="m-marigold" viewBox="0 0 100 100"><g id="petals"></g><circle cx="50" cy="50" r="9" fill="currentColor" opacity=".55"/></symbol>
+    <symbol id="m-bangles" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+      <ellipse cx="50" cy="30" rx="34" ry="11" stroke-width="5"/><ellipse cx="50" cy="42" rx="34" ry="11" stroke-width="2.5" stroke-dasharray="2 4"/>
+      <ellipse cx="50" cy="54" rx="34" ry="11" stroke-width="5"/><ellipse cx="50" cy="66" rx="34" ry="11" stroke-width="2.5"/>
+      <ellipse cx="50" cy="78" rx="34" ry="11" stroke-width="5" stroke-dasharray="7 3"/></symbol>
+    <symbol id="m-paisley" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M58 88C30 88 16 66 22 46 28 26 48 14 64 18c14 4 18 20 8 28-8 6-20 2-20-8"/>
+      <path d="M57 78C38 78 29 63 33 49c4-13 17-22 28-19" stroke-dasharray="1 6"/>
+      <circle cx="56" cy="38" r="4" fill="currentColor"/><path d="M64 18c6-8 14-10 20-8"/>
+      <circle cx="40" cy="62" r="2" fill="currentColor"/><circle cx="48" cy="54" r="2" fill="currentColor"/><circle cx="46" cy="68" r="2" fill="currentColor"/></symbol>
+    <symbol id="m-rings" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5">
+      <circle cx="38" cy="56" r="22"/><circle cx="62" cy="56" r="22"/><path d="M38 34l-6-10h12zM62 34l-6-10h12z" fill="currentColor" stroke-width="2"/></symbol>
+    <symbol id="m-diya" viewBox="0 0 100 100"><path d="M14 58h72c-4 18-20 26-36 26S18 76 14 58z" fill="currentColor"/>
+      <path d="M50 16c8 12 10 20 6 28-2 4-10 4-12 0-4-8-2-16 6-28z" fill="currentColor" opacity=".8"/>
+      <path d="M20 58c0-4 60-4 60 0" stroke="currentColor" stroke-width="3" fill="none" opacity=".5"/></symbol>
+    <symbol id="m-camera" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+      <rect x="14" y="30" width="72" height="50" rx="8"/><path d="M36 30l6-10h16l6 10"/><circle cx="50" cy="55" r="15"/><circle cx="50" cy="55" r="6" fill="currentColor"/></symbol>
+    <symbol id="m-garland" viewBox="0 0 40 400"><g id="strand"></g></symbol>
+    <symbol id="m-family" viewBox="0 0 100 100" fill="currentColor">
+      <circle cx="30" cy="34" r="9"/><circle cx="70" cy="34" r="9"/><circle cx="50" cy="48" r="7"/>
+      <path d="M14 84c0-18 8-30 16-30s16 12 16 30zM54 84c0-18 8-30 16-30s16 12 16 30z" opacity=".8"/><path d="M40 86c0-14 4-24 10-24s10 10 10 24z"/></symbol>
+  </defs>
+</svg>
+
+<header id="top-bar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="mark" href="#top"><svg aria-hidden="true"><use href="#m-marigold" style="color:var(--marigold)"/></svg>ShotWithPyaar</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="links" aria-label="Open menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <ul class="links" id="links">
+      <li><a href="#film">The story</a></li>
+      <li><a href="#style">Style</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#reviews">Kind words</a></li>
+      <li><a class="btn" href="#book">Check your date</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="garlands" aria-hidden="true">
+    <svg viewBox="0 0 40 400"><use href="#m-garland"/></svg>
+    <svg viewBox="0 0 40 400"><use href="#m-garland"/></svg>
+    <svg viewBox="0 0 40 400"><use href="#m-garland"/></svg>
+    <svg viewBox="0 0 40 400"><use href="#m-garland"/></svg>
+    <svg viewBox="0 0 40 400"><use href="#m-garland"/></svg>
+    <svg viewBox="0 0 40 400"><use href="#m-garland"/></svg>
+    <svg viewBox="0 0 40 400"><use href="#m-garland"/></svg>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">Your celebration, shot with pyaar.</h1>
+      <p>Event photography and content creation for South Asian weddings and celebrations in Chicago and Dallas.</p>
+      <div class="cta"><a class="btn" href="#book">Check your date</a><a class="btn ghost" href="#film">See the story</a></div>
+    </div>
+    <div class="ph pm hero-ph" role="img" aria-label="Photo placeholder: bride under marigold garlands on the mehndi night">
+      <svg class="motif" aria-hidden="true"><use href="#m-marigold"/></svg>
+      <span class="tag">Shot: bride under marigold garlands, mehndi night</span>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <div class="film-head">
+      <h2 id="film-title">One story, frame by frame.</h2>
+      <p>From the nikkah to the mehndi to the grand wedding, every chapter of your celebration on one reel. Swipe or use the arrows.</p>
+    </div>
+    <div class="chapters" role="group" aria-label="Jump to a chapter">
+      <button type="button" data-ch="nikkah" aria-pressed="true">Nikkah</button>
+      <button type="button" data-ch="mehndi" aria-pressed="false">Mehndi</button>
+      <button type="button" data-ch="wedding" aria-pressed="false">Wedding</button>
+      <button type="button" data-ch="milestones" aria-pressed="false">Milestones</button>
+    </div>
+    <div class="reel">
+      <div class="track" id="track" tabindex="0" aria-label="Film strip of celebration chapters, scrolls sideways">
+        <article class="frame" data-ch="nikkah">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>NIKKAH</span></div>
+          <div class="ph pw" role="img" aria-label="Photo placeholder: hands and rings at the nikkah"><svg class="motif"><use href="#m-rings"/></svg><span class="tag">Shot: hands and rings</span></div>
+          <h3>The nikkah</h3><p>The quiet, meaningful start of it all.</p>
+        </article>
+        <article class="frame" data-ch="nikkah">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>NIKKAH</span></div>
+          <div class="ph pn" role="img" aria-label="Photo placeholder: family around the couple"><svg class="motif"><use href="#m-family"/></svg><span class="tag">Shot: family around the couple</span></div>
+          <h3>Family moments</h3><p>The people who made the day possible.</p>
+        </article>
+        <article class="frame" data-ch="mehndi">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>MEHNDI</span></div>
+          <div class="ph pe" role="img" aria-label="Photo placeholder: henna on the bride's hands, close"><svg class="motif"><use href="#m-paisley"/></svg><span class="tag">Shot: henna on the bride's hands, close</span></div>
+          <h3>The mehndi</h3><p>Color, music and marigolds all night long.</p>
+        </article>
+        <article class="frame" data-ch="mehndi">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>MEHNDI</span></div>
+          <div class="ph pm" role="img" aria-label="Photo placeholder: stacked bangles in candlelight"><svg class="motif"><use href="#m-bangles"/></svg><span class="tag">Shot: stacked bangles in candlelight</span></div>
+          <h3>Bridal details</h3><p>The bangles, the henna, the little things.</p>
+        </article>
+        <article class="frame" data-ch="mehndi">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>MEHNDI</span></div>
+          <div class="ph pn" role="img" aria-label="Photo placeholder: diyas on the mehndi stage"><svg class="motif"><use href="#m-diya"/></svg><span class="tag">Shot: diyas on the stage</span></div>
+          <h3>Candid moments</h3><p>The laughs no one posed for.</p>
+        </article>
+        <article class="frame" data-ch="wedding">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>WEDDING</span></div>
+          <div class="ph pe" role="img" aria-label="Photo placeholder: the grand entrance"><svg class="motif"><use href="#m-marigold"/></svg><span class="tag">Shot: the grand entrance</span></div>
+          <h3>The grand wedding</h3><p>Told like a film, cinematic from start to finish.</p>
+        </article>
+        <article class="frame" data-ch="wedding">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>WEDDING</span></div>
+          <div class="ph pw" role="img" aria-label="Photo placeholder: editorial portrait of the couple"><svg class="motif"><use href="#m-rings"/></svg><span class="tag">Shot: editorial portrait of the couple</span></div>
+          <h3>Editorial portraits</h3><p>Imagery with a magazine eye.</p>
+        </article>
+        <article class="frame" data-ch="wedding">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>WEDDING</span></div>
+          <div class="ph pm" role="img" aria-label="Photo placeholder: behind the scenes on the day"><svg class="motif"><use href="#m-camera"/></svg><span class="tag">Shot: behind the scenes</span></div>
+          <h3>Behind the scenes</h3><p>Content from the moments in between.</p>
+        </article>
+        <article class="frame" data-ch="milestones">
+          <div class="edge" aria-hidden="true"><span>PYAAR 400</span><span>MILESTONES</span></div>
+          <div class="ph pn" role="img" aria-label="Photo placeholder: your next celebration"><svg class="motif"><use href="#m-diya"/></svg><span class="tag">Shot: your next celebration</span></div>
+          <h3>Other milestones</h3><p>Every celebration worth remembering.</p>
+        </article>
+      </div>
+    </div>
+    <div class="reel-ctrl">
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Previous frame"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="next" aria-label="Next frame"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="style wrap" id="style" aria-labelledby="style-title">
+  <div class="style-head">
+    <h2 id="style-title">Cinematic, editorial and honest.</h2>
+    <p class="lede">Storytelling first. Your day is captured the way it felt, with the details, the people and the moments in between.</p>
+  </div>
+  <div class="style-grid">
+    <figure class="s1"><div class="ph pn" role="img" aria-label="Photo placeholder: wide cinematic frame of the wedding hall"><svg class="motif"><use href="#m-marigold"/></svg><span class="tag">Shot: wide cinematic frame of the hall</span></div>
+      <figcaption><strong>Cinematic storytelling</strong><span>Your celebration told like a film.</span></figcaption></figure>
+    <figure class="s2"><div class="ph pe" role="img" aria-label="Photo placeholder: editorial bridal portrait"><svg class="motif"><use href="#m-paisley"/></svg><span class="tag">Shot: editorial bridal portrait</span></div>
+      <figcaption><strong>Editorial imagery</strong><span>Portraits with a magazine eye.</span></figcaption></figure>
+    <figure class="s3"><div class="ph pm" role="img" aria-label="Photo placeholder: candid laughter"><svg class="motif"><use href="#m-diya"/></svg><span class="tag">Shot: candid laughter</span></div>
+      <figcaption><strong>Candid moments</strong><span>Real reactions, never forced.</span></figcaption></figure>
+    <figure class="s4"><div class="ph pw" role="img" aria-label="Photo placeholder: jewelry and bangles, close"><svg class="motif"><use href="#m-bangles"/></svg><span class="tag">Shot: jewelry and bangles, close</span></div>
+      <figcaption><strong>Bridal details</strong><span>The pieces you chose with care.</span></figcaption></figure>
+    <figure class="s5"><div class="ph pe" role="img" aria-label="Photo placeholder: grandparents with the couple"><svg class="motif"><use href="#m-family"/></svg><span class="tag">Shot: grandparents with the couple</span></div>
+      <figcaption><strong>Family moments</strong><span>Everyone who came to celebrate you.</span></figcaption></figure>
+    <figure class="s6"><div class="ph pm" role="img" aria-label="Photo placeholder: behind the scenes while getting ready"><svg class="motif" style="width:28%"><use href="#m-camera"/></svg><span class="tag">Shot: behind the scenes, getting ready</span></div>
+      <figcaption><strong>Behind the scenes</strong><span>Content from the moments around the main event.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="pyaar" aria-label="In their words">
+  <svg class="bangles b1" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-bangles"/></svg>
+  <svg class="bangles b2" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-bangles"/></svg>
+  <div class="wrap">
+    <blockquote>Every story is captured with pyaar (love).</blockquote>
+    <cite>ShotWithPyaar</cite>
+  </div>
+</section>
+
+<section class="wrap about" aria-labelledby="about-title">
+  <div class="ph pe" role="img" aria-label="Photo placeholder: behind the camera at a celebration"><svg class="motif"><use href="#m-camera"/></svg><span class="tag">Shot: behind the camera</span></div>
+  <div>
+    <h2 id="about-title">A special love for South Asian celebrations.</h2>
+    <p>ShotWithPyaar is an event photography and content creation brand, founded in 2025. Nikkahs, mehndis, grand weddings and the milestones in between are where it feels most at home.</p>
+    <div class="facts">
+      <div><strong>2025</strong><span>Founded</span></div>
+      <div><strong>Chicago</strong><span>Serving</span></div>
+      <div><strong>Dallas</strong><span>Serving</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages" aria-labelledby="pk-title">
+  <div class="wrap">
+    <h2 id="pk-title">Packages tailored to your event.</h2>
+    <div class="pk-list">
+      <div class="pk"><h3>Photography</h3><p>Cinematic, editorial and candid photos of your celebration.</p><span class="price">[PRICE]</span></div>
+      <div class="pk"><h3>Content creation</h3><p>Behind the scenes and candid moments from your celebration.</p><span class="price">[PRICE]</span></div>
+      <div class="pk"><h3>Photography and content</h3><p>Both together, shaped around your event.</p><span class="price">[PRICE]</span></div>
+    </div>
+    <div class="pk-note"><p>Every package is tailored to the event. Tell us about yours.</p><a class="btn" href="#book">Check your date</a></div>
+  </div>
+</section>
+
+<section class="reviews wrap" id="reviews" aria-labelledby="rv-title">
+  <h2 id="rv-title">Kind words.</h2>
+  <div class="rv-grid">
+    <figure class="rv"><q>Such a good eye for content and captured all the moments!!</q><footer>Ali N.<span>Review on Mehfil Co</span></footer></figure>
+    <figure class="rv"><q>The photos are stunning, and we'll cherish them forever.</q><footer>Hajira K.<span>Review on Mehfil Co</span></footer></figure>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-title">
+  <div class="wrap book-grid">
+    <div>
+      <h2 id="book-title">Check your date.</h2>
+      <p class="lede">Share a few details about your celebration and we'll be in touch.</p>
+      <div class="contact-list">
+        <a href="mailto:shotwithpyaar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>shotwithpyaar@gmail.com</a>
+        <a href="https://www.instagram.com/shotwithpyaar/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@shotwithpyaar</a>
+      </div>
+    </div>
+    <form id="book-form" novalidate aria-describedby="preview-note">
+      <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="f-date">Event date</label><input id="f-date" name="date" type="date" required><span class="err" aria-live="polite"></span></div>
+      <fieldset>
+        <legend>Which events?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="events" value="Nikkah"><span>Nikkah</span></label>
+          <label><input type="checkbox" name="events" value="Mehndi"><span>Mehndi</span></label>
+          <label><input type="checkbox" name="events" value="Wedding"><span>Wedding</span></label>
+          <label><input type="checkbox" name="events" value="Other milestone"><span>Other milestone</span></label>
+        </div>
+      </fieldset>
+      <div class="f"><label for="f-city">City</label><select id="f-city" name="city" required><option value="">Choose one</option><option>Chicago</option><option>Dallas</option><option>Somewhere else</option></select><span class="err" aria-live="polite"></span></div>
+      <div class="f"><label for="f-service">What you need</label><select id="f-service" name="service" required><option value="">Choose one</option><option>Photography</option><option>Content creation</option><option>Photography and content</option></select><span class="err" aria-live="polite"></span></div>
+      <div class="f full"><label for="f-msg">Tell us about your celebration</label><textarea id="f-msg" name="message"></textarea></div>
+      <button class="btn" type="submit">Check your date</button>
+      <p class="preview-note" id="preview-note">This is a design preview. The form does not send anything.</p>
+      <div class="sent" role="status">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#m-marigold"/></svg>
+        <h3>Preview only, nothing was sent.</h3>
+        <p>This form is part of a design concept.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="mark" href="#top"><svg aria-hidden="true"><use href="#m-marigold" style="color:var(--marigold)"/></svg>ShotWithPyaar</a>
+      <div class="foot-links">
+        <a href="mailto:shotwithpyaar@gmail.com">shotwithpyaar@gmail.com</a>
+        <a href="https://www.instagram.com/shotwithpyaar/" rel="noopener" target="_blank">Instagram</a>
+        <a href="#book">Check your date</a>
+      </div>
+    </div>
+    <p class="concept">Design concept by SteepSites. Not the official website.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  // marigold petals
+  var p=document.getElementById("petals");
+  [[40,14,1],[30,12,.85],[20,10,.7]].forEach(function(r,i){
+    var n=i===0?18:i===1?14:10;
+    for(var k=0;k<n;k++){
+      var e=document.createElementNS(NS,"ellipse");
+      e.setAttribute("cx","50");e.setAttribute("cy",String(50-r[0]+r[1]*.6));
+      e.setAttribute("rx",String(r[1]*.55));e.setAttribute("ry",String(r[1]));
+      e.setAttribute("fill","currentColor");e.setAttribute("opacity",String(r[2]*(k%2?.75:1)));
+      e.setAttribute("transform","rotate("+(k*360/n+i*9)+" 50 50)");p.appendChild(e);
+    }
+  });
+  // garland strand: marigold beads and white jasmine
+  var s=document.getElementById("strand");
+  var line=document.createElementNS(NS,"line");
+  line.setAttribute("x1","20");line.setAttribute("x2","20");line.setAttribute("y1","0");line.setAttribute("y2","380");
+  line.setAttribute("stroke","#FAF6EC");line.setAttribute("stroke-opacity",".35");s.appendChild(line);
+  for(var y=14;y<380;y+=22){
+    var c=document.createElementNS(NS,"circle");var j=(y/22|0)%4===3;
+    c.setAttribute("cx","20");c.setAttribute("cy",String(y));c.setAttribute("r",j?"6":"10");
+    c.setAttribute("fill",j?"#FAF6EC":((y/22|0)%2?"#C97E08":"#F2A922"));s.appendChild(c);
+  }
+  var t=document.createElementNS(NS,"path");t.setAttribute("d","M20 380l-8 18h16z");t.setAttribute("fill","#0E5A43");s.appendChild(t);
+
+  // header
+  var bar=document.getElementById("top-bar");
+  function onScroll(){bar.classList.toggle("solid",window.scrollY>40)}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  var mb=document.querySelector(".menu-btn"),links=document.getElementById("links");
+  mb.addEventListener("click",function(){var o=links.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Close menu":"Open menu")});
+  links.addEventListener("click",function(e){if(e.target.closest("a")){links.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+
+  // film strip
+  var track=document.getElementById("track"),frames=[].slice.call(track.querySelectorAll(".frame"));
+  var chips=[].slice.call(document.querySelectorAll(".chapters button")),fill=document.getElementById("bar");
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function step(){return frames[0].getBoundingClientRect().width+14}
+  function go(el){track.scrollTo({left:el.offsetLeft-(track.clientWidth-el.offsetWidth)/2,behavior:reduce?"auto":"smooth"})}
+  document.getElementById("prev").onclick=function(){track.scrollBy({left:-step(),behavior:reduce?"auto":"smooth"})};
+  document.getElementById("next").onclick=function(){track.scrollBy({left:step(),behavior:reduce?"auto":"smooth"})};
+  chips.forEach(function(b){b.onclick=function(){go(frames.filter(function(f){return f.dataset.ch===b.dataset.ch})[0])}});
+  track.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();track.scrollBy({left:step()})}if(e.key==="ArrowLeft"){e.preventDefault();track.scrollBy({left:-step()})}});
+  function sync(){
+    var max=track.scrollWidth-track.clientWidth,r=max>0?track.scrollLeft/max:0;
+    fill.style.width=(20+r*80)+"%";
+    var mid=track.scrollLeft+track.clientWidth/2,cur=frames[0];
+    frames.forEach(function(f){if(f.offsetLeft<=mid)cur=f});
+    chips.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.ch===cur.dataset.ch)});
+  }
+  track.addEventListener("scroll",sync,{passive:true});window.addEventListener("resize",sync);sync();
+
+  // preview form: collects nothing, sends nothing
+  var form=document.getElementById("book-form");
+  function check(inp){
+    var f=inp.closest(".f"),err=f&&f.querySelector(".err"),msg="";
+    if(inp.required&&!inp.value.trim())msg="Please fill this in.";
+    else if(inp.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value))msg="Please enter a valid email.";
+    else if(inp.type==="tel"&&inp.value.replace(/\D/g,"").length<7)msg="Please enter a valid phone number.";
+    if(err){err.textContent=msg;f.classList.toggle("bad",!!msg)}
+    return !msg;
+  }
+  var req=[].slice.call(form.querySelectorAll("[required]"));
+  req.forEach(function(i){i.addEventListener("blur",function(){check(i)});i.addEventListener("input",function(){if(i.closest(".f").classList.contains("bad"))check(i)})});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var ok=true,first=null;
+    req.forEach(function(i){if(!check(i)){ok=false;first=first||i}});
+    if(!ok){first.focus();return}
+    form.reset();form.classList.add("done");form.querySelector(".sent").focus&&form.querySelector(".sent h3").setAttribute("tabindex","-1");form.querySelector(".sent h3").focus();
+  });
+})();
+</script>
+</body>
+</html>
