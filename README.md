@@ -86,3 +86,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `sweet-eclipse/` — Sweet Eclipse (@sweet_eclipse_cafe, Bay Area mobile coffee cart; 18 page site, refined logo family, eclipse hero film, menu, gallery, 8 step booking flow; built output with concept images, forms in demo mode)
 - `hala/` — Hala Bridal Veil & Styling Atelier (DMV bridal veil and hijab stylist, multi page site, inquiry concierge, portal and dashboard demos)
 - `mariams-photography-crm/` — Mariam's Studio, demo client CRM for Mariam's Photography (dashboard, inquiry pipeline with drag and drop and Netlify CSV import, clients, session calendar with shot lists, gallery delivery tracker, invoices with payments and printable PDF, services, message templates, guided tour, dark mode; single file, data saved in the browser). Sample data only.
+- `malaika-khan-productions/` — Malaika Khan Productions (wedding photography and film studio concept, 48 pages, hash routing)
