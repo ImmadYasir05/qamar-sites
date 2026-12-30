@@ -12,6 +12,7 @@
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:var(--ease)}
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
 body{margin:0;background:var(--ivory);color:var(--esp);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
@@ -718,3 +719,4 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .field .switch input:focus-visible{outline:1.5px solid var(--esp);outline-offset:3px}
 @media (max-width:520px){.cards.sm{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.choice.sm .card{padding:12px}.choice.sm .card b{font-size:17px}.choice .tick{right:10px;top:10px;width:16px;height:16px}}
 .choice.sm .card{padding-right:34px}
+.choice input[type=checkbox]+.card .tick,.choice input[type=checkbox]:checked+.card .tick::after{border-radius:3px}

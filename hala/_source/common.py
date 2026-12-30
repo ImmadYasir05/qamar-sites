@@ -3,7 +3,7 @@ import os, json, html, math, random
 HERE = os.path.dirname(__file__)
 BASE = '/hala/'                                   # change to '/' on Hala's own domain
 SITE = 'https://qamar-sites.netlify.app/hala/'    # canonical root; change at launch
-VERSION = '6'
+VERSION = '7'
 IG_HANDLE = 'halaveildesigner'
 IG_URL = 'https://www.instagram.com/halaveildesigner/'
 
