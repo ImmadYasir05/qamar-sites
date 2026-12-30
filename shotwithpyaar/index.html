@@ -332,21 +332,21 @@ a:hover .ar--n,a:focus-visible .ar--n{transform:translateY(-3px)}
 
 /* hero opening sequence: native CSS, so the final state is the natural state */
 @media (prefers-reduced-motion:no-preference){
-  .hero__plate .exposure__light{animation:expose 1.7s .05s var(--ease) backwards,drift 6.5s 1.9s ease-in-out}
+  .hero__plate .exposure__light{animation:expose .77s .02s var(--ease) backwards,drift 6.5s .85s ease-in-out}
   .hero__plate .exposure__light{inset:-14%}
-  .hero__spill{animation:fade 2s .05s var(--ease) backwards}
-  .hero__leak{animation:leak 1.6s .35s var(--ease) backwards}
-  .site-header .hdr{animation:navIn .7s .1s var(--ease) backwards}
-  .hero__eyebrow{animation:rise .8s .2s var(--ease) backwards}
+  .hero__spill{animation:fade .90s .02s var(--ease) backwards}
+  .hero__leak{animation:leak .72s .16s var(--ease) backwards}
+  .site-header .hdr{animation:navIn .32s .05s var(--ease) backwards}
+  .hero__eyebrow{animation:rise .36s .09s var(--ease) backwards}
   .hero__title .line{clip-path:inset(-40% -20% 0 -20%)}
   .hero__title .line--script{clip-path:none}
-  .hero__title .line:nth-child(1) .line__in{animation:lineUp 1s .28s var(--ease) backwards}
-  .hero__title .line:nth-child(2) .line__in{animation:lineUp 1s .4s var(--ease) backwards}
-  .hero__title .script{-webkit-mask-image:linear-gradient(90deg,#000 42%,rgba(0,0,0,0) 58%);mask-image:linear-gradient(90deg,#000 42%,rgba(0,0,0,0) 58%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0;animation:sign 1.25s .55s cubic-bezier(.45,.05,.25,1) backwards}
-  .hero__lede{animation:rise .9s .75s var(--ease) backwards}
-  .hero__actions{animation:rise .9s .9s var(--ease) backwards}
-  .hero__baseline::before,.hero__baseline::after{animation:extend 1.1s 1.15s var(--ease) backwards}
-  .hero__baseline svg,.hero__base .micro{animation:fade .8s 1.2s var(--ease) backwards}
+  .hero__title .line:nth-child(1) .line__in{animation:lineUp .45s .13s var(--ease) backwards}
+  .hero__title .line:nth-child(2) .line__in{animation:lineUp .45s .18s var(--ease) backwards}
+  .hero__title .script{-webkit-mask-image:linear-gradient(90deg,#000 42%,rgba(0,0,0,0) 58%);mask-image:linear-gradient(90deg,#000 42%,rgba(0,0,0,0) 58%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:0 0;mask-position:0 0;animation:sign .56s .25s cubic-bezier(.45,.05,.25,1) backwards}
+  .hero__lede{animation:rise .41s .34s var(--ease) backwards}
+  .hero__actions{animation:rise .41s .41s var(--ease) backwards}
+  .hero__baseline::before,.hero__baseline::after{animation:extend .50s .52s var(--ease) backwards}
+  .hero__baseline svg,.hero__base .micro{animation:fade .36s .54s var(--ease) backwards}
 }
 @keyframes expose{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
 @keyframes drift{0%,100%{transform:none}50%{transform:translate(-1.6%,1.2%)}}
@@ -1538,24 +1538,24 @@ window.addEventListener('DOMContentLoaded', function(){
   function initSectionReveals(){
     mm.add('(prefers-reduced-motion: no-preference)', function(){
       qsa('[data-lines]').forEach(function(h){
-        gsap.from(h.querySelectorAll('.ln'), {yPercent:36, opacity:0, duration:1.05, stagger:.1, ease:'power4.out', clearProps:'transform,opacity',
-          scrollTrigger:{trigger:h, start:'top 88%', once:true}});
+        gsap.from(h.querySelectorAll('.ln'), {yPercent:36, opacity:0, duration:.47, stagger:.03, ease:'power4.out', clearProps:'transform,opacity',
+          scrollTrigger:{trigger:h, start:'top 110%', once:true}});
       });
       qsa('[data-reveal]').forEach(function(el){
-        gsap.from(el, {y:22, opacity:0, duration:.85, ease:'power3.out', clearProps:'transform,opacity',
-          scrollTrigger:{trigger:el, start:'top 92%', once:true}});
+        gsap.from(el, {y:22, opacity:0, duration:.38, ease:'power3.out', clearProps:'transform,opacity',
+          scrollTrigger:{trigger:el, start:'top 110%', once:true}});
       });
       qsa('[data-rule]').forEach(function(el){
-        gsap.from(el, {scaleX:0, duration:1.2, ease:'power3.inOut', clearProps:'transform', scrollTrigger:{trigger:el, start:'top 90%', once:true}});
+        gsap.from(el, {scaleX:0, duration:.54, ease:'power3.inOut', clearProps:'transform', scrollTrigger:{trigger:el, start:'top 110%', once:true}});
       });
       qsa('[data-drift]').forEach(function(el){
-        gsap.from(el, {y:20, opacity:0, duration:1.1, ease:'power3.out', clearProps:'transform,opacity', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
+        gsap.from(el, {y:20, opacity:0, duration:.50, ease:'power3.out', clearProps:'transform,opacity', scrollTrigger:{trigger:el, start:'top 110%', once:true}});
       });
       qsa('[data-quote]').forEach(function(el){
-        gsap.from(el, {y:16, opacity:0, duration:1, ease:'power3.out', clearProps:'transform,opacity', scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+        gsap.from(el, {y:16, opacity:0, duration:.45, ease:'power3.out', clearProps:'transform,opacity', scrollTrigger:{trigger:el, start:'top 110%', once:true}});
       });
       var join = d.querySelector('.notes__join i');
-      if (join) gsap.from(join, {scaleY:0, duration:1.6, ease:'power2.inOut', clearProps:'transform', scrollTrigger:{trigger:'.notes__spread', start:'top 75%', once:true}});
+      if (join) gsap.from(join, {scaleY:0, duration:.55, ease:'power2.inOut', clearProps:'transform', scrollTrigger:{trigger:'.notes__spread', start:'top 110%', once:true}});
     });
   }
 
@@ -1564,10 +1564,10 @@ window.addEventListener('DOMContentLoaded', function(){
       var clips = {up:'inset(14% 0% 0% 0%)', down:'inset(0% 0% 14% 0%)', left:'inset(0% 0% 0% 14%)', right:'inset(0% 14% 0% 0%)', center:'inset(10% 8% 10% 8%)'};
       qsa('[data-plate]').forEach(function(fig){
         var media = fig.querySelector('.exposure__media'), cap = fig.querySelector('.cap');
-        gsap.timeline({scrollTrigger:{trigger:fig, start:'top 90%', once:true}})
-          .fromTo(media, {clipPath:clips[fig.getAttribute('data-plate')] || clips.up}, {clipPath:'inset(0% 0% 0% 0%)', duration:1.1, ease:'power3.inOut', clearProps:'clipPath'}, 0)
-          .fromTo(media.children, {scale:1.03}, {scale:1, duration:1.1, ease:'power3.out', clearProps:'transform'}, 0)
-          .from(cap, {y:12, opacity:0, duration:.8, ease:'power3.out', clearProps:'transform,opacity'}, .12);
+        gsap.timeline({scrollTrigger:{trigger:fig, start:'top 110%', once:true}})
+          .fromTo(media, {clipPath:clips[fig.getAttribute('data-plate')] || clips.up}, {clipPath:'inset(0% 0% 0% 0%)', duration:.50, ease:'power3.inOut', clearProps:'clipPath'}, 0)
+          .fromTo(media.children, {scale:1.03}, {scale:1, duration:.50, ease:'power3.out', clearProps:'transform'}, 0)
+          .from(cap, {y:12, opacity:0, duration:.36, ease:'power3.out', clearProps:'transform,opacity'}, .05);
       });
     });
   }
@@ -1590,7 +1590,7 @@ window.addEventListener('DOMContentLoaded', function(){
       var beam = sec.querySelector('.sig__beam'), wash = sec.querySelector('.sig__wash');
       var all = [photo, reel, pf, sweep, trail, hl, hr, hf, together, glint, sub, link, beam, wash].concat(caps);
 
-      var tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{trigger:sec, start:'top top', end:'bottom bottom', scrub:0.7, invalidateOnRefresh:true}});
+      var tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{trigger:sec, start:'top top', end:'bottom bottom', scrub:0.2, invalidateOnRefresh:true}});
       // starting state: a single frame at the center, everything else waiting
       tl.set(photo, {x:dx(photo)}, 0).set(reel, {x:dx(reel)}, 0)
         .set(caps, {opacity:0, y:14}, 0).set([hl, hr, hf], {opacity:0}, 0)
@@ -1644,7 +1644,7 @@ window.addEventListener('DOMContentLoaded', function(){
 
   function initFooter(){
     mm.add('(prefers-reduced-motion: no-preference)', function(){
-      gsap.from('.foot__wm', {y:30, opacity:0, duration:1.3, ease:'power4.out', clearProps:'transform,opacity', scrollTrigger:{trigger:'.foot__mark', start:'top 88%', once:true}});
+      gsap.from('.foot__wm', {y:30, opacity:0, duration:.55, ease:'power4.out', clearProps:'transform,opacity', scrollTrigger:{trigger:'.foot__mark', start:'top 110%', once:true}});
     });
   }
 

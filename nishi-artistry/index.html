@@ -1579,18 +1579,18 @@ html.veil-ready .veil-label .vl-light{opacity:0}
         onUpdate: function () { Veil.render(state.p); },
         scrollTrigger: {
           trigger: '#edit', start: 'top 62%', end: function () { return '+=' + Math.round(window.innerHeight * (0.62 + 0.7)); },
-          scrub: 0.7, invalidateOnRefresh: true,
+          scrub: 0.2, invalidateOnRefresh: true,
           onRefreshInit: function () { Veil.measure(); }
         }
       });
       st = tween.scrollTrigger;
     } else {
       tween = gsap.to(state, {
-        p: 1, duration: 1.3, ease: EASE_IO, paused: true,
+        p: 1, duration: 0.7, ease: EASE_IO, paused: true,
         onUpdate: function () { Veil.render(state.p); }
       });
       st = ScrollTrigger.create({
-        trigger: '#edit', start: 'top 52%',
+        trigger: '#edit', start: 'top 85%',
         onEnter: function () { tween.play(); },
         onLeaveBack: function () { tween.reverse(); }
       });
@@ -1633,6 +1633,7 @@ html.veil-ready .veil-label .vl-light{opacity:0}
         .add(function () { gsap.set(lines, { clearProps: 'clipPath' }); }, '>');
       var emb = $('#coverStudy .emboss');
       if (emb) tl.fromTo(emb, { opacity: 0.55 }, { opacity: 1, duration: 1.8, ease: EASE_SOFT }, 0.5);
+      tl.timeScale(2.2);
     } catch (e) {
       gsap.set(all, { clearProps: 'all' });
       releaseHero();
@@ -1646,7 +1647,7 @@ html.veil-ready .veil-label .vl-light{opacity:0}
     // A. masked lines
     $$('[data-lines]').forEach(function (h) {
       var spans = $$('.ln > span', h);
-      track(gsap.from(spans, { yPercent: 125, duration: 1.05, ease: EASE_REVEAL, stagger: 0.09, scrollTrigger: { trigger: h, start: 'top 86%', once: true } }));
+      track(gsap.from(spans, { yPercent: 125, duration: 0.5, ease: EASE_REVEAL, stagger: 0.03, scrollTrigger: { trigger: h, start: 'top 110%', once: true } }));
     });
     // B. material frames: masked reveal with the material settling inside
     $$('[data-frame]').forEach(function (fr) {
@@ -1655,9 +1656,9 @@ html.veil-ready .veil-label .vl-light{opacity:0}
       var to = dir === 'diag' ? 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' : 'inset(0 0 0 0)';
       if (dir === 'diag') from = 'polygon(0 0, 0 0, 0 0, 0 0)';
       var inner = $('.material-study', fr);
-      var tl = gsap.timeline({ scrollTrigger: { trigger: fr, start: 'top 94%', once: true }, onComplete: function () { gsap.set(fr, { clearProps: 'clipPath' }); } });
-      tl.fromTo(fr, { clipPath: from }, { clipPath: to, duration: 1.15, ease: EASE_REVEAL }, 0);
-      if (inner) tl.fromTo(inner, { scale: 1.045 }, { scale: 1, duration: 1.5, ease: EASE_SOFT, clearProps: 'transform' }, 0);
+      var tl = gsap.timeline({ scrollTrigger: { trigger: fr, start: 'top 110%', once: true }, onComplete: function () { gsap.set(fr, { clearProps: 'clipPath' }); } });
+      tl.fromTo(fr, { clipPath: from }, { clipPath: to, duration: 0.5, ease: EASE_REVEAL }, 0);
+      if (inner) tl.fromTo(inner, { scale: 1.045 }, { scale: 1, duration: 0.65, ease: EASE_SOFT, clearProps: 'transform' }, 0);
       track(tl);
     });
     // C. gentle drift on collection frames (desktop only)
@@ -1669,7 +1670,7 @@ html.veil-ready .veil-label .vl-light{opacity:0}
     }
     // D. fine rules
     $$('[data-rule]').forEach(function (r) {
-      track(gsap.from(r, { scaleX: 0, duration: 1.2, ease: EASE_REVEAL, scrollTrigger: { trigger: r, start: 'top 92%', once: true } }));
+      track(gsap.from(r, { scaleX: 0, duration: 0.55, ease: EASE_REVEAL, scrollTrigger: { trigger: r, start: 'top 110%', once: true } }));
     });
     // Artistry visual sits a little lower and settles
     var artV = $('#artVisual');
@@ -1679,27 +1680,27 @@ html.veil-ready .veil-label .vl-light{opacity:0}
     var artist = $('#artist');
     if (artist) {
       var aFrame = $('#artistFrame'), seal = $('#artistSeal'), founder = $('.founder', artist);
-      var atl = gsap.timeline({ scrollTrigger: { trigger: artist, start: 'top 70%', once: true } });
+      var atl = gsap.timeline({ scrollTrigger: { trigger: artist, start: 'top 110%', once: true } });
       atl.fromTo(aFrame, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: EASE_REVEAL, clearProps: 'clipPath' }, 0)
          .from(founder, { y: 14, autoAlpha: 0, duration: 0.9, ease: EASE_REVEAL }, 0.19)
          .from(seal, { scale: 0.96, autoAlpha: 0, duration: 1, ease: EASE_SOFT }, 0.7)
          .add(function () { aFrame.classList.add('is-sweeping'); }, 0.8);
-      track(atl);
+      atl.timeScale(2.5); track(atl);
     }
     // In print
     var paper = $('#pressPaper');
     if (paper) {
       var top = $('.sheet-top', paper), under = $('.sheet-under', paper);
-      var ptl = gsap.timeline({ scrollTrigger: { trigger: '#press', start: 'top 65%', once: true } });
+      var ptl = gsap.timeline({ scrollTrigger: { trigger: '#press', start: 'top 110%', once: true } });
       ptl.fromTo('#press .press-bg', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.1, ease: EASE_SOFT }, 0)
          .fromTo(top, { rotation: -2.5, x: 0, y: 0 }, { rotation: -1, x: -6, y: -6, duration: 1, ease: EASE_REVEAL }, 0.15)
          .fromTo(under, { x: 4, y: 2, rotation: 1.2 }, { x: 16, y: 14, rotation: 2.2, duration: 1, ease: EASE_REVEAL }, 0.15);
-      track(ptl);
+      ptl.timeScale(2.2); track(ptl);
     }
     // Footer
     var foot = $('.footer');
     if (foot) {
-      var ftl = gsap.timeline({ scrollTrigger: { trigger: foot, start: 'top 75%', once: true } });
+      var ftl = gsap.timeline({ scrollTrigger: { trigger: foot, start: 'top 110%', once: true } });
       ftl.add(function () { $('#footSeal').classList.add('is-sweeping'); }, 0.4);
       track(ftl);
     }
