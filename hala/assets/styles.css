@@ -633,7 +633,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .hero h1{font-size:clamp(62px,19vw,110px)}
   .hero-copy{justify-self:start}
   .hero-film{display:none}
-  .intro,.areas,.story,.founder,.cols2,.phero-grid,.j-feature,.avail,.sd-hero,.cg,.gate,.foot-top{grid-template-columns:1fr}
+  .intro,.areas,.story,.founder,.cols2,.phero-grid,.j-feature,.avail,.sd-hero,.cg,.gate,.foot-top{grid-template-columns:minmax(0,1fr)}
   .intro-media{margin-right:22px}
   .founder-text{position:static}
   .svc-row{grid-template-columns:44px minmax(0,1fr);gap:14px 18px;align-items:start}
@@ -662,7 +662,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .cg-side-in{padding:120px 20px 24px}
   .cg-side h1{font-size:44px}
   .cg-main{padding:30px 20px 40px;min-height:auto}
-  .fgrid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .cg-side .ph-cap{display:none}
   .review-row{grid-template-columns:1fr auto}
   .review-row dd{grid-column:1/2}
   .review-row button{grid-row:1/3;grid-column:2}
@@ -709,3 +710,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .foot-base{padding-bottom:64px}
 @media (max-width:860px){.sticky-cta{bottom:calc(74px + env(safe-area-inset-bottom))}.preview-note{bottom:calc(136px + env(safe-area-inset-bottom))}}
 @media (max-width:860px){.preview-note{top:calc(var(--nav-h) + 6px);bottom:auto;left:12px;right:12px;padding:10px 12px;font-size:11.5px}.preview-note.fade{opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .6s,transform .6s}}
+
+.cg-main,.cg-form,.step{min-width:0}
+.field label.choice,.field label.switch{text-transform:none;letter-spacing:normal;font-size:14px;color:var(--esp);font-weight:400}
+.field .switch input{width:40px;height:22px;min-height:0;padding:0;border:0;border-radius:99px;flex:none}
+.field .switch input:focus{box-shadow:none}
+.field .switch input:focus-visible{outline:1.5px solid var(--esp);outline-offset:3px}
+@media (max-width:520px){.cards.sm{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.choice.sm .card{padding:12px}.choice.sm .card b{font-size:17px}.choice .tick{right:10px;top:10px;width:16px;height:16px}}
+.choice.sm .card{padding-right:34px}
