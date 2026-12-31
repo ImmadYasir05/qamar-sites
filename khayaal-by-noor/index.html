@@ -164,7 +164,7 @@ html.motion-pending .hero [data-h],html.motion-pending .hero [data-hl],html.moti
 .sig .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,80px);align-items:center}
 .sig .h2{margin:18px 0 34px;font-size:clamp(36px,4.6vw,64px)}
 .steps{display:grid;gap:4px;counter-reset:s}
-.step{display:grid;grid-template-columns:54px 1fr;gap:6px 16px;padding:18px 0;border-top:1px solid rgba(176,141,87,.35);opacity:.45;transition:opacity .4s}
+.step{display:grid;grid-template-columns:54px 1fr;gap:6px 16px;padding:18px 0;border-top:1px solid rgba(176,141,87,.35);opacity:.55;transition:opacity .4s}
 .step:last-child{border-bottom:1px solid rgba(176,141,87,.35)}
 .step.on{opacity:1}
 .step .n{font-family:var(--caps);font-size:13px;letter-spacing:.2em;color:var(--gold-dark);padding-top:6px;position:relative}
@@ -183,7 +183,7 @@ html.motion-pending .hero [data-h],html.motion-pending .hero [data-hl],html.moti
 .shop-head{position:sticky;top:120px}
 .shop-head .h2{margin:18px 0 26px}
 .rows{border-top:1px solid rgba(30,58,43,.18)}
-.row{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:18px;padding:26px 0;border-bottom:1px solid rgba(30,58,43,.18);overflow:hidden}
+.row{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:4px 18px;padding:26px 0;border-bottom:1px solid rgba(30,58,43,.18);overflow:hidden}
 .row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(212,188,140,.28),rgba(212,188,140,0));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);z-index:0}
 .row:hover::before{transform:scaleX(1)}
 .row>*{position:relative;z-index:1}
@@ -306,13 +306,13 @@ fieldset.field{border:0;padding:0;margin:0}
   .brand b{font-size:19px}
   .hero{padding:104px 0 60px;min-height:auto}
   .hero .wrap{grid-template-columns:1fr;gap:26px}
-  .hero-art{order:-1;width:min(64vw,300px)}
+  .hero-art{order:-1;width:min(56vw,250px)}
   .h1{margin:16px 0 20px}
   .meaning .wrap,.shop .wrap,.inq .wrap{grid-template-columns:1fr}
   .shop-head{position:static}
   .sig .wrap{grid-template-columns:1fr;gap:10px}
   .sig-pin{padding:84px 0 24px;align-items:flex-start}
-  .tray-wrap{order:-1;width:min(70vw,330px,42svh)}
+  .tray-wrap{order:-1;width:min(76vw,330px,40svh)}
   .sig .h2{font-size:clamp(28px,7vw,40px);margin:10px 0 14px}
   .sig .eyebrow{font-size:11px}
   .step{padding:10px 0;grid-template-columns:40px 1fr}
@@ -326,8 +326,10 @@ fieldset.field{border:0;padding:0;margin:0}
   body{font-size:16px}
   .form{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr;max-width:360px;margin:0 auto}
-  .occ-grid{grid-template-columns:1fr}
-  .occ-item{border-left:0!important;border-top:1px solid rgba(176,141,87,.4)}.occ-item:first-child{border-top:0}
+  .occ-item{padding:26px 16px 28px}
+  .occ-item h3{font-size:24px;margin:14px 0 6px}.occ-item p{font-size:14.5px;line-height:1.55}
+  .occ-item svg{width:40px;height:40px}
+  .card .frame{aspect-ratio:1/1.12}
   .dates{grid-template-columns:1fr}
   .row{grid-template-columns:40px 1fr auto;padding:20px 0}
   .btn{height:52px;padding:0 24px}
@@ -640,7 +642,7 @@ fieldset.field{border:0;padding:0;margin:0}
     .from('.h-ghost',{opacity:0,duration:.6},.3);
 
   gsap.to('[data-art]',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.2}});
-  gsap.to('.hero-copy',{yPercent:-6,opacity:.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.2}});
+  gsap.to('.hero-copy',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.2}});
 
   /* reveals: start before the element arrives, short and quick */
   gsap.utils.toArray('.rv').forEach(function(el){
