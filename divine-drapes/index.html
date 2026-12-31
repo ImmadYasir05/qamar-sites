@@ -793,7 +793,7 @@ var canvas=$('#veil');
   function proj(p){var s=F/(F+p.z);p.sx=W/2+(p.x-W/2)*s;p.sy=cyP+(p.y-cyP)*s;p.ss=s}
   function draw(){
     for(var n=0;n<pts.length;n++)proj(pts[n]);
-    octx.setTransform(dpr*OS,0,0,dpr*OS,0,0);octx.clearRect(0,0,W,H);
+    octx.setTransform(dpr*OS,0,0,dpr*OS,0,0);octx.clearRect(0,0,W,H);octx.lineJoin='round';var SW=1.4/(dpr*OS);
     for(n=0;n<quads.length;n++){var q=quads[n];q.z=(q[0].z+q[1].z+q[2].z+q[3].z)}
     quads.sort(function(a,b){return b.z-a.z});
     for(n=0;n<quads.length;n++){var q2=quads[n],a=q2[0],b=q2[1],d=q2[3];
@@ -803,7 +803,7 @@ var canvas=$('#veil');
       var br=.56+.44*dif,hem=a.v>.95?.95:1;
       var rr=Math.min(255,250*br*hem+spec*60),gg=Math.min(255,245*br*hem+spec*54),bb=Math.min(255,236*br*hem+spec*44);
       var col='rgb('+(rr|0)+','+(gg|0)+','+(bb|0)+')';
-      octx.fillStyle=col;octx.strokeStyle=col;octx.lineWidth=1;
+      octx.fillStyle=col;octx.strokeStyle=col;octx.lineWidth=SW;
       octx.beginPath();octx.moveTo(a.sx,a.sy);octx.lineTo(b.sx,b.sy);octx.lineTo(q2[2].sx,q2[2].sy);octx.lineTo(d.sx,d.sy);octx.closePath();octx.fill();octx.stroke();
     }
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
