@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Voices of Ukhtis · Monthly events and a safe space for every Muslimah · Leicester | Design Concept</title>
+<meta name="description" content="A design concept for Voices of Ukhtis: faith, healing and charity, monthly events and reminders, a safe space for every Muslimah in Leicester.">
+<meta property="og:title" content="Voices of Ukhtis">
+<meta property="og:description" content="Many voices, one sisterhood. A design concept for the Leicester sisterhood events community.">
+<meta name="theme-color" content="#1d1029">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1d1029; --plum:#2c1a3d; --plum2:#3b2552; --lilac:#cdb8de; --lilac2:#e7dcf0; --mist:#f6f1f8;
+  --cream:#fbf7f3; --rose:#e79ac0; --rose2:#f4c9dc; --violet:#9b6bd9; --ink:#241630; --ink2:#5c4a6b;
+  --line:rgba(36,22,48,.12); --lineL:rgba(231,220,240,.16);
+  --serif:"Fraunces", Georgia, serif; --sans:"Plus Jakarta Sans", system-ui, sans-serif;
+  --r:22px; --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1240px,100%);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:.7em}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+.dark .eyebrow{color:var(--lilac)}
+h1,h2,h3{font-family:var(--serif);font-weight:380;letter-spacing:-.015em;line-height:1.04;font-variation-settings:"opsz" 144}
+h2{font-size:clamp(2.2rem,5.2vw,4.4rem)}
+h2 em,h1 em{font-style:italic;font-weight:320;color:var(--violet)}
+.dark h2 em,.dark h1 em{color:var(--rose)}
+.lead{font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--ink2);max-width:38em}
+.dark .lead{color:rgba(246,241,248,.74)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-fill{background:var(--lilac);color:var(--night)}
+.btn-fill:hover{background:#fff}
+.btn-ghost{border-color:var(--lineL);color:var(--mist)}
+.btn-ghost:hover{border-color:var(--lilac)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:var(--plum2)}
+.btn .arr{width:16px;height:16px}
+.heart{display:inline-block;width:.85em;height:.85em;vertical-align:-.08em}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s,padding .4s}
+.nav.solid{background:rgba(29,16,41,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:.7em;text-decoration:none;color:var(--mist)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font-family:var(--serif);font-weight:420;font-size:1.12rem;letter-spacing:-.01em;white-space:nowrap}
+.brand b i{font-weight:320}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{color:rgba(246,241,248,.8);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav ul a:hover{color:#fff}
+.nav .btn{padding:.6em 1.15em;font-size:.86rem}
+.menu{display:none;background:none;border:1px solid var(--lineL);border-radius:999px;color:var(--mist);padding:.5em .95em;font-size:.85rem;font-weight:600}
+@media (max-width:860px){
+  .nav ul{position:fixed;inset:0;background:var(--night);flex-direction:column;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .35s}
+  .nav ul a{font-family:var(--serif);font-size:2rem;color:var(--mist)}
+  .nav.open ul{opacity:1;pointer-events:auto}
+  .menu{display:block;position:relative;z-index:2}
+  .brand{position:relative;z-index:2}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:radial-gradient(120% 80% at 70% 10%,#3e2557 0%,var(--night) 55%,#140a1d 100%);color:var(--mist);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero canvas#wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;z-index:1}
+.hero .glow{position:absolute;width:70vmax;height:70vmax;left:50%;top:40%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(155,107,217,.22),transparent 60%);z-index:0;pointer-events:none}
+.hero-inner{position:relative;z-index:2;padding:130px var(--pad) clamp(40px,8vh,90px);width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(3rem,8.6vw,7.6rem);line-height:.96;margin:.25em 0 .35em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln span{display:inline-block}
+.hero .lead{margin-bottom:30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.badge-wrap{justify-self:end;width:min(300px,100%);aspect-ratio:1;position:relative}
+.badge-wrap svg{width:100%;height:100%}
+.badge-wrap .spin{animation:spin 40s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-meta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;padding:18px var(--pad);border-top:1px solid var(--lineL);font-size:.82rem;color:rgba(246,241,248,.66);width:min(1240px,100%);margin:0 auto}
+.hero-meta span{display:flex;align-items:center;gap:.5em}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding-top:110px;gap:10px}
+  .badge-wrap{order:-1;justify-self:start;width:112px}
+  .hero canvas#wave{height:46%}
+  .hero-meta{flex-wrap:wrap;gap:8px 18px}
+}
+
+/* marquee */
+.marq{background:var(--lilac);color:var(--night);overflow:hidden;padding:18px 0;border-block:1px solid rgba(29,16,41,.12)}
+.marq .track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.marq .track div{display:flex;align-items:center;gap:34px;padding-right:34px;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.1rem);font-style:italic;font-weight:340;white-space:nowrap}
+.marq svg{width:20px;height:20px;color:var(--violet)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* voices scene */
+.voices{position:relative;background:var(--mist);height:100svh;overflow:hidden}
+.voices canvas{position:absolute;inset:0;width:100%;height:100%}
+.voices .copy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 var(--pad)}
+.voices .phr{grid-area:1/1;font-family:var(--serif);font-size:clamp(2.4rem,7vw,6rem);line-height:1;font-weight:360;letter-spacing:-.02em;color:var(--ink);opacity:0}
+.voices .phr em{font-style:italic;color:var(--violet);font-weight:320}
+.voices .phr:first-child{opacity:1}
+.voices .cap{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,64px);text-align:center;color:var(--ink2);font-size:.95rem;padding:0 var(--pad)}
+.no-pin .voices{height:auto;padding:120px 0}
+.no-pin .voices canvas{display:none}
+.no-pin .voices .copy{position:static;gap:16px}
+.no-pin .voices .phr{opacity:1;grid-area:auto}
+.no-pin .voices .cap{position:static;margin-top:24px}
+
+/* about */
+section.pad{padding:clamp(90px,13vw,170px) 0}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.about h2{margin-top:18px}
+.about .body p{color:var(--ink2);margin-bottom:1.1em;font-size:1.06rem}
+.about .body p:first-child{font-family:var(--serif);font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.35;color:var(--ink);font-weight:360}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:38px}
+.stats div{background:var(--cream);padding:22px 20px}
+.stats b{display:block;font-family:var(--serif);font-weight:380;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1}
+.stats span{font-size:.82rem;color:var(--ink2)}
+@media (max-width:860px){.about .grid{grid-template-columns:1fr}}
+
+/* pillars */
+.pillars{background:var(--night);color:var(--mist);border-radius:clamp(28px,4vw,48px) clamp(28px,4vw,48px) 0 0}
+.pillars .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.pillars .head h2{max-width:11em;margin-top:16px}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pcard{position:relative;border:1px solid var(--lineL);border-radius:var(--r);padding:34px 30px 30px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));overflow:hidden;min-height:400px;display:flex;flex-direction:column;transition:border-color .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover{border-color:rgba(205,184,222,.45);transform:translateY(-4px)}
+.pcard .num{font-size:.78rem;letter-spacing:.2em;color:var(--lilac);opacity:.8}
+.pcard svg.ic{width:92px;height:92px;margin:34px 0 auto;color:var(--lilac)}
+.pcard svg.ic path,.pcard svg.ic circle{stroke-dasharray:var(--len,400);stroke-dashoffset:0}
+.pcard h3{font-size:clamp(2rem,3vw,2.6rem);margin:30px 0 10px}
+.pcard p{color:rgba(246,241,248,.7);font-size:.98rem}
+.pcard .tint{position:absolute;width:240px;height:240px;right:-90px;top:-90px;border-radius:50%;filter:blur(20px);opacity:.35}
+@media (max-width:900px){.pcards{grid-template-columns:1fr}.pcard{min-height:0}.pcard svg.ic{margin:26px 0 0}}
+
+/* events */
+.events{background:var(--night);color:var(--mist);padding-top:0}
+.events .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px;padding-top:clamp(70px,9vw,120px);border-top:1px solid var(--lineL)}
+.events .head h2{margin-top:16px}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:5px;border-radius:999px;border:1px solid var(--lineL)}
+.tabs button{border:0;background:none;padding:.6em 1.2em;border-radius:999px;font-weight:600;font-size:.88rem;color:rgba(246,241,248,.7);cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-selected="true"]{background:var(--lilac);color:var(--night)}
+.tickets{display:grid;gap:18px}
+.tickets[hidden]{display:none}
+.ticket{display:grid;grid-template-columns:170px 1fr auto;background:var(--cream);color:var(--ink);border-radius:var(--r);position:relative;overflow:hidden;min-height:210px}
+.ticket .stub{background:var(--lilac);padding:26px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.ticket .stub::after{content:"";position:absolute;right:-1px;top:14px;bottom:14px;border-right:2px dashed rgba(29,16,41,.25)}
+.ticket .stub .dow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.ticket .stub .day{font-family:var(--serif);font-size:4.4rem;line-height:.9;font-weight:360}
+.ticket .stub .mon{font-family:var(--serif);font-style:italic;font-size:1.2rem}
+.ticket .main{padding:26px 30px}
+.ticket .kind{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--violet);font-weight:700}
+.ticket h3{font-size:clamp(1.7rem,3vw,2.5rem);margin:8px 0 12px}
+.ticket .facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem;color:var(--ink2);margin-bottom:12px}
+.ticket .facts span{display:flex;align-items:center;gap:.45em}
+.ticket .facts svg{width:15px;height:15px;color:var(--violet);flex:none}
+.ticket p.desc{color:var(--ink2);font-size:.96rem;max-width:44em}
+.ticket .side{padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:16px;border-left:1px solid var(--line);min-width:220px}
+.ticket .price{text-align:right}
+.ticket .price b{font-family:var(--serif);font-size:2.2rem;font-weight:380;display:block;line-height:1}
+.ticket .price small{color:var(--ink2);font-size:.8rem}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:.35em .8em;border-radius:999px;background:var(--rose2);color:#7a2a54;letter-spacing:.02em}
+.ticket.past{opacity:.86}
+.ticket.past .stub{background:var(--lilac2)}
+.ticket.rose .stub{background:var(--rose2)}
+.ticket .side .btn{white-space:nowrap}
+@media (max-width:900px){
+  .ticket{grid-template-columns:1fr}
+  .ticket .stub{flex-direction:row;align-items:baseline;gap:12px;justify-content:flex-start;padding:18px 22px}
+  .ticket .stub .day{font-size:2.6rem}
+  .ticket .stub::after{right:14px;left:14px;top:auto;bottom:0;border-right:0;border-bottom:2px dashed rgba(29,16,41,.25)}
+  .ticket .main{padding:22px}
+  .ticket .side{border-left:0;border-top:1px solid var(--line);flex-direction:row;align-items:center;padding:18px 22px;min-width:0}
+  .ticket .price{text-align:left}
+}
+.evnote{margin-top:26px;font-size:.9rem;color:rgba(246,241,248,.6)}
+.evnote a{color:var(--lilac)}
+
+/* month */
+.month{background:var(--mist)}
+.month .head{max-width:640px;margin-bottom:56px}
+.month .head h2{margin:16px 0 18px}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kind{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;min-height:290px;display:flex;flex-direction:column}
+.kind .art{height:110px;margin-bottom:auto;display:flex;align-items:center}
+.kind .art svg{height:100%;width:auto;max-width:100%}
+.kind h3{font-size:1.65rem;margin:24px 0 8px}
+.kind p{color:var(--ink2);font-size:.94rem}
+@media (max-width:1000px){.kinds{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.kinds{grid-template-columns:1fr}.kind{min-height:0}.kind .art{height:84px}}
+
+/* founder */
+.founder{background:var(--cream)}
+.founder .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:200px 200px var(--r) var(--r);background:linear-gradient(160deg,var(--lilac2),var(--rose2));position:relative;overflow:hidden;display:grid;place-items:center}
+.portrait svg{width:62%;opacity:.9}
+.portrait .tag{position:absolute;bottom:18px;left:18px;right:18px;background:rgba(251,247,243,.86);backdrop-filter:blur(6px);border-radius:14px;padding:12px 16px;font-size:.84rem;color:var(--ink2)}
+.portrait .tag b{display:block;color:var(--ink);font-weight:600}
+.quote{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.12;font-weight:340;letter-spacing:-.015em;margin:18px 0 28px}
+.quote .w{display:inline-block;opacity:.16;transition:opacity .25s}
+.quote .w.on{opacity:1}
+.quote em{font-style:italic;color:var(--violet)}
+.founder .src{font-size:.88rem;color:var(--ink2)}
+.gap{display:inline-flex;align-items:center;gap:.5em;margin-top:26px;font-size:.88rem;color:var(--ink2);border:1px dashed rgba(36,22,48,.28);border-radius:12px;padding:12px 16px}
+.gap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose);flex:none}
+@media (max-width:860px){.founder .grid{grid-template-columns:1fr}.portrait{max-width:380px;width:100%}}
+
+/* moments */
+.moments{background:var(--plum);color:var(--mist);overflow:hidden}
+.moments .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.moments .head h2{margin-top:16px}
+.strip{display:flex;gap:18px;width:max-content;padding-left:var(--pad)}
+.frame{flex:none;width:clamp(220px,26vw,330px);aspect-ratio:3/4;border-radius:var(--r);position:relative;overflow:hidden;border:1px solid var(--lineL)}
+.frame:nth-child(even){aspect-ratio:4/5;margin-top:40px}
+.frame .fill{position:absolute;inset:0}
+.frame .lbl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:end;font-size:.8rem;color:rgba(246,241,248,.85)}
+.frame .lbl b{font-family:var(--serif);font-weight:380;font-size:1.25rem;display:block;color:#fff}
+.frame .lbl i{font-style:normal;opacity:.7;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.frame svg.motif{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:46%;opacity:.55}
+.moments .note{margin-top:30px;font-size:.88rem;color:rgba(246,241,248,.6)}
+
+/* reviews */
+.reviews{background:var(--plum);color:var(--mist);padding-top:0}
+.reviews .inner{border-top:1px solid var(--lineL);padding-top:clamp(70px,9vw,120px)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.rcard{border:1px dashed rgba(205,184,222,.35);border-radius:var(--r);padding:30px 26px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.rcard .qm{font-family:var(--serif);font-size:4rem;line-height:.6;color:var(--rose);height:30px}
+.rcard .bars{display:grid;gap:10px;margin:18px 0}
+.rcard .bars i{display:block;height:9px;border-radius:9px;background:rgba(205,184,222,.18)}
+.rcard .bars i:nth-child(2){width:86%}.rcard .bars i:nth-child(3){width:62%}
+.rcard small{color:rgba(246,241,248,.6);font-size:.84rem}
+@media (max-width:860px){.rgrid{grid-template-columns:1fr}.rcard{min-height:0}}
+
+/* join */
+.join{background:var(--lilac);color:var(--night);position:relative;overflow:hidden}
+.join .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start;position:relative;z-index:1}
+.join h2 em{color:var(--plum2)}
+.join .lead{color:rgba(29,16,41,.72);margin:20px 0 30px}
+.chans{display:grid;gap:10px}
+.chan{display:flex;align-items:center;gap:16px;background:rgba(251,247,243,.6);border:1px solid rgba(29,16,41,.1);border-radius:16px;padding:16px 18px;text-decoration:none;transition:background .3s,transform .3s}
+a.chan:hover{background:var(--cream);transform:translateX(4px)}
+.chan .ico{width:42px;height:42px;border-radius:12px;background:var(--night);color:var(--lilac);display:grid;place-items:center;flex:none}
+.chan .ico svg{width:20px;height:20px}
+.chan b{display:block;font-weight:600}
+.chan span{font-size:.86rem;color:rgba(29,16,41,.66)}
+.chan.gapc{border-style:dashed;background:transparent}
+form.f{background:var(--cream);border-radius:var(--r);padding:clamp(24px,3.4vw,40px);box-shadow:0 30px 80px -40px rgba(29,16,41,.5)}
+form.f h3{font-size:1.9rem;margin-bottom:6px}
+form.f .sub{color:var(--ink2);font-size:.92rem;margin-bottom:22px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:.85em 1em;font-size:1rem;outline:none;transition:border-color .3s,box-shadow .3s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(155,107,217,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:.55em 1em;border-radius:999px;border:1px solid var(--line);font-size:.88rem;background:#fff;transition:background .25s,color .25s,border-color .25s}
+.chips input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--violet);outline-offset:2px}
+form.f .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.f .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap}
+form.f .foot small{color:var(--ink2);font-size:.8rem;max-width:22em}
+.sent{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--lilac2);font-size:.9rem}
+.sent.show{display:block}
+@media (max-width:860px){.join .grid{grid-template-columns:1fr}form.f .row2{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--night);color:rgba(246,241,248,.7);padding:70px 0 34px}
+footer .top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--lineL)}
+footer .big{font-family:var(--serif);font-size:clamp(2.4rem,7vw,5.6rem);line-height:.95;color:var(--mist);font-weight:340;letter-spacing:-.02em}
+footer .big em{font-style:italic;color:var(--rose)}
+footer .links{display:flex;gap:22px;flex-wrap:wrap}
+footer .links a{text-decoration:none;font-size:.92rem}
+footer .links a:hover{color:#fff}
+footer .bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:.82rem}
+footer .concept{color:var(--lilac)}
+
+/* reveal: hidden only when JS runs */
+.js .rv{opacity:0;transform:translateY(22px)}
+.js .rv-l{opacity:0;transform:translateX(-18px)}
+@media (prefers-reduced-motion:reduce){
+  .js .rv,.js .rv-l{opacity:1!important;transform:none!important}
+  .marq .track,.badge-wrap .spin{animation:none}
+  .quote .w{opacity:1}
+}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+</style>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__vou)document.documentElement.classList.remove('js')},2500)</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hrt" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.5h.2C12.4 5.7 13.8 4.5 16 4.5c3.8 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+    <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cal" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="clk" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 16 16"><path d="M8 14.5s4.8-4.4 4.8-8a4.8 4.8 0 1 0-9.6 0c0 3.6 4.8 8 4.8 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.4" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="at" viewBox="0 0 24 24"><path d="M16.5 11.2c-.3-2.6-2-4-4.4-4-2.7 0-4.6 2-4.6 4.8s1.9 4.8 4.6 4.8c2.3 0 3.8-1.3 4.2-3.4M16.6 12v1.4c0 1.4.8 2.3 2 2.3 1.4 0 2.4-1.4 2.4-3.7C21 7 17 3 12 3S3 7 3 12s4 9 9 9c1.8 0 3.4-.4 4.8-1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 2.4 2.3 4.6 5 5.2l1-1.3-1.6-.9-.8.8c-.9-.4-1.9-1.4-2.3-2.3l.8-.8-.9-1.6z" fill="currentColor"/></symbol>
+    <symbol id="tk" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 6v12" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Voices of Ukhtis, home">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#cdb8de"/>
+      <circle cx="50" cy="50" r="41" fill="none" stroke="#2c1a3d" stroke-opacity=".35" stroke-width="1"/>
+      <g fill="#2c1a3d"><rect x="25" y="45" width="3" height="10" rx="1.5"/><rect x="31" y="40" width="3" height="20" rx="1.5"/><rect x="37" y="34" width="3" height="32" rx="1.5"/><rect x="43" y="42" width="3" height="16" rx="1.5"/><rect x="54" y="38" width="3" height="24" rx="1.5"/><rect x="60" y="31" width="3" height="38" rx="1.5"/><rect x="66" y="41" width="3" height="18" rx="1.5"/><rect x="72" y="46" width="3" height="8" rx="1.5"/></g>
+      <use href="#hrt" x="45.5" y="44" width="9" height="9" style="color:#9b6bd9"/>
+    </svg>
+    <b>Voices of <i>Ukhtis</i></b>
+  </a>
+  <nav aria-label="Main">
+    <ul id="menuList">
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#founder">Our story</a></li>
+      <li><a href="#join">Join us</a></li>
+      <li><a class="btn btn-fill" href="#events">Upcoming events</a></li>
+    </ul>
+  </nav>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuList">Menu</button>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero dark" aria-label="Introduction">
+  <div class="glow"></div>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow h-in">Monthly events for Muslimahs · Leicester</span>
+      <h1><span class="ln"><span class="h-in">Many voices,</span></span><span class="ln"><span class="h-in"><em>one sisterhood.</em></span></span></h1>
+      <p class="lead h-in">Faith, healing and charity, gathered into monthly events and gentle reminders. A safe space for every Muslimah, wherever she is on her journey.</p>
+      <div class="ctas h-in">
+        <a class="btn btn-fill" href="#events">See upcoming events <svg class="arr"><use href="#arr"/></svg></a>
+        <a class="btn btn-ghost" href="#join">Join VOU LIFE <svg class="heart" style="color:var(--rose)"><use href="#hrt"/></svg></a>
+      </div>
+    </div>
+    <div class="badge-wrap h-in" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs>
+          <path id="ringTop" d="M40,150 a110,110 0 0 1 220,0"/>
+          <path id="ringBot" d="M28,150 a122,122 0 0 0 244,0"/>
+          <radialGradient id="bg" cx="40%" cy="35%"><stop offset="0" stop-color="#e2d4ee"/><stop offset="1" stop-color="#bba2d1"/></radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="146" fill="none" stroke="#cdb8de" stroke-opacity=".25"/>
+        <circle cx="150" cy="150" r="132" fill="url(#bg)"/>
+        <circle cx="150" cy="150" r="96" fill="none" stroke="#2c1a3d" stroke-opacity=".25"/>
+        <g class="spin">
+          <text font-family="Fraunces, serif" font-size="30" font-weight="500" letter-spacing="9" fill="#2c1a3d"><textPath href="#ringTop" startOffset="50%" text-anchor="middle">VOICES OF</textPath></text>
+          <text font-family="Fraunces, serif" font-size="30" font-weight="500" letter-spacing="11" fill="#2c1a3d" dy="22"><textPath href="#ringBot" startOffset="50%" text-anchor="middle" side="right">UKHTIS</textPath></text>
+        </g>
+        <g id="badgeBars" fill="#2c1a3d"></g>
+        <use href="#hrt" x="136" y="128" width="28" height="28" style="color:#9b6bd9"/>
+        <text x="150" y="196" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.4" fill="#2c1a3d" fill-opacity=".8">MANY VOICES, ONE SISTERHOOD</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span><svg class="heart" style="color:var(--violet)"><use href="#hrt"/></svg> Faith · Healing · Charity</span>
+    <span>Monthly events and reminders</span>
+    <span>Based in Leicester, UK</span>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="track">
+    <div><span>Faith</span><svg><use href="#hrt"/></svg><span>Healing</span><svg><use href="#hrt"/></svg><span>Charity</span><svg><use href="#hrt"/></svg><span>Sisterhood</span><svg><use href="#hrt"/></svg><span>Safe space for every Muslimah</span><svg><use href="#hrt"/></svg></div>
+    <div><span>Faith</span><svg><use href="#hrt"/></svg><span>Healing</span><svg><use href="#hrt"/></svg><span>Charity</span><svg><use href="#hrt"/></svg><span>Sisterhood</span><svg><use href="#hrt"/></svg><span>Safe space for every Muslimah</span><svg><use href="#hrt"/></svg></div>
+  </div>
+</div>
+
+<!-- SIGNATURE: many voices become one wave -->
+<section class="voices" id="voices" aria-label="Many voices, one sisterhood">
+  <canvas id="gather" aria-hidden="true"></canvas>
+  <div class="copy">
+    <p class="phr">It starts with <em>one voice.</em></p>
+    <p class="phr">Then <em>many voices.</em></p>
+    <p class="phr">Then <em>one sisterhood.</em></p>
+  </div>
+  <p class="cap">Every sister who walks in adds her voice to the room.</p>
+</section>
+
+<!-- ABOUT -->
+<section class="about pad" id="about">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow rv">About Voices of Ukhtis</span>
+      <h2 class="rv">A room where you can <em>just be.</em></h2>
+      <div class="stats rv">
+        <div><b data-count="1066">1,066</b><span>following along</span></div>
+        <div><b data-count="89">89</b><span>posts shared</span></div>
+        <div><b>Monthly</b><span>events</span></div>
+      </div>
+    </div>
+    <div class="body">
+      <p class="rv">Voices of Ukhtis brings Muslim women in Leicester together for evenings that feed the soul, steady the heart and make room for friendship.</p>
+      <p class="rv">Some nights are for reflection and setting intentions. Some are for laughter, movement or a cosy film with the girls. Every one of them is built around the same promise: a safe space for every Muslimah, whether she comes with friends or on her own.</p>
+      <p class="rv">Between events, the community keeps going with reminders and a group chat where sisters stay close.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars pad dark">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">What we stand on</span><h2 class="rv">Three words <em>at the heart</em> of every gathering.</h2></div>
+      <p class="lead rv" style="max-width:26em">Faith, healing and charity are written at the top of our page, and they shape everything that happens in the room.</p>
+    </div>
+    <div class="pcards">
+      <article class="pcard rv">
+        <div class="tint" style="background:#9b6bd9"></div>
+        <span class="num">01</span>
+        <svg class="ic" viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M58 16a30 30 0 1 0 18 42 24 24 0 1 1-18-42z"/><path d="M66 26l2.2 5 5.3.4-4 3.4 1.3 5.2L66 37.2 61.2 40l1.3-5.2-4-3.4 5.3-.4z"/></svg>
+        <h3>Faith</h3>
+        <p>Reminders that bring us back to Allah, shared gently and often, so faith feels like home rather than pressure.</p>
+      </article>
+      <article class="pcard rv">
+        <div class="tint" style="background:#e79ac0"></div>
+        <span class="num">02</span>
+        <svg class="ic" viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M46 76S16 58 16 36c0-10 7-17 16-17 6 0 11 3 14 8 3-5 8-8 14-8 9 0 16 7 16 17 0 22-30 40-30 40z"/><path d="M46 27l-5 12 9 6-6 14"/></svg>
+        <h3>Healing</h3>
+        <p>Evenings for reflection, rest and honest conversation, held in a space where every sister can breathe out.</p>
+      </article>
+      <article class="pcard rv">
+        <div class="tint" style="background:#cdb8de"></div>
+        <span class="num">03</span>
+        <svg class="ic" viewBox="0 0 92 92" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 58c8 0 14 2 20 6h14c3 0 3 5 0 5H36"/><path d="M48 64l16-8c3-1.5 5 2.5 2 4.5L48 72c-4 2-9 3-14 1l-20-5"/><path d="M58 22a6 6 0 0 1 10 0 6 6 0 0 1 10 0c0 7-10 13-10 13s-10-6-10-13z"/></svg>
+        <h3>Charity</h3>
+        <p>A sisterhood that gives back, turning time together into good that reaches beyond the room.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events pad dark" id="events">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">What's on</span><h2 class="rv">Upcoming <em>gatherings.</em></h2></div>
+      <div class="tabs rv" role="tablist" aria-label="Events">
+        <button role="tab" id="tabUp" aria-selected="true" aria-controls="listUp">Upcoming</button>
+        <button role="tab" id="tabPast" aria-selected="false" aria-controls="listPast">Past</button>
+      </div>
+    </div>
+
+    <div class="tickets" id="listUp" role="tabpanel" aria-labelledby="tabUp">
+      <article class="ticket rv" data-end="2027-01-09T19:00:00Z">
+        <div class="stub"><span class="dow">Saturday</span><span class="day">09</span><span class="mon">January 2027</span></div>
+        <div class="main">
+          <span class="kind">Cosy night</span>
+          <h3>Private movie night</h3>
+          <div class="facts">
+            <span><svg><use href="#clk"/></svg>4:30 to 7:00 PM</span>
+            <span><svg><use href="#pin"/></svg>Ivory Nest Studios, Charter Street, Leicester LE1 3UD</span>
+          </div>
+          <p class="desc">Good movies, better company. Come in your pyjamas for a girls only private cinema night with inflatable chairs, cushions, blankets, soft lighting and popcorn on the house. One film, chosen together. Come with friends or come solo and leave with new ones.</p>
+        </div>
+        <div class="side">
+          <div class="price"><b>£35</b><small>early bird, first 5 tickets<br>£40 standard · 18 tickets in total</small></div>
+          <a class="btn btn-ink" href="https://luma.com/uxxnb8ry" target="_blank" rel="noopener">Book on Luma <svg class="arr"><use href="#arr"/></svg></a>
+        </div>
+      </article>
+
+      <article class="ticket rose rv" data-end="2027-01-29T20:30:00Z">
+        <div class="stub"><span class="dow">Friday</span><span class="day">29</span><span class="mon">January 2027</span></div>
+        <div class="main">
+          <span class="kind">Movement</span>
+          <h3>Padel with the girls</h3>
+          <div class="facts">
+            <span><svg><use href="#clk"/></svg>6:30 to 8:30 PM</span>
+            <span><svg><use href="#pin"/></svg>Padelaire, 161 Barkby Rd, Leicester LE4 9LX</span>
+          </div>
+          <p class="desc">Rackets up for an evening on court with the sisterhood. Spaces are very limited, so book early.</p>
+        </div>
+        <div class="side">
+          <span class="pill">Very limited spaces</span>
+          <a class="btn btn-ink" href="https://www.instagram.com/voicesofukhtis/" target="_blank" rel="noopener">Book via Instagram <svg class="arr"><use href="#arr"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="tickets" id="listPast" role="tabpanel" aria-labelledby="tabPast" hidden>
+      <article class="ticket past" data-end="2026-12-23T20:00:00Z">
+        <div class="stub"><span class="dow">Wednesday</span><span class="day">23</span><span class="mon">December 2026</span></div>
+        <div class="main">
+          <span class="kind">Reflection</span>
+          <h3>Vision Board: Becoming Her 2027</h3>
+          <div class="facts">
+            <span><svg><use href="#clk"/></svg>6:15 to 8:00 PM</span>
+            <span><svg><use href="#pin"/></svg>PaperWings, Leicester LE1 5ET</span>
+          </div>
+          <p class="desc">An intimate evening dedicated to reflection, personal growth, finances, sisterhood and setting intentions for the year ahead.</p>
+        </div>
+        <div class="side"><span class="pill" style="background:var(--lilac2);color:var(--plum2)">Thank you for coming</span></div>
+      </article>
+    </div>
+
+    <p class="evnote rv">New events are announced every month on <a href="https://www.instagram.com/voicesofukhtis/" target="_blank" rel="noopener">@voicesofukhtis</a>.</p>
+  </div>
+</section>
+
+<!-- MONTH -->
+<section class="month pad">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv">Every month, something new</span>
+      <h2 class="rv">The shape of a <em>VOU month.</em></h2>
+      <p class="lead rv">No two months look the same, but every gathering finds its place in one of these.</p>
+    </div>
+    <div class="kinds">
+      <article class="kind rv">
+        <div class="art"><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="10" y="12" width="56" height="70" rx="6" fill="#e7dcf0" transform="rotate(-8 38 47)"/><rect x="56" y="20" width="56" height="70" rx="6" fill="#f4c9dc" transform="rotate(5 84 55)"/><rect x="92" y="10" width="46" height="58" rx="6" fill="#cdb8de" transform="rotate(10 115 39)"/><path d="M70 50l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#9b6bd9"/></svg></div>
+        <h3>Reflection</h3>
+        <p>Vision boards, intentions and quiet evenings that help you see where you're going.</p>
+      </article>
+      <article class="kind rv">
+        <div class="art"><svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="54" cy="46" rx="30" ry="36" fill="none" stroke="#9b6bd9" stroke-width="3" transform="rotate(-25 54 46)"/><path d="M38 30l32 32M30 46l30 30M50 20l30 30M28 60h44M44 16v52" stroke="#cdb8de" stroke-width="1.6" transform="rotate(-25 54 46)"/><path d="M70 72l26 26" stroke="#2c1a3d" stroke-width="8" stroke-linecap="round"/><circle cx="118" cy="40" r="13" fill="#e79ac0"/><path d="M107 34c7 2 14 9 16 17" fill="none" stroke="#fbf7f3" stroke-width="2"/></svg></div>
+        <h3>Movement</h3>
+        <p>Padel and active nights out, for sisters who like their sisterhood with a bit of sweat.</p>
+      </article>
+      <article class="kind rv">
+        <div class="art"><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="14" y="18" width="96" height="60" rx="6" fill="#2c1a3d"/><rect x="20" y="24" width="84" height="48" rx="3" fill="#3b2552"/><path d="M52 38l18 10-18 10z" fill="#cdb8de"/><path d="M110 64l18 0-4 34h-10z" fill="#f4c9dc"/><circle cx="114" cy="60" r="5" fill="#fbf7f3"/><circle cx="122" cy="58" r="5" fill="#fbf7f3"/><circle cx="118" cy="54" r="5" fill="#fbf7f3"/><path d="M114 66v30M122 66v30" stroke="#e79ac0" stroke-width="2"/></svg></div>
+        <h3>Cosy nights</h3>
+        <p>Pyjamas, popcorn and a film with the girls. The easiest way to make a new friend.</p>
+      </article>
+      <article class="kind rv">
+        <div class="art"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M20 30h80a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H52l-18 14V74H20a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#e7dcf0"/><g fill="#9b6bd9"><rect x="32" y="46" width="3" height="12" rx="1.5"/><rect x="40" y="41" width="3" height="22" rx="1.5"/><rect x="48" y="44" width="3" height="16" rx="1.5"/><rect x="56" y="38" width="3" height="28" rx="1.5"/><rect x="64" y="45" width="3" height="14" rx="1.5"/><rect x="72" y="42" width="3" height="20" rx="1.5"/><rect x="80" y="47" width="3" height="10" rx="1.5"/></g><path d="M118 16a14 14 0 1 0 10 22 11 11 0 1 1-10-22z" fill="#cdb8de"/></svg></div>
+        <h3>Reminders</h3>
+        <p>Words of faith shared between events, so the good feeling doesn't end when the night does.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder pad" id="founder">
+  <div class="wrap grid">
+    <div class="portrait rv">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="none" stroke="#2c1a3d" stroke-opacity=".18"/><circle cx="100" cy="100" r="64" fill="none" stroke="#2c1a3d" stroke-opacity=".12"/><use href="#hrt" x="78" y="78" width="44" height="44" style="color:#9b6bd9"/></svg>
+      <div class="tag"><b>Founder portrait</b>A photo of the founder goes here.</div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Our story</span>
+      <p class="quote" id="quote" aria-label="Behind every female founder is a little girl who couldn't find her own path, so she created one.">Behind every female founder is a little girl who couldn't find her own path, so she <em>created one.</em></p>
+      <p class="src rv">From a recent post on @voicesofukhtis</p>
+      <div class="gap rv">The founder's own story will sit here, in her words.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS -->
+<section class="moments pad dark" aria-label="Moments">
+  <div class="wrap head">
+    <div><span class="eyebrow rv">Moments</span><h2 class="rv">Evenings worth <em>remembering.</em></h2></div>
+    <p class="lead rv" style="max-width:24em">Each frame is waiting for a photo from a real VOU evening.</p>
+  </div>
+  <div class="strip" id="strip">
+    <figure class="frame"><div class="fill" style="background:linear-gradient(160deg,#cdb8de,#7d5ba3)"></div><svg class="motif" viewBox="0 0 100 100"><rect x="18" y="22" width="40" height="52" rx="4" fill="#fbf7f3" fill-opacity=".5" transform="rotate(-8 38 48)"/><rect x="44" y="26" width="40" height="52" rx="4" fill="#fbf7f3" fill-opacity=".7" transform="rotate(6 64 52)"/></svg><figcaption class="lbl"><span><b>Vision boards</b>December 2026</span><i>Photo to come</i></figcaption></figure>
+    <figure class="frame"><div class="fill" style="background:linear-gradient(160deg,#f4c9dc,#b5578a)"></div><svg class="motif" viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="none" stroke="#fbf7f3" stroke-width="3"/><path d="M34 34c10 4 26 20 32 32" fill="none" stroke="#fbf7f3" stroke-width="3"/></svg><figcaption class="lbl"><span><b>On court</b>Padel night</span><i>Photo to come</i></figcaption></figure>
+    <figure class="frame"><div class="fill" style="background:linear-gradient(160deg,#3b2552,#1d1029)"></div><svg class="motif" viewBox="0 0 100 100"><rect x="18" y="28" width="64" height="40" rx="4" fill="none" stroke="#cdb8de" stroke-width="3"/><path d="M45 40l14 8-14 8z" fill="#cdb8de"/></svg><figcaption class="lbl"><span><b>Movie night</b>January 2027</span><i>Photo to come</i></figcaption></figure>
+    <figure class="frame"><div class="fill" style="background:linear-gradient(160deg,#e7dcf0,#9b6bd9)"></div><svg class="motif" viewBox="0 0 100 100"><use href="#hrt" x="26" y="26" width="48" height="48" style="color:#fbf7f3"/></svg><figcaption class="lbl"><span><b>Reaching 1K</b>A milestone</span><i>Photo to come</i></figcaption></figure>
+    <figure class="frame"><div class="fill" style="background:linear-gradient(160deg,#cdb8de,#2c1a3d)"></div><svg class="motif" viewBox="0 0 100 100"><g fill="#fbf7f3"><rect x="22" y="44" width="4" height="12" rx="2"/><rect x="31" y="36" width="4" height="28" rx="2"/><rect x="40" y="30" width="4" height="40" rx="2"/><rect x="49" y="38" width="4" height="24" rx="2"/><rect x="58" y="28" width="4" height="44" rx="2"/><rect x="67" y="40" width="4" height="20" rx="2"/><rect x="76" y="46" width="4" height="8" rx="2"/></g></svg><figcaption class="lbl"><span><b>The room</b>Sisterhood</span><i>Photo to come</i></figcaption></figure>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews pad dark" aria-label="Reviews">
+  <div class="wrap inner">
+    <span class="eyebrow rv">In their words</span>
+    <h2 class="rv">What sisters <em>say.</em></h2>
+    <div class="rgrid">
+      <div class="rcard rv"><span class="qm">“</span><div class="bars"><i></i><i></i><i></i></div><small>A review from the VOU reviews highlight goes here.</small></div>
+      <div class="rcard rv"><span class="qm">“</span><div class="bars"><i></i><i></i><i></i></div><small>A review from the VOU reviews highlight goes here.</small></div>
+      <div class="rcard rv"><span class="qm">“</span><div class="bars"><i></i><i></i><i></i></div><small>A review from the VOU reviews highlight goes here.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join pad" id="join">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow rv" style="color:var(--plum2)">Join the sisterhood</span>
+      <h2 class="rv">Add your voice <em>to the room.</em></h2>
+      <p class="lead rv">Follow along for event drops and reminders, or join the community chat and meet the girls before you meet them in person.</p>
+      <div class="chans">
+        <a class="chan rv" href="https://www.instagram.com/voicesofukhtis/" target="_blank" rel="noopener"><span class="ico"><svg><use href="#ig"/></svg></span><span><b>Instagram</b><span>@voicesofukhtis · events and reminders</span></span></a>
+        <a class="chan rv" href="https://www.instagram.com/voicesofukhtis/" target="_blank" rel="noopener"><span class="ico"><svg><use href="#chat"/></svg></span><span><b>VOU LIFE <svg class="heart" style="color:var(--violet)"><use href="#hrt"/></svg></b><span>The community chat, on Instagram</span></span></a>
+        <a class="chan rv" href="https://www.threads.net/@voicesofukhtis" target="_blank" rel="noopener"><span class="ico"><svg><use href="#at"/></svg></span><span><b>Threads</b><span>@voicesofukhtis</span></span></a>
+        <a class="chan rv" href="https://luma.com/uxxnb8ry" target="_blank" rel="noopener"><span class="ico"><svg><use href="#tk"/></svg></span><span><b>Tickets on Luma</b><span>Book upcoming events</span></span></a>
+        <div class="chan gapc rv"><span class="ico"><svg><use href="#wa"/></svg></span><span><b>WhatsApp community</b><span>Invite link to be added</span></span></div>
+      </div>
+    </div>
+    <form class="f rv" id="form" novalidate>
+      <h3>Say salaam</h3>
+      <p class="sub">Questions about an event, a collaboration or volunteering? Leave a note.</p>
+      <div class="row2">
+        <div class="fld"><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name"></div>
+        <div class="fld"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div class="fld"><label>I'd like to</label>
+        <div class="chips">
+          <label><input type="radio" name="topic" value="event" checked><span>Ask about an event</span></label>
+          <label><input type="radio" name="topic" value="collab"><span>Collaborate</span></label>
+          <label><input type="radio" name="topic" value="volunteer"><span>Volunteer</span></label>
+          <label><input type="radio" name="topic" value="other"><span>Something else</span></label>
+        </div>
+      </div>
+      <div class="fld"><label for="fm">Message</label><textarea id="fm" name="message" rows="4"></textarea></div>
+      <div class="foot">
+        <small>This is a design preview. The form does not send anything.</small>
+        <button class="btn btn-ink" type="submit">Send note <svg class="arr"><use href="#arr"/></svg></button>
+      </div>
+      <p class="sent" id="sent" role="status">Preview only, nothing was sent.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <p class="big">Many voices,<br><em>one sisterhood.</em></p>
+      <div class="links">
+        <a href="#events">Events</a><a href="#about">About</a><a href="#join">Join</a>
+        <a href="https://www.instagram.com/voicesofukhtis/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.net/@voicesofukhtis" target="_blank" rel="noopener">Threads</a>
+      </div>
+    </div>
+    <div class="bot">
+      <span>Voices of Ukhtis · Leicester, UK</span>
+      <span class="concept">Design concept by SteepSites. Not the official website.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+  var hasGsap = !!(window.gsap && window.ScrollTrigger);
+  window.__vou = true;
+  var palette = ['#cdb8de','#e79ac0','#9b6bd9','#f4c9dc','#e7dcf0','#b391d6'];
+
+  /* nav */
+  var nav = document.getElementById('nav'), btn = document.getElementById('menuBtn');
+  btn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; });
+  document.querySelectorAll('#menuList a').forEach(function(a){ a.addEventListener('click', function(){ if(nav.classList.contains('open')) btn.click(); }); });
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* badge bars */
+  var bb = document.getElementById('badgeBars'), hs=[14,22,34,26,44,30,18,0,0,0,18,30,44,26,34,22,14], s='';
+  hs.forEach(function(h,i){ if(!h) return; var x = 86 + i*8; s += '<rect x="'+x+'" y="'+(142-h/2)+'" width="3.6" height="'+h+'" rx="1.8"/>'; });
+  bb.innerHTML = s;
+
+  /* events: move past events */
+  var now = Date.now(), past = document.getElementById('listPast');
+  document.querySelectorAll('#listUp .ticket').forEach(function(t){ if(Date.parse(t.dataset.end) < now){ t.classList.add('past'); past.prepend(t); } });
+  var up = document.getElementById('listUp');
+  if(!up.querySelector('.ticket')){ up.innerHTML = '<p class="evnote">The next gathering is being planned. Follow <a href="https://www.instagram.com/voicesofukhtis/" target="_blank" rel="noopener">@voicesofukhtis</a> to hear first.</p>'; }
+  var tabs = [document.getElementById('tabUp'), document.getElementById('tabPast')];
+  tabs.forEach(function(tb){ tb.addEventListener('click', function(){
+    tabs.forEach(function(x){ var on = x===tb; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    var panel = document.getElementById(tb.getAttribute('aria-controls'));
+    panel.querySelectorAll('.ticket').forEach(function(t){ t.style.opacity=1; t.style.transform='none'; });
+    if(hasGsap && !reduce) gsap.fromTo(panel.children, {y:16, opacity:0}, {y:0, opacity:1, duration:.4, stagger:.05, ease:'power2.out'});
+    if(hasGsap) ScrollTrigger.refresh();
+  }); });
+
+  /* form */
+  document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); document.getElementById('sent').classList.add('show'); });
+
+  /* HERO WAVE: every bar is a voice */
+  var cv = document.getElementById('wave'), cx = cv.getContext('2d'), W, H, dpr, bars = [], ptr = {x:-9999, y:0, a:0};
+  function sizeWave(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    var n = Math.round(W / (W < 600 ? 9 : 11)); bars = [];
+    for(var i=0;i<n;i++) bars.push({ c: palette[(i*7+3)%palette.length], ph: Math.random()*6.28, sp: .6+Math.random()*1.4, amp: .35+Math.random()*.65, lift:0 });
+  }
+  function drawWave(t){
+    cx.clearRect(0,0,W,H);
+    var n = bars.length, gap = W/n, bw = Math.max(2, gap*.42), mid = H*.62;
+    for(var i=0;i<n;i++){
+      var b = bars[i], x = i*gap + gap/2, u = i/n;
+      var env = Math.sin(u*Math.PI) * .75 + .25;
+      var base = (Math.sin(u*9 + t*.0011) * .5 + .5) * .55 + (Math.sin(u*23 - t*.0017) *.5+.5)*.25;
+      var own = (Math.sin(t*.002*b.sp + b.ph)*.5+.5) * b.amp;
+      var d = Math.abs(x - ptr.x), near = Math.max(0, 1 - d/(W<600?120:200)) * ptr.a;
+      b.lift += (near - b.lift) * .12;
+      var h = (12 + (base*.6 + own*.4) * H * .42 * env) * (1 + b.lift*1.3);
+      cx.globalAlpha = .28 + env*.5 + b.lift*.2;
+      cx.fillStyle = b.c;
+      var r = bw/2; cx.beginPath();
+      if(cx.roundRect) cx.roundRect(x-r, mid-h/2, bw, h, r); else cx.rect(x-r, mid-h/2, bw, h);
+      cx.fill();
+    }
+    cx.globalAlpha = 1;
+  }
+  var heroVisible = true;
+  function loopWave(t){ if(heroVisible) drawWave(t); if(!reduce) requestAnimationFrame(loopWave); }
+  sizeWave(); drawWave(0); if(!reduce) requestAnimationFrame(loopWave);
+  var hero = document.querySelector('.hero');
+  function setPtr(e){ var r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; ptr.x = p.clientX - r.left; ptr.a = 1; }
+  hero.addEventListener('pointermove', setPtr, {passive:true});
+  hero.addEventListener('touchmove', setPtr, {passive:true});
+  hero.addEventListener('pointerleave', function(){ ptr.a = 0; });
+  hero.addEventListener('touchend', function(){ ptr.a = 0; });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; }).observe(hero);
+
+  /* GATHER: scattered voices become one wave */
+  var gc = document.getElementById('gather'), gx = gc.getContext('2d'), GW, GH, dots = [], gp = 0;
+  function sizeGather(){
+    GW = gc.clientWidth; GH = gc.clientHeight; var r = Math.min(window.devicePixelRatio||1,2);
+    gc.width = GW*r; gc.height = GH*r; gx.setTransform(r,0,0,r,0,0);
+    var n = GW < 600 ? 46 : 84; dots = [];
+    for(var i=0;i<n;i++){
+      var ang = Math.random()*6.28, rad = .25 + Math.random()*.55;
+      dots.push({ sx: GW/2 + Math.cos(ang)*GW*rad*.7, sy: GH/2 + Math.sin(ang)*GH*rad*.62, c: palette[i%palette.length], s: 3+Math.random()*5, ph: Math.random()*6.28, i:i, n:n });
+    }
+  }
+  function ease(x){ return x<.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; }
+  function drawGather(t){
+    gx.clearRect(0,0,GW,GH);
+    var p = ease(Math.min(1, Math.max(0, (gp-.08)/.72))), barP = Math.max(0,(gp-.62)/.3); barP = Math.min(1,barP);
+    var span = Math.min(GW*.86, 1100), left = (GW-span)/2, midY = GH*.5;
+    for(var k=0;k<dots.length;k++){
+      var d = dots[k], u = d.i/(d.n-1);
+      var tx = left + u*span;
+      var env = Math.sin(u*Math.PI);
+      var wob = Math.sin(t*.0012 + d.ph) * 10 * (1-p);
+      var fx = d.sx + (tx - d.sx)*p + wob, fy = d.sy + (midY - d.sy)*p + Math.cos(t*.001+d.ph)*10*(1-p);
+      var hBar = (14 + env * GH*.30 * (Math.sin(u*14 + t*.0016)*.35 + .65)) * barP;
+      var w = d.s*(1-p) + Math.max(3, span/d.n*.42)*p;
+      var h = Math.max(w, hBar);
+      gx.globalAlpha = .55 + p*.35 - (barP*.25);
+      gx.fillStyle = d.c;
+      gx.beginPath();
+      if(gx.roundRect) gx.roundRect(fx-w/2, fy-h/2, w, h, w/2); else gx.arc(fx, fy, w/2, 0, 6.28);
+      gx.fill();
+    }
+    gx.globalAlpha = 1;
+  }
+  var gVis = false;
+  function loopG(t){ if(gVis) drawGather(t); if(!reduce) requestAnimationFrame(loopG); }
+  sizeGather();
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ gVis = es[0].isIntersecting; if(reduce && gVis) drawGather(0); }).observe(document.getElementById('voices'));
+
+  window.addEventListener('resize', function(){ sizeWave(); sizeGather(); if(reduce){ drawWave(0); drawGather(0); } });
+
+  /* quote words */
+  var q = document.getElementById('quote');
+  (function split(el){
+    Array.prototype.slice.call(el.childNodes).forEach(function(node){
+      if(node.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function(w){ if(!w) return; if(/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w)); else { var s = document.createElement('span'); s.className='w'; s.setAttribute('aria-hidden','true'); s.textContent = w; frag.appendChild(s); } });
+        node.parentNode.replaceChild(frag, node);
+      } else if(node.nodeType === 1) split(node);
+    });
+  })(q);
+  var words = q.querySelectorAll('.w');
+
+  if(!hasGsap || reduce){
+    root.classList.remove('js');
+    words.forEach(function(w){ w.classList.add('on'); });
+    if(!hasGsap){ root.classList.add('no-pin'); }
+    else { gp = 1; drawGather(0); }
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero intro, in place within about a second */
+  gsap.from('.h-in', {y:30, opacity:0, duration:.6, stagger:.06, ease:'power3.out', delay:.05});
+  gsap.from('#wave', {opacity:0, duration:.8, ease:'power1.out'});
+
+  /* reveals */
+  ScrollTrigger.batch('.rv', { start:'top 110%', once:true, onEnter: function(els){ gsap.to(els, {opacity:1, y:0, duration:.45, stagger:.05, ease:'power2.out', overwrite:true}); } });
+  setTimeout(function(){ document.querySelectorAll('.rv').forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight*1.1) gsap.to(el,{opacity:1,y:0,duration:.3}); }); }, 400);
+
+  /* counters */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var end = +el.dataset.count, o = {v:0};
+    ScrollTrigger.create({ trigger: el, start:'top 110%', once:true, onEnter: function(){ gsap.to(o, {v:end, duration:1.1, ease:'power2.out', onUpdate: function(){ el.textContent = Math.round(o.v).toLocaleString('en-GB'); }}); } });
+  });
+
+  /* pillar icons draw in */
+  document.querySelectorAll('.pcard svg.ic path, .pcard svg.ic circle').forEach(function(p){
+    var L = p.getTotalLength ? Math.ceil(p.getTotalLength()) : 300; p.style.setProperty('--len', L); p.style.strokeDashoffset = L;
+    ScrollTrigger.create({ trigger:p.closest('.pcard'), start:'top 105%', once:true, onEnter:function(){ gsap.to(p, {strokeDashoffset:0, duration:1.1, ease:'power2.inOut'}); } });
+  });
+
+  /* signature scene: pinned, scrubbed */
+  var phr = gsap.utils.toArray('.voices .phr');
+  var tl = gsap.timeline({ scrollTrigger:{ trigger:'#voices', start:'top top', end: (innerWidth<700 ? '+=130%' : '+=170%'), pin:true, scrub:.2, onUpdate:function(self){ gp = self.progress; }, anticipatePin:1 } });
+  tl.to(phr[0], {opacity:0, y:-24, duration:.18}, .2)
+    .fromTo(phr[1], {opacity:0, y:24}, {opacity:1, y:0, duration:.16}, .26)
+    .to(phr[1], {opacity:0, y:-24, duration:.16}, .56)
+    .fromTo(phr[2], {opacity:0, y:24}, {opacity:1, y:0, duration:.16}, .64)
+    .to({}, {duration:.2}, .8);
+
+  /* quote words light up */
+  ScrollTrigger.create({ trigger:q, start:'top 85%', end:'bottom 45%', scrub:.2, onUpdate:function(self){ var k = Math.round(self.progress * words.length * 1.15); words.forEach(function(w,i){ w.classList.toggle('on', i < k); }); } });
+
+  /* moments strip moves sideways with scroll */
+  var strip = document.getElementById('strip');
+  gsap.to(strip, { x: function(){ return -Math.max(0, strip.scrollWidth - innerWidth + 40); }, ease:'none', scrollTrigger:{ trigger:'.moments', start:'top 80%', end:'bottom 20%', scrub:.2, invalidateOnRefresh:true } });
+
+  /* badge parallax */
+  gsap.to('.badge-wrap', { y:-60, ease:'none', scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:.2 } });
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
