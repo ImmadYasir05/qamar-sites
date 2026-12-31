@@ -49,7 +49,7 @@ h2 em,h1 em{font-style:italic;font-weight:320;color:var(--violet)}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;transition:background .4s,backdrop-filter .4s,padding .4s}
-.nav.solid{background:rgba(29,16,41,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:10px;padding-bottom:10px}
+.nav.solid{background:rgba(29,16,41,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:.7em;text-decoration:none;color:var(--mist)}
 .brand svg{width:40px;height:40px;flex:none}
 .brand b{font-family:var(--serif);font-weight:420;font-size:1.12rem;letter-spacing:-.01em;white-space:nowrap}
@@ -98,7 +98,7 @@ h2 em,h1 em{font-style:italic;font-weight:320;color:var(--violet)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* voices scene */
-.voices{position:relative;background:var(--mist);height:100svh;overflow:hidden}
+.voices{position:relative;z-index:5;background:var(--mist);height:100svh;overflow:hidden}
 .voices canvas{position:absolute;inset:0;width:100%;height:100%}
 .voices .copy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 var(--pad)}
 .voices .phr{grid-area:1/1;font-family:var(--serif);font-size:clamp(2.4rem,7vw,6rem);line-height:1;font-weight:360;letter-spacing:-.02em;color:var(--ink);opacity:0}
@@ -758,7 +758,7 @@ footer .concept{color:var(--lilac)}
   }
   var gVis = false;
   function loopG(t){ if(gVis) drawGather(t); if(!reduce) requestAnimationFrame(loopG); }
-  sizeGather();
+  sizeGather(); drawGather(0); if(!reduce) requestAnimationFrame(loopG);
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ gVis = es[0].isIntersecting; if(reduce && gVis) drawGather(0); }).observe(document.getElementById('voices'));
 
   window.addEventListener('resize', function(){ sizeWave(); sizeGather(); if(reduce){ drawWave(0); drawGather(0); } });
