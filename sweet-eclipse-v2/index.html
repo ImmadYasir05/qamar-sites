@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sweet Eclipse coffee cart</title>
+<meta name="claude:search" content="Website for Sweet Eclipse, a Bay Area specialty coffee cart rooted in Afghan tradition. Visitors scroll through a live animated eclipse that opens into a cup of coffee, browse the drinks menu, see event types and booking steps, pick a date and write an inquiry. Dark, cinematic studio look with teal, espresso and cream. Also: cafe landing page, mobile coffee catering site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Women owned specialty coffee cart for weddings, private parties and corporate events across the Bay Area.">
+<meta name="theme-color" content="#04110f">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Totality, then daylight, then totality again. Ink teal, espresso, cream, one rosewater accent. */
+:root{--night:#040f12;--teal:#0a2a32;--bean:#1b0e09;--cream:#f2eadb;--ink:#0a2026;--rose:#f0a9a4;--g:clamp(16px,5vw,80px);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:72px;background:var(--night)}
+body{color-scheme:dark;background:var(--night);color:var(--cream);font:500 17px/1.45 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}ul{list-style:none;padding:0}
+h2,h3,.caps{font-weight:600;text-transform:uppercase;letter-spacing:-.045em;line-height:.95}
+h2{font-size:clamp(42px,6.4vw,96px);text-wrap:balance}
+.sub{max-width:34ch;margin-top:18px;opacity:.72}
+.band{padding:clamp(88px,12vw,180px) var(--g)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-bottom:clamp(40px,6vw,88px)}
+.day{background:var(--cream);color:var(--ink);color-scheme:light}
+.btn{display:inline-grid;min-height:48px;padding:0 26px;background:var(--cream);color:var(--ink);border-radius:3px;overflow:hidden;align-content:center;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;text-align:center}
+.day .btn{background:var(--ink);color:var(--cream)}
+.btn span{display:block;height:1.4em;line-height:1.4em;overflow:hidden}.btn i{display:block;font-style:normal;transition:transform .5s var(--e)}
+@media(hover:hover){.btn:hover i{transform:translateY(-100%)}}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .5s var(--e),transform .55s var(--e)}.js .rv.on{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}.ln>span{display:block}
+.js .ln>span{transform:translateY(105%);transition:transform .55s var(--e)}.js .on .ln>span{transform:none}.on .ln+.ln>span{transition-delay:.05s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px var(--g);mix-blend-mode:difference;color:#f6f2ea;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:-.03em}
+.nav svg{width:34px;height:34px}.nav a{display:flex;align-items:center;min-height:44px}.nav div{display:flex;gap:clamp(10px,2vw,26px)}
+.nav div a{background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 1.5px no-repeat;transition:background-size .45s var(--e)}.nav div a:hover{background-size:calc(100% - .3em) 1.5px}
+@media(max-width:480px){.nav{font-size:13.5px}}
+#top{height:470vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 44%,#0c0605 0 24vmin,#8fa5a1 25vmin,#123d49 34vmin,var(--night) 70vmin)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.mark{position:absolute;left:50%;top:44%;width:calc(var(--r)*1.34);transform:translate(-50%,-50%);fill:var(--cream);overflow:visible;pointer-events:none}
+.js .mark path{animation:lt .75s var(--e) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes lt{from{opacity:0;filter:blur(14px);transform:translateY(16px)}}
+.mark .star{transform-box:fill-box;transform-origin:center}.js .mark .star{animation:lt .6s .45s both,tw 4.5s 1.2s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.55) rotate(45deg);opacity:.5}}
+.lead{position:absolute;left:0;right:0;top:calc(44% + var(--r) + clamp(20px,4.5vh,46px));text-align:center;padding:0 var(--g)}
+.lead p{font-size:clamp(17px,1.45vw,21px);letter-spacing:-.025em;margin-bottom:18px}
+.js .lead{animation:up .6s .25s var(--e) both}@keyframes up{from{opacity:0;translate:0 20px}}
+.meta{position:absolute;inset:auto var(--g) 24px;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.duo{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 var(--g) 12vh;opacity:0;pointer-events:none}
+.duo span{font-size:min(calc((50vw - var(--r) - var(--g))/7.2),9vh)}.duo span+span{text-align:right}
+.say{position:absolute;inset:0;display:grid;place-items:center;padding:0 var(--g);pointer-events:none}
+.say p{font-size:clamp(27px,4.1vw,64px);line-height:1.1;letter-spacing:-.045em;max-width:21em;font-weight:500}
+.say b{font-weight:inherit;opacity:0}
+@media(max-width:760px){.meta span:nth-child(1),.meta span:nth-child(4){display:none}}
+@media(max-aspect-ratio:5/4){.duo{display:block;padding:0}.duo span{position:absolute;left:var(--g);right:var(--g);bottom:calc(56% + var(--r) + 14px);font-size:min(12.4vw,calc((44vh - var(--r) - 66px)/1.9))}.duo span+span{bottom:auto;top:calc(44% + var(--r) + 18px)}}
+</style>
+<nav class="nav" aria-label="Main"><a href="#top" aria-label="Sweet Eclipse, back to top"><svg viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 120a104 104 0 1 0 208 0a104 104 0 1 0 -208 0ZM41 109a82 82 0 1 0 164 0a82 82 0 1 0 -164 0Z"/><path d="M143 60Q146.5 88.500 170.500 92Q146.500 95.500 143 124Q139.500 95.500 115.500 92Q139.500 88.500 143 60Z"/></svg></a><div><a href="#menu">Menu,</a><a href="#events">Events,</a><a href="#story">Story,</a><a href="#book">Book</a></div></nav>
+
+<main>
+<header id="top"><div class="stage">
+<canvas id="sky" aria-hidden="true"></canvas>
+<h1 aria-label="Sweet Eclipse"><svg class="mark" viewBox="0 20 391 212" aria-hidden="true"><path style="--i:0" d="M49.9 101.68Q46.78 101.68 45.22 101.44Q43.66 101.2 42.28 100.84Q40.9 100.48 38.62 100.24Q36.34 100 31.66 100L28.78 77.44H30.34Q32.26 88.72 37.54 94.42Q42.82 100.12 49.06 100.12Q55.18 100.12 58.36 97.6Q61.54 95.08 61.54 90.76Q61.54 88 60.16 85.9Q58.78 83.8 55.42 81.58Q52.06 79.36 46.3 76.24L42.82 74.32Q36.22 70.6 33.04 65.62Q29.86 60.64 29.86 54.88Q29.86 46.72 35.8 42.04Q41.74 37.36 51.7 37.36Q54.22 37.36 55.78 37.6Q57.34 37.84 58.78 38.2Q60.22 38.56 62.38 38.8Q64.54 39.04 68.14 39.04L69.82 58.36H68.38Q67.66 52.72 65.2 48.34Q62.74 43.96 59.38 41.5Q56.02 39.04 52.54 39.04Q47.98 39.04 45.28 41.44Q42.58 43.84 42.58 48.16Q42.58 51.4 44.68 54.1Q46.78 56.8 52.78 59.92L56.38 61.72Q64.78 66.04 68.62 70.72Q72.46 75.4 72.46 82.72Q72.46 101.44 49.9 101.68Z"/><path style="--i:1" d="M101.38 101.92 77.62 46.72Q76.42 43.84 74.38 42.1Q72.34 40.36 68.86 40.24V39.04H102.58V40.24Q98.38 40.72 97.06 43.96Q95.74 47.2 97.9 52.12L110.26 81.04L119.62 59.32L114.7 46.72Q113.62 43.96 111.82 42.16Q110.02 40.36 106.9 40.24V39.04H137.14V40.24Q133.3 40.72 132.16 43.96Q131.02 47.2 132.94 52.12L143.98 81.04L155.02 52.84Q155.62 51.28 155.86 49.96Q156.1 48.64 156.1 47.44Q156.1 44.44 154.54 42.52Q152.98 40.6 149.98 40.24V39.04H167.02V40.24Q164.26 40.96 161.62 43.84Q158.98 46.72 156.94 51.76L137.14 101.92H136.18L120.34 61.36L102.58 101.92Z"/><path style="--i:2" d="M192.82 101.44Q184.54 101.44 178.12 97.36Q171.7 93.28 168.1 86.02Q164.5 78.76 164.5 69.4Q164.5 59.8 168.46 52.6Q172.42 45.4 179.32 41.38Q186.22 37.36 194.98 37.36Q202.3 37.36 208 40.24Q213.7 43.12 217.12 48.34Q220.54 53.56 221.02 60.4L221.14 62.2H180.82V62.8Q180.82 75.52 186.46 83.14Q192.1 90.76 201.58 90.76Q207.34 90.76 212.56 87.94Q217.78 85.12 221.02 80.32L222.1 80.68Q220.06 86.8 215.74 91.48Q211.42 96.16 205.54 98.8Q199.66 101.44 192.82 101.44ZM180.94 60.4H205.3Q205.3 50.92 202.24 45.04Q199.18 39.16 193.66 39.16Q188.38 39.16 184.9 44.92Q181.42 50.68 180.94 60.4Z"/><path style="--i:3" d="M257.98 101.44Q249.7 101.44 243.28 97.36Q236.86 93.28 233.26 86.02Q229.66 78.76 229.66 69.4Q229.66 59.8 233.62 52.6Q237.58 45.4 244.48 41.38Q251.38 37.36 260.14 37.36Q267.46 37.36 273.16 40.24Q278.86 43.12 282.28 48.34Q285.7 53.56 286.18 60.4L286.3 62.2H245.98V62.8Q245.98 75.52 251.62 83.14Q257.26 90.76 266.74 90.76Q272.5 90.76 277.72 87.94Q282.94 85.12 286.18 80.32L287.26 80.68Q285.22 86.8 280.9 91.48Q276.58 96.16 270.7 98.8Q264.82 101.44 257.98 101.44ZM246.1 60.4H270.46Q270.46 50.92 267.4 45.04Q264.34 39.16 258.82 39.16Q253.54 39.16 250.06 44.92Q246.58 50.68 246.1 60.4Z"/><path style="--i:4" d="M316.42 101.68Q310.18 101.68 306.22 97.72Q302.26 93.76 302.26 87.4V41.2H292.06V39.64Q300.34 39.04 306.88 34.36Q313.42 29.68 317.62 21.76H319.54V39.04H335.5L334.3 41.2H319.54V84.76Q319.54 94.36 326.02 94.36Q328.18 94.36 331 93.04Q333.82 91.72 336.34 89.56V90.76Q332.38 95.8 326.98 98.74Q321.58 101.68 316.42 101.68Z"/><path style="--i:5" d="M28.32 205.44Q20.04 205.44 13.62 201.36Q7.2 197.28 3.6 190.02Q0 182.76 0 173.4Q0 163.8 3.96 156.6Q7.92 149.4 14.82 145.38Q21.72 141.36 30.48 141.36Q37.8 141.36 43.5 144.24Q49.2 147.12 52.62 152.34Q56.04 157.56 56.52 164.4L56.64 166.2H16.32V166.8Q16.32 179.52 21.96 187.14Q27.6 194.76 37.08 194.76Q42.84 194.76 48.06 191.94Q53.28 189.12 56.52 184.32L57.6 184.68Q55.56 190.8 51.24 195.48Q46.92 200.16 41.04 202.8Q35.16 205.44 28.32 205.44ZM16.44 164.4H40.8Q40.8 154.92 37.74 149.04Q34.68 143.16 29.16 143.16Q23.88 143.16 20.4 148.92Q16.92 154.68 16.44 164.4Z"/><path style="--i:6" d="M92.64 205.68Q84.48 205.68 78.12 201.66Q71.76 197.64 68.22 190.44Q64.68 183.24 64.68 174Q64.68 164.4 68.64 157.02Q72.6 149.64 79.5 145.5Q86.4 141.36 95.04 141.36Q105.12 141.36 111.78 146.82Q118.44 152.28 119.76 161.64L105.36 169.68Q105.36 157.44 102.24 150.24Q99.12 143.16 93.48 143.16Q89.64 143.16 86.82 146.28Q84 149.4 82.5 154.68Q81 159.96 81 166.44Q81 174.72 83.52 181.02Q86.04 187.32 90.6 190.86Q95.16 194.4 101.4 194.4Q107.16 194.4 112.38 191.52Q117.6 188.64 120.96 183.72L122.16 184.08Q120.12 190.56 115.68 195.42Q111.24 200.28 105.3 202.98Q99.36 205.68 92.64 205.68Z"/><path style="--i:7" d="M125.28 204V202.8Q129.6 202.8 132.3 200.22Q135 197.64 135 193.2V124.8Q135 120.48 132.3 117.84Q129.6 115.2 125.28 115.2V114H137.52Q143.64 114 146.88 112.68Q149.88 111.36 151.08 109.44H152.28V193.2Q152.28 197.64 154.98 200.22Q157.68 202.8 162 202.8V204Z"/><path style="--i:8" d="M161.76 204V202.8H161.88Q166.2 202.8 168.84 200.16Q171.48 197.52 171.48 193.2V153.84Q171.48 149.28 169.62 146.76Q167.76 144.24 161.76 144.24V143.04H174Q180.12 143.04 183.36 141.72Q186.36 140.4 187.56 138.48H188.76V193.2Q188.76 197.52 191.4 200.16Q194.04 202.8 198.36 202.8H198.48V204Z"/><path style="--i:9" d="M180 130.92Q175.68 130.92 172.86 128.1Q170.04 125.28 170.04 120.96Q170.04 116.64 172.86 113.82Q175.68 111 180 111Q184.2 111 187.02 113.88Q189.84 116.76 189.84 120.96Q189.84 125.16 187.02 128.04Q184.2 130.92 180 130.92Z"/><path style="--i:10" d="M194.76 229.2V228H194.88Q199.2 228 201.84 225.36Q204.48 222.72 204.48 218.4V153.84Q204.36 148.56 202.2 146.4Q200.04 144.24 194.76 144.24V143.04H206.64Q213.72 143.04 216.36 141.72Q219 140.4 220.2 138.48H221.4L221.52 153.84Q224.28 148.44 229.92 144.84Q235.56 141.24 241.8 141.24Q248.52 141.24 253.68 145.32Q258.84 149.4 261.78 156.42Q264.72 163.44 264.72 172.56Q264.72 182.64 261.12 190.08Q257.52 197.52 250.98 201.6Q244.44 205.68 235.44 205.68Q230.52 205.68 227.4 204.18Q224.28 202.68 221.76 199.2V218.4Q221.76 222.72 224.4 225.36Q227.04 228 231.36 228H231.48V229.2ZM232.92 203.64Q239.4 203.64 242.76 195.6Q246 187.44 246 172.2Q246 146.04 235.44 146.04Q231.36 146.04 227.4 149.28Q223.44 152.52 221.76 157.2V185.16Q221.76 193.8 224.76 198.72Q227.76 203.64 232.92 203.64Z"/><path style="--i:11" d="M293.88 205.68Q290.76 205.68 289.2 205.44Q287.64 205.2 286.26 204.84Q284.88 204.48 282.6 204.24Q280.32 204 275.64 204L272.76 181.44H274.32Q276.24 192.72 281.52 198.42Q286.8 204.12 293.04 204.12Q299.16 204.12 302.34 201.6Q305.52 199.08 305.52 194.76Q305.52 192 304.14 189.9Q302.76 187.8 299.4 185.58Q296.04 183.36 290.28 180.24L286.8 178.32Q280.2 174.6 277.02 169.62Q273.84 164.64 273.84 158.88Q273.84 150.72 279.78 146.04Q285.72 141.36 295.68 141.36Q298.2 141.36 299.76 141.6Q301.32 141.84 302.76 142.2Q304.2 142.56 306.36 142.8Q308.52 143.04 312.12 143.04L313.8 162.36H312.36Q311.64 156.72 309.18 152.34Q306.72 147.96 303.36 145.5Q300 143.04 296.52 143.04Q291.96 143.04 289.26 145.44Q286.56 147.84 286.56 152.16Q286.56 155.4 288.66 158.1Q290.76 160.8 296.76 163.92L300.36 165.72Q308.76 170.04 312.6 174.72Q316.44 179.4 316.44 186.72Q316.44 205.44 293.88 205.68Z"/><path style="--i:12" d="M351.84 205.44Q343.56 205.44 337.14 201.36Q330.72 197.28 327.12 190.02Q323.52 182.76 323.52 173.4Q323.52 163.8 327.48 156.6Q331.44 149.4 338.34 145.38Q345.24 141.36 354 141.36Q361.32 141.36 367.02 144.24Q372.72 147.12 376.14 152.34Q379.56 157.56 380.04 164.4L380.16 166.2H339.84V166.8Q339.84 179.52 345.48 187.14Q351.12 194.76 360.6 194.76Q366.36 194.76 371.58 191.94Q376.8 189.12 380.04 184.32L381.12 184.68Q379.08 190.8 374.76 195.48Q370.44 200.16 364.56 202.8Q358.68 205.44 351.84 205.44ZM339.96 164.4H364.32Q364.32 154.92 361.26 149.04Q358.2 143.16 352.68 143.16Q347.4 143.16 343.92 148.92Q340.44 154.68 339.96 164.4Z"/><path style="--i:13" class="star" d="M370.34 22.00Q372.98 43.36 390.98 46.00Q372.98 48.64 370.34 70.00Q367.70 48.64 349.70 46.00Q367.70 43.36 370.34 22.00Z"/><path style="--i:14" class="star" d="M344.34 15.00Q345.33 23.01 352.08 24.00Q345.33 24.99 344.34 33.00Q343.35 24.99 336.60 24.00Q343.35 23.01 344.34 15.00Z"/></svg></h1>
+<div class="lead"><p>Coffee, Afghan tradition, community.</p><a class="btn" href="#book"><span><i>Book the cart</i><i aria-hidden="true">Book the cart</i></span></a></div>
+<div class="meta"><span>Specialty coffee cart</span><span>Bay Area, California</span><span id="clock">Pacific time</span><span>Now booking 2027</span></div>
+<p class="duo caps"><span>Come as<br>a stranger,</span><span>leave as<br>a regular.</span></p>
+<div class="say"><p id="say">Sweet Eclipse was born in a small apartment with a big gathering. By the end of the night, strangers were connecting over a cup of coffee. That night made one thing clear: this was bigger than coffee. It was community.</p></div>
+</div></header>
+
+<style>
+#facts{background:var(--bean);padding:clamp(40px,6vw,90px) var(--g) clamp(80px,9vw,140px)}
+#facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+#facts div{display:flex;flex-direction:column-reverse;border-top:1px solid #f2eadb33;padding-top:18px;gap:8px}
+#facts dd{font-size:clamp(52px,7.6vw,118px);font-weight:600;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+#facts dt{opacity:.72}
+@media(max-width:760px){#facts dl{grid-template-columns:1fr 1fr}}
+</style>
+<section id="facts" aria-label="At a glance"><dl>
+<div class="rv"><dt>Packages start at</dt><dd data-n="800" data-p="$">$800</dd></div>
+<div class="rv"><dt>Drinks on the menu</dt><dd data-n="10">10</dd></div>
+<div class="rv"><dt>Bay Area cities and beyond</dt><dd data-n="7">7</dd></div>
+<div class="rv"><dt>Cuisines proudly served</dt><dd data-n="9">9</dd></div>
+</dl></section>
+
+<style>
+#known{padding-inline:0;overflow:hidden}#known .head{padding-inline:var(--g)}
+.rail{display:flex;gap:clamp(12px,1.4vw,22px);overflow-x:auto;padding-inline:var(--g);scroll-padding-inline:var(--g);scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.card{flex:none;width:clamp(270px,36vw,560px);scroll-snap-align:start}
+.card figure{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#d9cdbb}.card img{width:112%;max-width:none;height:100%;object-fit:cover;margin-left:-6%;transform:translateX(var(--x,0));pointer-events:none}
+.card h3{font-size:clamp(24px,2.3vw,36px);margin:20px 0 8px}.card p{opacity:.75;max-width:32ch}
+.arr{display:flex;gap:8px}.arr button{width:52px;height:52px;border-radius:3px;border:1px solid #0a202655;transition:background .3s,color .3s}.arr button:hover{background:var(--ink);color:var(--cream)}.arr svg{margin:auto;width:20px;fill:none;stroke:currentColor;stroke-width:2}
+</style>
+<section id="known" class="band day">
+<div class="head rv"><div><h2><span class="ln"><span>A taste of</span></span><span class="ln"><span>something special</span></span></h2><p class="sub">What we're known for. Made to order with small batch syrups.</p></div>
+<div class="arr"><button id="prev" aria-label="Previous drink"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="next" aria-label="Next drink"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+<div class="rail" id="rail" tabindex="0" role="group" aria-label="Signature drinks">
+<article class="card"><figure><img src="img/pour.webp" alt="Milk pouring into a cup of coffee against a dark ground" draggable="false"></figure><h3>Firni Bloom Latte</h3><p>Our signature pour, with cardamom, rosewater, and vanilla.</p></article>
+<article class="card"><figure><img src="img/drink-espresso.webp" alt="Cream cup with crescent moon latte art" draggable="false"></figure><h3>Sheer Shaat</h3><p>A smooth specialty milk latte with pistachio.</p></article>
+<article class="card"><figure><img src="img/wedding.webp" alt="Three layered iced drinks beneath cream arches" draggable="false"></figure><h3>Iced Specialty Drinks</h3><p>Rotating seasonal flavors, made fresh.</p></article>
+<article class="card"><figure><img src="img/bottles.webp" alt="Three bottled lattes with Sweet Eclipse labels" style="object-position:82% 50%" draggable="false"></figure><h3>Bottled Lattes</h3><p>Firni Bloom, Sheer Shaat and Classic Vanilla, grab and go.</p></article>
+</div></section>
+
+<style>
+#menu{background:var(--teal);padding-bottom:clamp(60px,8vw,120px)}
+.brew{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw}
+.cup{order:2;position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;align-self:start;margin-right:calc(var(--g)*-.6)}
+.cup canvas{width:min(100%,86vh);aspect-ratio:1}
+#list{padding-block:30vh 24vh}
+#list li{border-bottom:1px solid #f2eadb26}
+#list button{display:block;width:100%;text-align:left;padding:clamp(18px,2.1vw,30px) 0;opacity:.42;transition:opacity .35s}
+#list strong{display:block;font-size:clamp(30px,4.1vw,64px)}
+#list small{display:grid;grid-template-rows:0fr;font-size:17px;transition:grid-template-rows .45s var(--e)}#list small span{overflow:hidden;max-width:38ch}#list small em{display:block;font-style:normal;padding-top:12px}#list small u{text-decoration:none;color:var(--rose);display:block;margin-top:4px}
+#list .on button{opacity:1}#list .on small{grid-template-rows:1fr}
+.note{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;opacity:.8;font-size:15px}.note a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.brew{display:block}.cup{height:46svh;margin:0 calc(var(--g)*-1);background:linear-gradient(var(--teal) 88%,#0a2a3200);z-index:1;padding-top:52px}.cup canvas{width:min(78vw,38svh)}#list{padding-block:4vh 14vh}#menu .head{margin-bottom:0}}
+</style>
+<section id="menu" class="band">
+<div class="head rv"><div><h2><span class="ln"><span>The full menu</span></span></h2><p class="sub">Specialty drinks, made to order.</p></div><a class="btn" href="#book"><span><i>Inquire for a quote</i><i aria-hidden="true">Inquire for a quote</i></span></a></div>
+<div class="brew"><div class="cup"><canvas id="cup" role="img" aria-label="Animated view into the selected drink"></canvas></div><ul id="list"></ul></div>
+<div class="note"><span>Alternate milk available upon request.</span><span>Nut allergy? Tell us before you order.</span><span>Menus are customized per event.</span></div>
+</section>
+
+<style>
+#cart{background:var(--teal);position:relative}
+.wide{height:104vh;overflow:clip;background:var(--teal)}.wide div{height:100%;overflow:hidden;clip-path:inset(var(--c,0) var(--c,0) 0 round 6px)}.wide img{width:100%;height:118%;object-fit:cover;object-position:28% 50%;transform:translateY(var(--y,0))}
+#cart .head{padding:clamp(30px,5vw,80px) var(--g) 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,4vw,64px);padding:clamp(48px,6vw,90px) var(--g) clamp(90px,10vw,160px)}
+.trio h3{font-size:clamp(24px,2.3vw,36px);margin-bottom:14px}.trio p{opacity:.78;max-width:36ch}
+@media(max-width:760px){.wide{height:92vh}.trio{grid-template-columns:1fr}}
+</style>
+<section id="cart"><div class="head rv"><h2><span class="ln"><span>A cart built</span></span><span class="ln"><span>for your event</span></span></h2><p class="sub">No fixed address. We come to you.</p></div><div class="wide" id="wide"><div><img src="img/cartclose.webp" alt="Steel espresso machine, grinder and iced drinks on a warm wood counter"></div></div>
+<div class="trio">
+<div class="rv"><h3>In house syrups</h3><p>Made with high quality ingredients, freshly batched for each event.</p></div>
+<div class="rv"><h3>Quality beans</h3><p>Tasted at each sip, so every cup is consistent from the first pour to the last.</p></div>
+<div class="rv"><h3>Commercial equipment</h3><p>Consistent extraction and proper milk texture, every time.</p></div>
+</div></section>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr);gap:20px 4vw;padding:clamp(30px,3.6vw,56px) 0;border-top:1px solid #f2eadb2e;position:relative;transition:padding .5s var(--e)}
+.row:last-of-type{border-bottom:1px solid #f2eadb2e}
+.row h3{font-size:clamp(28px,3.5vw,56px)}.row ul{display:flex;flex-wrap:wrap;gap:8px 22px;align-content:start;font-weight:600;text-transform:uppercase;font-size:16px;letter-spacing:-.03em}.row p{opacity:.7}.row img{display:none}
+#peek{position:fixed;left:0;top:0;width:min(24vw,330px);aspect-ratio:4/5;z-index:15;pointer-events:none;overflow:hidden;border-radius:4px;opacity:0;scale:.7;transition:opacity .3s,scale .45s var(--e)}#peek.on{opacity:1;scale:1}#peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0);transition:clip-path .5s var(--e)}#peek img.on{clip-path:inset(0)}
+@media(hover:hover) and (min-width:761px){.row:hover{padding-left:2vw}#rows:hover .row:not(:hover)>*{opacity:.35}.row>*{transition:opacity .3s}}
+@media(max-width:760px),(hover:none){.row{grid-template-columns:minmax(0,1fr)}.row img{display:block;aspect-ratio:3/2;object-fit:cover;width:100%;border-radius:4px}#peek{display:none}}
+.roll{overflow:hidden;padding-block:clamp(50px,6vw,90px);border-bottom:1px solid #f2eadb1f}.roll p{padding:0 var(--g) 24px;opacity:.72}
+.belt{display:flex;width:max-content;animation:belt 38s linear infinite}.belt span{display:flex;align-items:center;white-space:nowrap;font-size:clamp(30px,4.4vw,68px)}.belt svg{width:.42em;fill:var(--rose);margin:0 .55em;flex:none}
+@keyframes belt{to{transform:translateX(-50%)}}
+</style>
+<section id="events" class="band">
+<div class="head rv"><div><h2><span class="ln"><span>Now booking</span></span><span class="ln"><span>for 2027</span></span></h2><p class="sub">From weddings to community pop ups. Follow along on Instagram for real time locations and dates.</p></div><a class="btn" href="#book"><span><i>Check your date</i><i aria-hidden="true">Check your date</i></span></a></div>
+<div id="rows">
+<article class="row"><h3>Weddings and engagements</h3><ul><li>Nikah</li><li>Walima</li><li>Henna Night</li><li>Zaffa</li><li>Katb Al Kitab</li></ul><p>Made to order drinks for every night of the celebration.</p><img src="img/wedding.webp" alt="Layered iced drinks set for a reception" loading="lazy"></article>
+<article class="row"><h3>Private parties and showers</h3><ul><li>Bridal showers</li><li>Tea ceremonies</li><li>Birthdays</li><li>Gatherings</li></ul><p>Customizable stickers and an event tailored menu, so it feels like yours.</p><img src="img/private.webp" alt="Cake, iced drinks and balloons in front of tall arches" loading="lazy"></article>
+<article class="row"><h3>Corporate and community</h3><ul><li>Pop up markets</li><li>Workplace events</li><li>Community bazaars</li></ul><p>The same cup for the first person in line and the last.</p><img src="img/corporate.webp" alt="Rows of cream coffee cups with one teal cup" loading="lazy"></article>
+</div><div id="peek" aria-hidden="true"><img src="img/wedding.webp" alt=""><img src="img/private.webp" alt=""><img src="img/corporate.webp" alt=""></div></section>
+<section class="roll" aria-label="Recent collaborations"><p>Recent collaborations</p><div class="belt caps" id="belt"><span>Journey Bay Area Collective<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q13.3 10.7 24 12Q13.3 13.3 12 24Q10.700 13.300 0 12Q10.700 10.700 12 0Z"/></svg>[solidcore]<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q13.3 10.7 24 12Q13.3 13.3 12 24Q10.700 13.300 0 12Q10.700 10.700 12 0Z"/></svg>Drip Dessert House<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q13.3 10.7 24 12Q13.3 13.3 12 24Q10.700 13.300 0 12Q10.700 10.700 12 0Z"/></svg>After Glo Beauty Collective<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q13.3 10.7 24 12Q13.3 13.3 12 24Q10.700 13.300 0 12Q10.700 10.700 12 0Z"/></svg>Araam<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q13.3 10.7 24 12Q13.3 13.3 12 24Q10.700 13.300 0 12Q10.700 10.700 12 0Z"/></svg></span></div></section>
+
+<style>
+#story{background:var(--bean)}
+.tale{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,7vw,110px) 2vw;align-items:end}
+.tale figure{overflow:hidden;border-radius:4px}.tale img{width:100%;height:112%;object-fit:cover;transform:translateY(var(--y,0))}
+.tale .a{grid-column:1/6;aspect-ratio:4/5}.tale .b{grid-column:9/13;aspect-ratio:1}
+.tale .t1{grid-column:7/13;align-self:center}.tale .t2{grid-column:1/8}
+.tale p{font-size:clamp(18px,1.55vw,23px);max-width:36em}.tale p+p{margin-top:1.1em;opacity:.75}
+.tale h2{font-size:clamp(36px,4.5vw,70px);margin-bottom:32px}
+.cu{display:flex;flex-wrap:wrap;gap:.05em .5em;margin-top:20px;font-size:clamp(25px,3vw,46px);line-height:1.08}
+@media(max-width:760px){.tale>*{grid-column:1/-1!important}.tale .b{order:5}}
+</style>
+<section id="story" class="band"><div class="tale">
+<figure class="a"><img data-par src="img/real-cart.webp" alt="The Sweet Eclipse cart with espresso machine, grinder and nameplate"></figure>
+<div class="t1"><h2 class="rv"><span class="ln"><span>Women owned.</span></span><span class="ln"><span>Afghan at heart.</span></span></h2><p class="rv">Sweet Eclipse blends the warmth of Afghan culture with the craft of specialty coffee. Cardamom, rosewater, pistachio and honey, spices you won't find on any other menu.</p><p class="rv">We named it for the way people come together to witness something rare, standing side by side in a moment that means more shared than experienced alone. That's what we want every cup to feel like.</p></div>
+<div class="t2 rv"><p>Everyone is welcome here. Proudly serving</p><ul class="cu caps"><li>North American,</li><li>South Asian,</li><li>Southeast Asian,</li><li>East Asian,</li><li>Middle Eastern,</li><li>West African,</li><li>East African,</li><li>Turkish,</li><li>Afghan.</li></ul></div>
+<figure class="b"><img data-par src="img/real-sign.webp" alt="Mirrored sidewalk sign with the round Sweet Eclipse logo"></figure>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(18px,2.4vw,40px)}
+.ph{width:min(100%,210px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;margin-bottom:28px}.ph::before{content:"";position:absolute;inset:1.5px;border-radius:50%;background:#123d49}
+.ph::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--cream);box-shadow:0 0 0 2px var(--cream);transform:translate(calc(var(--m)*1%),calc(var(--m)*-.38%));transition:transform .9s var(--e)}
+.js .rv:not(.on) .ph::after{transform:none}
+.steps h3{font-size:clamp(22px,2vw,31px);margin-bottom:12px}.steps p{opacity:.75;max-width:30ch}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:84px 1fr;column-gap:20px}.ph{grid-row:1/3;margin:0}.steps h3{align-self:end}}
+</style>
+<section class="band day" id="how"><div class="head rv"><div><h2><span class="ln"><span>From first</span></span><span class="ln"><span>message to pour</span></span></h2><p class="sub">Booking takes four simple steps.</p></div></div>
+<ol class="steps" style="list-style:none;padding:0">
+<li class="rv"><div class="ph" style="--m:14"></div><h3>Reach out</h3><p>Send your date, guest count and venue. We'll get back to you with a custom quote.</p></li>
+<li class="rv"><div class="ph" style="--m:38"></div><h3>Pick your package</h3><p>Choose your guest tier. We'll confirm your drink count and menu.</p></li>
+<li class="rv"><div class="ph" style="--m:68"></div><h3>Secure your date</h3><p>A signed contract and deposit lock in your booking.</p></li>
+<li class="rv"><div class="ph" style="--m:112"></div><h3>We show up and pour</h3><p>We arrive early, set up, and take care of your guests from the first cup to the last.</p></li>
+</ol></section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 5vw}
+.faq details{border-bottom:1px solid #f2eadb2e}.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:72px;padding:18px 0;cursor:pointer;list-style:none;font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.03em}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 6px -4px 0 0 var(--rose);transition:box-shadow .45s var(--e),rotate .45s var(--e)}.faq [open] summary::after{box-shadow:inset 18px -18px 0 0 var(--rose);rotate:90deg}
+.faq details p{padding:0 40px 26px 0;opacity:.75;max-width:52ch}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="faq"><div class="rv"><h2><span class="ln"><span>Good</span></span><span class="ln"><span>questions</span></span></h2><p class="sub">The ones people ask before they book.</p></div><div>
+<details name="q" open><summary>How much does it cost?</summary><p>Packages start at $800. Tell us your date, guest count and venue and we'll follow up with a custom quote.</p></details>
+<details name="q"><summary>Where do you serve?</summary><p>We have no fixed address, we come to you. San Francisco, Oakland, Fremont, San Mateo, Walnut Creek, San Jose, Newark and surrounding areas.</p></details>
+<details name="q"><summary>Can we choose the menu?</summary><p>Yes. Menus are customized per event, and customizable stickers make the cups your own.</p></details>
+<details name="q"><summary>How do I lock in my date?</summary><p>A signed contract and deposit secure your booking.</p></details>
+<details name="q"><summary>Do you have alternate milk?</summary><p>Yes, upon request. Several drinks contain nuts, so please tell us about any allergy when you inquire.</p></details>
+<details name="q"><summary>Where can I find the cart this week?</summary><p>Locations and dates are posted in real time on Instagram, <a href="https://www.instagram.com/sweet_eclipse_cafe/" style="text-decoration:underline">@sweet_eclipse_cafe</a>.</p></details>
+</div></div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px 6vw;align-items:start}
+.cal{background:var(--ink);color:var(--cream);border-radius:6px;padding:clamp(16px,2.4vw,36px)}
+.cal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.cal header strong{font-size:clamp(22px,2vw,30px)}.cal header button{width:44px;height:44px;font-size:22px;border-radius:50%}.cal header button:hover:enabled{background:#f2eadb1f}
+.cal button:disabled{opacity:.28;cursor:default}
+.gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-variant-numeric:tabular-nums}.gr>span{opacity:.6;font-size:14px;padding-bottom:8px}
+.gr button{aspect-ratio:1;min-height:40px;border-radius:50%;position:relative;overflow:hidden;isolation:isolate;padding:0;width:100%}
+.gr button::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--rose);z-index:-1;clip-path:circle(0 at 20% 80%);transition:clip-path .45s var(--e)}.gr button:hover:enabled{box-shadow:inset 0 0 0 1px #f2eadb55}.gr [aria-pressed=true]{color:var(--ink);font-weight:700}.gr [aria-pressed=true]::before{clip-path:circle(150% at 20% 80%)}
+#picked{margin-top:18px;min-height:1.5em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}form label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:start}form .f{grid-column:1/-1}
+form input,form select,form textarea{font-family:inherit;font-size:18px;font-weight:500;line-height:1.4;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid #0a202659;border-radius:0;padding:10px 0;width:100%;min-height:46px;transition:border-color .3s}form :is(input,select,textarea):focus{outline:0;border-color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}::placeholder{color:#0a202699}
+form textarea{resize:vertical}form .btn{border:0;justify-self:start}
+#out{grid-column:1/-1;background:#fff;border-radius:6px;padding:24px}#out pre{white-space:pre-wrap;font:inherit;font-size:16px;margin:12px 0 20px}#out div{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band day" id="book"><div class="head rv"><div><h2><span class="ln"><span>Let's plan</span></span><span class="ln"><span>your event</span></span></h2><p class="sub">Pick a date and tell us about your day. Packages start at $800.</p></div></div>
+<div class="plan"><div class="cal"><header><button type="button" id="pm" aria-label="Previous month">←</button><strong class="caps" id="mon" aria-live="polite"></strong><button type="button" id="nm" aria-label="Next month">→</button></header><div class="gr" id="days"></div><p id="picked">Choose the day you have in mind.</p></div>
+<form id="ask"><input type="hidden" id="date" name="date">
+<label class="f">Event type<select id="type" name="type" required><option value="">Select event type</option><option>Wedding or Engagement</option><option>Private Party or Shower</option><option>Corporate or Community</option><option>Other</option></select></label>
+<label>Name<input id="who" name="who" autocomplete="name" required></label><label>Email<input id="mail" name="mail" type="email" autocomplete="email" required></label>
+<label>Guest count<input id="guests" name="guests" inputmode="numeric" placeholder="e.g. 150"></label><label>Location<input id="place" name="place" placeholder="City or venue"></label>
+<label class="f">Budget range<select id="budget" name="budget"><option>$800 to $1,500</option><option>$1,500 to $3,000</option><option>$3,000+</option></select></label>
+<label class="f">Tell us about your event<textarea id="more" name="more" rows="3"></textarea></label>
+<button class="btn f"><span><i>Write my inquiry</i><i aria-hidden="true">Write my inquiry</i></span></button>
+<div id="out" hidden tabindex="-1"><strong>Your inquiry is ready. Copy it and send it to @sweet_eclipse_cafe on Instagram.</strong><pre id="msg"></pre><div><button type="button" class="btn" id="copy">Copy message</button><a class="btn" href="https://ig.me/m/sweet_eclipse_cafe"><span><i>Open Instagram</i><i aria-hidden="true">Open Instagram</i></span></a></div></div>
+</form></div></section>
+</main>
+
+<style>
+footer{position:relative;overflow:hidden;padding:clamp(90px,12vw,170px) var(--g) 24px;background:radial-gradient(120% 70% at 50% 118%,#a9bdb8 0,#2b5f69 22%,#0a2a32 46%,var(--night) 75%)}
+.ft{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,.6fr));gap:48px 4vw;align-items:start}
+.ft>div:first-child p{font-size:clamp(30px,3.9vw,60px);line-height:1.04;letter-spacing:-.05em;max-width:15em;margin-bottom:34px;font-weight:500}
+.ft h3{font-size:15px;letter-spacing:-.02em;margin-bottom:10px;opacity:.7}.ft li a{display:inline-flex;min-height:40px;align-items:center;font-weight:600}.ft li a:hover{color:var(--rose)}
+.giant{fill:var(--cream);width:100%;margin-top:clamp(60px,9vw,130px);overflow:visible}.js .giant path{transform:translateY(190px);transition:transform .55s var(--e);transition-delay:calc(var(--i)*18ms)}.js .giant.on path{transform:none}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:36px;font-size:14px;font-weight:500}
+@media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="ft"><div><p id="ask2">Ready to bring Sweet Eclipse to your next event?</p><a class="btn" href="#book"><span><i>Get a quote</i><i aria-hidden="true">Get a quote</i></span></a></div>
+<div><h3>Explore</h3><ul><li><a href="#menu">Menu</a></li><li><a href="#events">Events</a></li><li><a href="#story">Story</a></li><li><a href="#faq">Questions</a></li></ul></div>
+<div><h3>Find us</h3><ul><li><a href="https://www.instagram.com/sweet_eclipse_cafe/">Instagram</a></li><li><a href="#faq">Bay Area, California</a></li></ul></div></div>
+<svg class="giant" viewBox="29 18 725 110" role="img" aria-label="Sweet Eclipse"><path style="--i:0" d="M49.9 101.68Q46.78 101.68 45.22 101.44Q43.66 101.2 42.28 100.84Q40.9 100.48 38.62 100.24Q36.34 100 31.66 100L28.78 77.44H30.34Q32.26 88.72 37.54 94.42Q42.82 100.12 49.06 100.12Q55.18 100.12 58.36 97.6Q61.54 95.08 61.54 90.76Q61.54 88 60.16 85.9Q58.78 83.8 55.42 81.58Q52.06 79.36 46.3 76.24L42.82 74.32Q36.22 70.6 33.04 65.62Q29.86 60.64 29.86 54.88Q29.86 46.72 35.8 42.04Q41.74 37.36 51.7 37.36Q54.22 37.36 55.78 37.6Q57.34 37.84 58.78 38.2Q60.22 38.56 62.38 38.8Q64.54 39.04 68.14 39.04L69.82 58.36H68.38Q67.66 52.72 65.2 48.34Q62.74 43.96 59.38 41.5Q56.02 39.04 52.54 39.04Q47.98 39.04 45.28 41.44Q42.58 43.84 42.58 48.16Q42.58 51.4 44.68 54.1Q46.78 56.8 52.78 59.92L56.38 61.72Q64.78 66.04 68.62 70.72Q72.46 75.4 72.46 82.72Q72.46 101.44 49.9 101.68Z"/><path style="--i:1" d="M101.38 101.92 77.62 46.72Q76.42 43.84 74.38 42.1Q72.34 40.36 68.86 40.24V39.04H102.58V40.24Q98.38 40.72 97.06 43.96Q95.74 47.2 97.9 52.12L110.26 81.04L119.62 59.32L114.7 46.72Q113.62 43.96 111.82 42.16Q110.02 40.36 106.9 40.24V39.04H137.14V40.24Q133.3 40.72 132.16 43.96Q131.02 47.2 132.94 52.12L143.98 81.04L155.02 52.84Q155.62 51.28 155.86 49.96Q156.1 48.64 156.1 47.44Q156.1 44.44 154.54 42.52Q152.98 40.6 149.98 40.24V39.04H167.02V40.24Q164.26 40.96 161.62 43.84Q158.98 46.72 156.94 51.76L137.14 101.92H136.18L120.34 61.36L102.58 101.92Z"/><path style="--i:2" d="M192.82 101.44Q184.54 101.44 178.12 97.36Q171.7 93.28 168.1 86.02Q164.5 78.76 164.5 69.4Q164.5 59.8 168.46 52.6Q172.42 45.4 179.32 41.38Q186.22 37.36 194.98 37.36Q202.3 37.36 208 40.24Q213.7 43.12 217.12 48.34Q220.54 53.56 221.02 60.4L221.14 62.2H180.82V62.8Q180.82 75.52 186.46 83.14Q192.1 90.76 201.58 90.76Q207.34 90.76 212.56 87.94Q217.78 85.12 221.02 80.32L222.1 80.68Q220.06 86.8 215.74 91.48Q211.42 96.16 205.54 98.8Q199.66 101.44 192.82 101.44ZM180.94 60.4H205.3Q205.3 50.92 202.24 45.04Q199.18 39.16 193.66 39.16Q188.38 39.16 184.9 44.92Q181.42 50.68 180.94 60.4Z"/><path style="--i:3" d="M257.98 101.44Q249.7 101.44 243.28 97.36Q236.86 93.28 233.26 86.02Q229.66 78.76 229.66 69.4Q229.66 59.8 233.62 52.6Q237.58 45.4 244.48 41.38Q251.38 37.36 260.14 37.36Q267.46 37.36 273.16 40.24Q278.86 43.12 282.28 48.34Q285.7 53.56 286.18 60.4L286.3 62.2H245.98V62.8Q245.98 75.52 251.62 83.14Q257.26 90.76 266.74 90.76Q272.5 90.76 277.72 87.94Q282.94 85.12 286.18 80.32L287.26 80.68Q285.22 86.8 280.9 91.48Q276.58 96.16 270.7 98.8Q264.82 101.44 257.98 101.44ZM246.1 60.4H270.46Q270.46 50.92 267.4 45.04Q264.34 39.16 258.82 39.16Q253.54 39.16 250.06 44.92Q246.58 50.68 246.1 60.4Z"/><path style="--i:4" d="M316.42 101.68Q310.18 101.68 306.22 97.72Q302.26 93.76 302.26 87.4V41.2H292.06V39.64Q300.34 39.04 306.88 34.36Q313.42 29.68 317.62 21.76H319.54V39.04H335.5L334.3 41.2H319.54V84.76Q319.54 94.36 326.02 94.36Q328.18 94.36 331 93.04Q333.82 91.72 336.34 89.56V90.76Q332.38 95.8 326.98 98.74Q321.58 101.68 316.42 101.68Z"/><g transform="translate(372 -104)"><path style="--i:5" d="M28.32 205.44Q20.04 205.44 13.62 201.36Q7.2 197.28 3.6 190.02Q0 182.76 0 173.4Q0 163.8 3.96 156.6Q7.92 149.4 14.82 145.38Q21.72 141.36 30.48 141.36Q37.8 141.36 43.5 144.24Q49.2 147.12 52.62 152.34Q56.04 157.56 56.52 164.4L56.64 166.2H16.32V166.8Q16.32 179.52 21.96 187.14Q27.6 194.76 37.08 194.76Q42.84 194.76 48.06 191.94Q53.28 189.12 56.52 184.32L57.6 184.68Q55.56 190.8 51.24 195.48Q46.92 200.16 41.04 202.8Q35.16 205.44 28.32 205.44ZM16.44 164.4H40.8Q40.8 154.92 37.74 149.04Q34.68 143.16 29.16 143.16Q23.88 143.16 20.4 148.92Q16.92 154.68 16.44 164.4Z"/><path style="--i:6" d="M92.64 205.68Q84.48 205.68 78.12 201.66Q71.76 197.64 68.22 190.44Q64.68 183.24 64.68 174Q64.68 164.4 68.64 157.02Q72.6 149.64 79.5 145.5Q86.4 141.36 95.04 141.36Q105.12 141.36 111.78 146.82Q118.44 152.28 119.76 161.64L105.36 169.68Q105.36 157.44 102.24 150.24Q99.12 143.16 93.48 143.16Q89.64 143.16 86.82 146.28Q84 149.4 82.5 154.68Q81 159.96 81 166.44Q81 174.72 83.52 181.02Q86.04 187.32 90.6 190.86Q95.16 194.4 101.4 194.4Q107.16 194.4 112.38 191.52Q117.6 188.64 120.96 183.72L122.16 184.08Q120.12 190.56 115.68 195.42Q111.24 200.28 105.3 202.98Q99.36 205.68 92.64 205.68Z"/><path style="--i:7" d="M125.28 204V202.8Q129.6 202.8 132.3 200.22Q135 197.64 135 193.2V124.8Q135 120.48 132.3 117.84Q129.6 115.2 125.28 115.2V114H137.52Q143.64 114 146.88 112.68Q149.88 111.36 151.08 109.44H152.28V193.2Q152.28 197.64 154.98 200.22Q157.68 202.8 162 202.8V204Z"/><path style="--i:8" d="M161.76 204V202.8H161.88Q166.2 202.8 168.84 200.16Q171.48 197.52 171.48 193.2V153.84Q171.48 149.28 169.62 146.76Q167.76 144.24 161.76 144.24V143.04H174Q180.12 143.04 183.36 141.72Q186.36 140.4 187.56 138.48H188.76V193.2Q188.76 197.52 191.4 200.16Q194.04 202.8 198.36 202.8H198.48V204Z"/><path style="--i:9" d="M180 130.92Q175.68 130.92 172.86 128.1Q170.04 125.28 170.04 120.96Q170.04 116.64 172.86 113.82Q175.68 111 180 111Q184.2 111 187.02 113.88Q189.84 116.76 189.84 120.96Q189.84 125.16 187.02 128.04Q184.2 130.92 180 130.92Z"/><path style="--i:10" d="M194.76 229.2V228H194.88Q199.2 228 201.84 225.36Q204.48 222.72 204.48 218.4V153.84Q204.36 148.56 202.2 146.4Q200.04 144.24 194.76 144.24V143.04H206.64Q213.72 143.04 216.36 141.72Q219 140.4 220.2 138.48H221.4L221.52 153.84Q224.28 148.44 229.92 144.84Q235.56 141.24 241.8 141.24Q248.52 141.24 253.68 145.32Q258.84 149.4 261.78 156.42Q264.72 163.44 264.72 172.56Q264.72 182.64 261.12 190.08Q257.52 197.52 250.98 201.6Q244.44 205.68 235.44 205.68Q230.52 205.68 227.4 204.18Q224.28 202.68 221.76 199.2V218.4Q221.76 222.72 224.4 225.36Q227.04 228 231.36 228H231.48V229.2ZM232.92 203.64Q239.4 203.64 242.76 195.6Q246 187.44 246 172.2Q246 146.04 235.44 146.04Q231.36 146.04 227.4 149.28Q223.44 152.52 221.76 157.2V185.16Q221.76 193.8 224.76 198.72Q227.76 203.64 232.92 203.64Z"/><path style="--i:11" d="M293.88 205.68Q290.76 205.68 289.2 205.44Q287.64 205.2 286.26 204.84Q284.88 204.48 282.6 204.24Q280.32 204 275.64 204L272.76 181.44H274.32Q276.24 192.72 281.52 198.42Q286.8 204.12 293.04 204.12Q299.16 204.12 302.34 201.6Q305.52 199.08 305.52 194.76Q305.52 192 304.14 189.9Q302.76 187.8 299.4 185.58Q296.04 183.36 290.28 180.24L286.8 178.32Q280.2 174.6 277.02 169.62Q273.84 164.64 273.84 158.88Q273.84 150.72 279.78 146.04Q285.72 141.36 295.68 141.36Q298.2 141.36 299.76 141.6Q301.32 141.84 302.76 142.2Q304.2 142.56 306.36 142.8Q308.52 143.04 312.12 143.04L313.8 162.36H312.36Q311.64 156.72 309.18 152.34Q306.72 147.96 303.36 145.5Q300 143.04 296.52 143.04Q291.96 143.04 289.26 145.44Q286.56 147.84 286.56 152.16Q286.56 155.4 288.66 158.1Q290.76 160.8 296.76 163.92L300.36 165.72Q308.76 170.04 312.6 174.72Q316.44 179.4 316.44 186.72Q316.44 205.44 293.88 205.68Z"/><path style="--i:12" d="M351.84 205.44Q343.56 205.44 337.14 201.36Q330.72 197.28 327.12 190.02Q323.52 182.76 323.52 173.4Q323.52 163.8 327.48 156.6Q331.44 149.4 338.34 145.38Q345.24 141.36 354 141.36Q361.32 141.36 367.02 144.24Q372.72 147.12 376.14 152.34Q379.56 157.56 380.04 164.4L380.16 166.2H339.84V166.8Q339.84 179.52 345.48 187.14Q351.12 194.76 360.6 194.76Q366.36 194.76 371.58 191.94Q376.8 189.12 380.04 184.32L381.12 184.68Q379.08 190.8 374.76 195.48Q370.44 200.16 364.56 202.8Q358.68 205.44 351.84 205.44ZM339.96 164.4H364.32Q364.32 154.92 361.26 149.04Q358.2 143.16 352.68 143.16Q347.4 143.16 343.92 148.92Q340.44 154.68 339.96 164.4Z"/></g></svg>
+<div class="end"><span>© 2027 Sweet Eclipse</span><span>Design concept by SteepSites. Not the official website.</span></div></footer>
+
+<script src="lenis.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+
+/* ---------- shaders: one coffee, two views ---------- */
+const LIB=`precision highp float;uniform vec2 R;uniform float T;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float f(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+vec3 brew(vec2 q,vec3 a,vec3 b,vec3 c){float l=length(q),g=2.6*exp(-l*l*1.1)+T*.05;q=mat2(cos(g),sin(g),-sin(g),cos(g))*q;
+ vec2 w=vec2(f(q*1.7+T*.05),f(q*1.7+5.2-T*.04)),v=vec2(f(q*1.7+2.6*w+1.7),f(q*1.7+2.6*w+8.3));float k=f(q*1.3+2.8*v);
+ vec3 o=mix(a,b,smoothstep(.3,.58,k));o=mix(o,c,smoothstep(.48,.66,k+.35*(v.x-.45)));o*=.86+.28*smoothstep(.3,.7,w.y);return o;}
+/* a porcelain cup from above; d is distance in cup radii */
+vec3 cup(vec2 q,float px,vec3 co){float d=length(q);vec2 L=normalize(vec2(-.55,.83));float a=dot(q/max(d,.001),L);
+ vec3 P=vec3(.95,.915,.85),rim=P*mix(.6,1.04,smoothstep(-1.,.9,a))*(1.-.25*smoothstep(.965,1.,d));
+ vec3 wall=P*mix(.9,.42,smoothstep(-.9,.9,a))*mix(.6,1.,smoothstep(.86,.935,d));
+ float sh=smoothstep(.9,.66,length(q+L*.16));co*=mix(.42,1.,sh);co*=1.-.3*smoothstep(.8,.875,d);co+=vec3(.16,.13,.1)*smoothstep(.02,0.,abs(d-.862))*smoothstep(.2,-.9,a);
+ vec3 o=mix(wall,rim,smoothstep(-px,px,d-.935));return mix(co,o,smoothstep(-px,px,d-.875));}
+`;
+const SKY=LIB+`uniform vec2 C,M;uniform float P,A;
+void main(){vec2 s=gl_FragCoord.xy;float mn=min(R.x,R.y),rv=smoothstep(0.,.3,P),z=smoothstep(.34,.6,P);
+ float far=length(R)*.78,r=A*exp(z*log(far/A));vec2 c=mix(C,R*.5,z);vec2 q=(s-c)/r;float d=length(q),px=1.2/r;
+ vec2 dir=q/max(d,.001),mo=vec2(.03,.022)+M*.012+rv*vec2(2.1,1.25);float cov=1.-smoothstep(.02,1.1,length(mo)-.03);
+ vec3 o=vec3(.012,.045,.052)*(1.15-.5*length((s-R*.5)/R));
+ vec2 g=s/(mn/46.);float st=h(floor(g));if(st>.965){vec2 e=fract(g)-.5;o+=vec3(.9,.95,.9)*smoothstep(.1,0.,length(e))*(st-.955)*14.*(.6+.4*sin(T*1.3+st*900.))*smoothstep(1.1,2.2,d);}
+ float s1=f(dir*1.7+vec2(3.1,T*.025)),s2=f(dir*6.+vec2(d*.35-T*.02,1.)),x=max(d-1.,0.);
+ float co=exp(-x*mix(8.,1.5,smoothstep(.25,.75,s1)))*(.18+1.05*s1)*(.55+.9*s2);
+ o+=co*mix(vec3(.13,.36,.4),vec3(1.,.97,.9),exp(-x*3.6))*mix(.16,1.25,cov);
+ o+=vec3(1.,.95,.86)*exp(-x*26.)*.75*cov;
+ vec3 k=d<.88?brew(q*mix(1.15,.85,z),vec3(.2,.085,.04),vec3(.52,.27,.14),vec3(.95,.87,.76)):vec3(0);
+ k=cup(q,px,k);float md=length(q-mo);k*=mix(.16,1.,smoothstep(.98,1.5,md+rv*.35));k=mix(k,vec3(1.15,1.08,.98),cov*.8);
+ o=mix(k,o,smoothstep(-px,px,d-1.));
+ vec2 fl=q-mo-normalize(vec2(-.55,-.42))*1.0;float fd=length(fl);float pk=cov*(.5+1.3*smoothstep(0.,.05,rv));
+ vec3 moon=vec3(.006,.018,.021)+vec3(.012,.03,.033)*f((q-mo)*3.)*smoothstep(1.1,.2,md);
+ o=mix(moon,o,smoothstep(-px*1.5,px*1.5,md-1.012));
+ o+=vec3(1.,.95,.88)*(exp(-fd*9.)*.7+.012/(fd*fd*18.+.02)*.35)*pk;
+ o=mix(o,vec3(.106,.055,.035)+o*.1*(1.-smoothstep(.86,1.,P)),smoothstep(.5,.66,P));
+ o+=(h(s+fract(T)*61.)-.5)*.035;gl_FragColor=vec4(o,1.);}`;
+const CUP=LIB+`uniform vec3 a,b,c,d,a2,b2,c2,d2;uniform float S,K,K2;
+vec3 top(vec2 q,vec3 o,vec3 t,float k){if(k<=0.)return o;vec2 g=q*9.;vec2 i=floor(g);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 j=i+vec2(x,y);float r=h(j+3.7);if(r<k*smoothstep(.72,.1,length(j/9.-vec2(.12,-.1)))){float e=r*700.;vec2 p=g-j-.5-vec2(h(j+1.)-.5,h(j+2.)-.5)*.7;p=mat2(cos(e),sin(e),-sin(e),cos(e))*p;p.y*=1.9;float z=.2+.25*h(j+9.);o*=1.-.4*smoothstep(z+.16,z-.05,length(p+vec2(.06,.08)));o=mix(o,t*(.72+.55*h(j+5.)-p.x*.5),smoothstep(z+.03,z-.03,length(p)));}}return o;}
+void main(){vec2 s=gl_FragCoord.xy;float r=R.x*.43;vec2 q=(s-R*.5)/r;float l=length(q),px=1.2/r;vec2 m=mix(vec2(-2.1,-.7),vec2(2.1,.7),S);bool nw=dot(q-m,vec2(.95,.32))<0.;
+ vec3 o=vec3(0);if(l<.88){o=nw?brew(q*1.15,a2,b2,c2):brew(q*1.15,a,b,c);o=nw?top(q,o,d2,K2):top(q,o,d,K);}
+ o=cup(q,px,o);float w=length(q-m);o*=mix(.12,1.,smoothstep(1.,1.35,w));o=mix(vec3(.008,.025,.03),o,smoothstep(-.01,.01,w-1.01));
+ float al=1.-smoothstep(-px,px,l-1.);float sh=.5*smoothstep(1.16,.9,length(q+vec2(-.06,.1)));
+ gl_FragColor=vec4(o*al,al+(1.-al)*sh);}`;
+function gl(cv,fs,cap){const g=cv.getContext('webgl',{alpha:true,antialias:false});if(!g)return null;
+ const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0,1);}'],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){console.error(g.getShaderInfoLog(o));return null}g.attachShader(p,o)}
+ g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'v');const at=g.getAttribLocation(p,'v');g.enableVertexAttribArray(at);g.vertexAttribPointer(at,2,g.FLOAT,false,0,0);
+ const U={},o={k:1,on:false,w:0,h:0,size(){o.k=Math.min(devicePixelRatio||1,cap);o.w=cv.clientWidth;o.h=cv.clientHeight;cv.width=o.w*o.k;cv.height=o.h*o.k;g.viewport(0,0,cv.width,cv.height)},
+ draw(u){for(const n in u){const l=U[n]??=g.getUniformLocation(p,n),x=u[n];x.length?g['uniform'+x.length+'fv'](l,x):g.uniform1f(l,x)}g.drawArrays(g.TRIANGLES,0,3)}};
+ new IntersectionObserver(e=>o.on=e[0].isIntersecting).observe(cv);return o}
+const small=innerWidth<760,sky=gl($('#sky'),SKY,small?1.5:1.25),cupGl=gl($('#cup'),CUP,1.5);
+
+/* ---------- menu ---------- */
+const c=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)/255);
+const D=[
+['Firni Bloom','Cardamom, rose, vanilla.','Housemade cardamom pistachio syrup, inspired by the classic Afghan custard dessert.','Contains nuts',['#a8683f','#e3b48c','#fbeee0','#e0808c'],.5],
+['Moonlit Pistachio','Pistachio, cardamom.','Pistachio paste with housemade cardamom syrup.','Contains nuts',['#6f7a35','#b3bb73','#f1eed2','#7f9a3e'],.62],
+['Sheer Shaat','Honey, rose.','A smooth milk latte with pistachio, and a nod to traditional Afghan milk tea.','Contains nuts',['#c07a5c','#eab79c','#fdebdd','#9aae55'],.42],
+['Cookie Butter Latte','Brown sugar, cinnamon.','','',['#6b3514','#bd7434','#f0cf9d','#8c4a1e'],.45],
+['Tiramisu','Chocolate, vanilla.','','',['#26110a','#6b3b24','#f3e4cf','#3a1b10'],.66],
+['Shireen Date','Date, sea salt.','','',['#3b1610','#8a4327','#e9c8a0','#fbf6ea'],.28],
+['Strawberry Matcha','','','',['#d9506a','#f4b7bd','#8fae4c','#e0405c'],.2],
+['Honey Rose Matcha','','','',['#5e8630','#a3bd5c','#eef0cf','#f0a3ae'],.42],
+['Mango Dragonfruit','Refresher.','','Contains nuts. Ask us about caffeine.',['#f08a1d','#ffc04a','#e8408a','#2a1020'],.3],
+['Raspberry Hibiscus','Refresher.','','Contains nuts. Ask us about caffeine.',['#7c0f2c','#c8244e','#f58aa0','#9a1034'],.3]];
+$('#list').innerHTML=D.map((d,i)=>`<li><button type="button" data-i="${i}"><strong class="caps">${d[0]}</strong><small><span><em>${[d[1],d[2]].filter(Boolean).join(' ')||'Made to order.'}${d[3]?`<u>${d[3]}</u>`:''}</em></span></small></button></li>`).join('');
+const li=$$('#list li');let cur=0,prev=0,S=1,lastPick=0,ly=-1;li[0].classList.add('on');
+const pick=i=>{if(i===cur)return;li[cur].classList.remove('on');li[i].classList.add('on');prev=cur;cur=i;S=calm?1:0;};
+li.forEach((l,i)=>{const b=l.firstChild;b.onclick=()=>{pick(i);lastPick=performance.now();ly=scrollY};b.onpointermove=e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY)){pick(i);lastPick=performance.now();ly=scrollY}};b.onfocus=()=>{if(b.matches(':focus-visible'))pick(i)}});
+
+/* ---------- words, marquee, facts ---------- */
+const say=$('#say'),words=say.textContent.split(' ');say.setAttribute('aria-label',say.textContent);say.innerHTML=words.map(w=>`<b aria-hidden="true">${w} </b>`).join('');const wd=$$('#say b');
+const belt=$('#belt');const b0=belt.firstElementChild;belt.append(b0.cloneNode(true));belt.lastChild.setAttribute('aria-hidden','true');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('on');
+ const n=e.target.querySelector?.('dd[data-n]');if(n&&!calm){const t0=performance.now(),to=+n.dataset.n,p=n.dataset.p||'';const go=t=>{const k=cl((t-t0)/900);n.textContent=p+Math.round(to*(1-(1-k)**4));if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}}),{rootMargin:'0px 0px 10% 0px'});
+$$('.rv,.giant').forEach(e=>io.observe(e));
+
+/* ---------- clock ---------- */
+const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',second:'2-digit'}),tick=()=>$('#clock').textContent=fmt.format(new Date());tick();setInterval(tick,1000);
+
+/* ---------- rail ---------- */
+const rail=$('#rail'),step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+20),behavior:calm?'auto':'smooth'});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);rail.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}};
+let dx=null,vx=0;rail.onpointerdown=e=>{if(e.pointerType!=='mouse')return;dx=[e.clientX,rail.scrollLeft];vx=0;rail.setPointerCapture(e.pointerId);rail.classList.add('drag')};
+rail.onpointermove=e=>{if(!dx)return;const n=dx[1]-(e.clientX-dx[0]);vx=n-rail.scrollLeft;rail.scrollLeft=n};
+rail.onpointerup=rail.onpointercancel=()=>{if(!dx)return;dx=null;const g=()=>{if(Math.abs(vx)<.5||dx){rail.classList.remove('drag');return}rail.scrollLeft+=vx;vx*=.93;requestAnimationFrame(g)};g()};
+
+/* ---------- event image that follows the pointer ---------- */
+const peek=$('#peek'),pi=$$('#peek img'),pos=[0,0,0,0];$$('.row').forEach((r,i)=>r.addEventListener('pointerenter',()=>{peek.classList.add('on');pi.forEach((m,j)=>{m.style.zIndex=j===i?2:1;m.classList.toggle('on',j===i)})}));
+$('#rows').addEventListener('pointerleave',()=>peek.classList.remove('on'));
+const mouse=[0,0],ms=[0,0];addEventListener('pointermove',e=>{pos[2]=e.clientX;pos[3]=e.clientY;mouse[0]=e.clientX/innerWidth*2-1;mouse[1]=1-e.clientY/innerHeight*2},{passive:true});
+
+/* ---------- frame ---------- */
+const top0=$('#top'),stage=$('.stage'),mark=$('.mark'),lead=$('.lead'),meta=$('.meta'),duo=$('.duo'),wide=$('#wide'),wimg=$('#wide img'),par=$$('[data-par]'),cards=$$('.card img'),menu=$('#menu');
+let rad=200,vh=innerHeight;
+const size=()=>{vh=stage.clientHeight;rad=Math.min(stage.clientWidth*.385,vh*.29);stage.style.setProperty('--r',rad+'px');sky?.size();cupGl?.size()};
+let lw=0;const ro=new ResizeObserver(size);ro.observe(stage);size();
+let len;try{if(!calm&&window.Lenis){len=new Lenis({lerp:.13,anchors:true})}}catch{}
+let P=-1,lt=0;const t00=performance.now();
+function frame(t){requestAnimationFrame(frame);len?.raf(t);const dt=Math.min(50,t-lt);lt=t;const T=calm?8:8+(t-t00)/1000,y=scrollY;
+ if(sky?.on||P<0||y<top0.offsetHeight){const p=cl(y/(top0.offsetHeight-vh));
+  if(p!==P){P=p;const o=1-ss(.02,.1,p);mark.style.opacity=o;mark.style.transform=`translate(-50%,-50%) scale(${1+p*1.6})`;lead.style.opacity=meta.style.opacity=o;lead.style.visibility=o?'':'hidden';
+   duo.style.opacity=ss(.1,.19,p)*(1-ss(.36,.43,p));duo.firstElementChild.style.transform=`translateX(${(1-ss(.08,.24,p))*-6}vw)`;duo.lastElementChild.style.transform=`translateX(${(1-ss(.08,.24,p))*6}vw)`;
+   const w=cl((p-.6)/.32)*(wd.length+6);wd.forEach((b,i)=>b.style.opacity=ss(.52,.6,p)*(.16+.84*cl((w-i)/5)))}
+  for(const i of[0,1])ms[i]+=(mouse[i]-ms[i])*.06;
+  if(sky?.on)sky.draw({R:[sky.w*sky.k,sky.h*sky.k],T,P:Math.max(0,P),C:[sky.w*sky.k*.5,sky.h*sky.k*.56],A:rad*sky.k,M:ms})}
+ if(cupGl?.on){S=Math.min(1,S+dt/820);const e=S<.5?2*S*S:1-2*(1-S)**2,A=D[prev],B=D[cur],n=['a','b','c','d'],u={R:[cupGl.w*cupGl.k,cupGl.h*cupGl.k],T,S:e,K:A[5],K2:B[5]};n.forEach((k,i)=>{u[k]=c(A[4][i]);u[k+2]=c(B[4][i])});cupGl.draw(u);
+  if(t-lastPick>900&&y!==ly){ly=y;const mid=innerWidth<761?innerHeight*.62:innerHeight*.5;let bi=0,bd=1e9;li.forEach((l,i)=>{const r=l.firstChild.firstChild.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;bi=i}});pick(bi)}}
+ if(y!==lw){lw=y;const w=wide.getBoundingClientRect();if(w.top<innerHeight&&w.bottom>0){wide.style.setProperty('--c',(1-ss(innerHeight,innerHeight*.15,w.top))*9+'vw');const k=cl((innerHeight-w.top)/(innerHeight+w.height));if(!calm)wimg.style.transform=`translateY(${-15*k}%)`}
+  if(!calm)par.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)m.style.transform=`translateY(${-10.7*cl((innerHeight-r.top)/(innerHeight+r.height))}%)`})}
+ if(!calm){const w=innerWidth;cards.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&r.right>0&&r.left<w)m.style.setProperty('--x',cl((r.left+r.width/2)/w-.5,-1,1)*-8+'%')})}
+ if(peek.classList.contains('on')){pos[0]+=(pos[2]-pos[0])*.14;pos[1]+=(pos[3]-pos[1])*.14;peek.style.transform=`translate(${pos[0]+24}px,${pos[1]}px) translateY(-50%) rotate(${cl((pos[2]-pos[0])*.04,-8,8)}deg)`}
+}
+requestAnimationFrame(frame);
+
+/* ---------- calendar and inquiry ---------- */
+const now=new Date(),di=$('#date');let vm=new Date(now.getFullYear(),now.getMonth(),1);const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,long=v=>{const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})};
+function cal(){const y=vm.getFullYear(),m=vm.getMonth();$('#mon').textContent=vm.toLocaleDateString('en-US',{month:'long',year:'numeric'});$('#pm').disabled=y===now.getFullYear()&&m===now.getMonth();
+ let s='Su Mo Tu We Th Fr Sa'.split(' ').map(d=>`<span>${d}</span>`).join('');for(let i=0,n=new Date(y,m+1,0).getDate();i<n;i++){const d=new Date(y,m,i+1),v=iso(d);s+=`<button type="button" data-v="${v}" aria-label="${long(v)}" aria-pressed="${di.value===v}" ${v<iso(now)?'disabled':''} ${i?'':`style="grid-column:${d.getDay()+1}"`}>${i+1}</button>`}$('#days').innerHTML=s;$('#picked').textContent=di.value?long(di.value)+'. We will confirm if it is open.':'Choose the day you have in mind.'}
+cal();$('#pm').onclick=()=>{vm.setMonth(vm.getMonth()-1);cal()};$('#nm').onclick=()=>{vm.setMonth(vm.getMonth()+1);cal()};
+$('#days').onclick=e=>{const v=e.target.dataset.v;if(!v||e.target.disabled)return;di.value=v;$$('#days button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#picked').textContent=long(v)+'. We will confirm if it is open.';di.dispatchEvent(new Event('input',{bubbles:true}))};
+di.addEventListener('change',()=>{if(di.value){const[y,m]=di.value.split('-');vm=new Date(y,m-1,1)}cal()});
+$('#ask').onsubmit=e=>{e.preventDefault();const g=i=>$('#'+i).value.trim();$('#msg').textContent=[`Hi Sweet Eclipse! I'm ${g('who')} and I'd love to book the cart.`,'',`Event: ${g('type')}`,`Date: ${g('date')?long(g('date')):'Flexible'}`,g('guests')?`Guests: ${g('guests')}`:null,g('place')?`Location: ${g('place')}`:null,`Budget: ${g('budget')}`,`Email: ${g('mail')}`,g('more')?`\n${g('more')}`:null].filter(x=>x!==null).join('\n');const o=$('#out');o.hidden=false;o.focus({preventScroll:true});o.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})};
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#msg').textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('#msg'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent='Copy message',2200)};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body>
+</html>
