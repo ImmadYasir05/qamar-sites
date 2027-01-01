@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Another Baker · Custom Cookies by Nesreen · Renton, WA | Design Concept</title>
+<meta name="description" content="A design concept for Another Baker, custom hand iced sugar cookie sets by Nesreen in Renton, WA, for the Seattle area. Halal. Local pickup only.">
+<meta name="theme-color" content="#f6f2e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23dcdab8'/%3E%3Cg fill='none' stroke='%233e4128' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' transform='rotate(-22 50 50)'%3E%3Cpath d='M22 48h38a19 19 0 0 1-38 0z'/%3E%3Cpath d='M59 47l22-14'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=Leckerli+One&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --paper:#f6f2e6;--cream:#fbf8ef;--sage:#dcdab8;--sage2:#c8c79d;--sagel:#eae8d2;
+  --olive:#3e4128;--olive2:#585c3a;--oliveD:#2c2e1c;--moss:#8f9a6a;
+  --mute:#6f705a;--line:rgba(62,65,40,.16);
+  --dough:#e6c48e;--doughD:#cfa56b;
+  --blush:#efc3b9;--butter:#f2d98c;--terra:#c8714f;--sky:#aac6cf;--lilac:#c9bde0;
+  --serif:'Young Serif',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--pipe:'Leckerli One',cursive;--ar:'Aref Ruqaa',serif;
+  --wrap:1240px;--r:28px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--sans);color:var(--olive);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.04}
+h2{font-size:clamp(38px,5.4vw,76px)}
+h2 em,h1 em{font-style:normal;color:var(--moss)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--olive2)}
+.eyebrow i{display:block;width:8px;height:8px;border-radius:50%;background:var(--terra);box-shadow:12px 0 0 var(--butter),24px 0 0 var(--moss);margin-right:24px}
+.lede{font-size:clamp(17px,1.45vw,19.5px);color:var(--mute);max-width:540px}
+.pipe{font-family:var(--pipe)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),background .35s,box-shadow .35s,color .35s}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-dark{background:var(--olive);color:var(--cream);box-shadow:0 14px 34px -16px rgba(44,46,28,.7)}
+.btn-dark:hover{transform:translateY(-2px);background:var(--oliveD)}
+.btn-line{border:1.5px solid var(--olive);color:var(--olive)}
+.btn-line:hover{background:var(--olive);color:var(--cream)}
+.btn-sage{background:var(--sage);color:var(--olive)}
+.btn-sage:hover{background:var(--cream);transform:translateY(-2px)}
+.soon{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;border:1.5px dashed rgba(62,65,40,.35);font-size:13px;font-weight:500;color:var(--olive2);background:rgba(251,248,239,.6);white-space:nowrap}
+.soon::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--terra)}
+.dark .soon{border-color:rgba(220,218,184,.4);color:var(--sage);background:rgba(255,255,255,.04)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,transform .45s var(--ease)}
+.nav.scrolled{background:rgba(246,242,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .dot{width:42px;height:42px;border-radius:50%;background:var(--sage);display:grid;place-items:center;flex:none}
+.brand .dot svg{width:24px;height:24px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em;line-height:1}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .btn{height:46px;padding:0 22px;font-size:14.5px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:128px 0 70px;display:flex;align-items:center;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(56px,8.4vw,128px);margin:26px 0 26px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l span{display:inline-block}
+.hero .lede{margin-bottom:36px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:42px;font-size:14px;color:var(--mute);align-items:center}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{width:16px;height:16px;color:var(--moss)}
+.halal{font-family:var(--ar);font-size:19px;color:var(--olive);line-height:1}
+.art{position:relative;aspect-ratio:1/1;width:100%;max-width:620px;justify-self:end}
+.art .disc{position:absolute;inset:7%;border-radius:50%;background:var(--sage);box-shadow:inset 0 0 0 14px rgba(255,255,255,.18)}
+.art .disc::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1.5px dashed rgba(62,65,40,.22)}
+.art .ring{position:absolute;inset:0;animation:spin 60s linear infinite}
+.art .ring text{font-family:var(--sans);font-size:9.4px;letter-spacing:.42em;font-weight:600;fill:var(--olive2);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ck{position:absolute;will-change:transform}
+.ck svg{width:100%;height:auto;overflow:visible}
+.crumbs{position:absolute;inset:0;pointer-events:none}
+.crumbs i{position:absolute;width:7px;height:7px;border-radius:50%}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue i{width:1.5px;height:38px;background:linear-gradient(var(--olive),transparent);animation:cue 2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* marquee */
+.marquee{background:var(--olive);color:var(--sage);overflow:hidden;padding:22px 0;border-block:1px solid var(--oliveD)}
+.marquee .track{display:flex;gap:46px;width:max-content;animation:mq 42s linear infinite;align-items:center}
+.marquee span{font-family:var(--pipe);font-size:clamp(26px,3vw,40px);white-space:nowrap}
+.marquee b{display:block;width:10px;height:10px;border-radius:50%;background:var(--butter);flex:none}
+.marquee b:nth-of-type(3n){background:var(--blush)}
+.marquee b:nth-of-type(3n+1){background:var(--sky)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* statement */
+.state{padding:150px 0 130px}
+.state .big{font-family:var(--serif);font-size:clamp(32px,4.4vw,62px);line-height:1.14;letter-spacing:-.015em;max-width:1120px}
+.state .big .w{color:rgba(62,65,40,.2);transition:none}
+.state .big .pipe{font-size:1.02em;letter-spacing:0}
+.meet{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-top:110px;align-items:center}
+.slot{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,var(--sagel),var(--sage));display:grid;place-items:center;text-align:center}
+.slot::before{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(62,65,40,.25);border-radius:calc(var(--r) - 12px)}
+.slot .inner{position:relative;display:grid;justify-items:center;gap:14px;padding:30px;color:var(--olive2)}
+.slot .inner svg{width:62px;height:62px}
+.meet .slot{aspect-ratio:4/5}
+.meet h3{font-size:clamp(30px,3.2vw,46px);margin:18px 0 18px}
+.meet p{color:var(--mute);max-width:520px;margin-bottom:22px}
+.meet .sign{font-family:var(--pipe);font-size:38px;color:var(--terra);margin-top:10px;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;max-width:560px}
+.stats div{border-top:1.5px solid var(--olive);padding-top:14px}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.stats small{font-size:13.5px;color:var(--mute)}
+
+/* process */
+.process{background:var(--oliveD);color:var(--cream);position:relative;overflow:hidden}
+.process .pin{height:100vh;height:100svh;display:flex;align-items:center}
+.process .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;width:100%}
+.process .eyebrow{color:var(--sage)}
+.process h2{color:var(--cream);font-size:clamp(36px,4.6vw,64px);margin:18px 0 34px}
+.process h2 em{color:var(--butter)}
+.steps{list-style:none;display:grid;gap:4px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:46px 1fr;gap:8px 14px;padding:14px 0;border-top:1px solid rgba(220,218,184,.14);opacity:.38;transition:opacity .35s}
+.steps li.on{opacity:1}
+.steps li span{font-family:var(--serif);font-size:15px;color:var(--butter);padding-top:5px}
+.steps li b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2}
+.steps li p{grid-column:2;font-size:15.5px;color:rgba(251,248,239,.7);max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.steps li.on p{max-height:80px}
+.stage{position:relative}
+.stage svg{width:100%;height:auto;overflow:visible}
+.bar{position:absolute;left:0;right:0;bottom:-34px;height:2px;background:rgba(220,218,184,.15);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--butter);transform:scaleX(0);transform-origin:left}
+
+/* sets */
+.sets{padding:140px 0 60px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+.head h2{margin-top:18px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{grid-column:span 2;background:var(--cream);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;box-shadow:0 1px 0 var(--line),0 24px 60px -40px rgba(44,46,28,.5);transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card.wide{grid-column:span 3}
+.card .plate{height:220px;border-radius:20px;position:relative;margin-bottom:8px}
+.card h3{font-size:28px}
+.card p{font-size:15.5px;color:var(--mute)}
+.card .n{position:absolute;top:22px;right:24px;font-size:13px;color:var(--mute);font-weight:500}
+.card .plate .ck{transition:transform .6s var(--ease)}
+.card:hover .plate .ck:nth-child(odd){transform:translateY(-6px) rotate(-3deg)}
+.card:hover .plate .ck:nth-child(even){transform:translateY(-3px) rotate(3deg)}
+
+/* favourites rail */
+.fav{padding:90px 0 140px;overflow:hidden}
+.fav .head{margin-bottom:40px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 28px 30px;margin:0 auto;max-width:calc(var(--wrap) + 0px);scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.frame{flex:0 0 clamp(250px,26vw,330px);scroll-snap-align:start}
+.frame .pic{aspect-ratio:4/5;border-radius:var(--r);position:relative;overflow:hidden;display:block}
+.frame .pic .tag{position:absolute;left:16px;bottom:16px;z-index:2}
+.frame .pic .ck{transition:transform .7s var(--ease)}
+.frame:hover .pic .ck{transform:scale(1.04)}
+.frame h3{font-size:22px;margin:16px 4px 4px}
+.frame small{display:block;margin:0 4px;color:var(--mute);font-size:14.5px}
+.rail-ctl{display:flex;gap:10px}
+.rail-ctl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--olive);display:grid;place-items:center;transition:background .3s,color .3s}
+.rail-ctl button:hover{background:var(--olive);color:var(--cream)}
+.rail-ctl svg{width:18px;height:18px}
+
+/* planner */
+.plan{background:var(--sagel);padding:140px 0}
+.plan .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;margin-top:56px}
+.preview{position:sticky;top:100px;background:var(--cream);border-radius:34px;padding:22px;box-shadow:0 40px 80px -50px rgba(44,46,28,.55)}
+.preview .tray{border-radius:24px;background:radial-gradient(120% 90% at 30% 20%,#fffdf6,#efe9d3);position:relative;overflow:hidden}
+.preview .tray::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(62,65,40,.025) 38px 40px);pointer-events:none}
+.preview svg{width:100%;height:auto;position:relative;z-index:1}
+.preview .cap{display:flex;justify-content:space-between;align-items:center;padding:16px 8px 4px;font-size:14px;color:var(--mute);gap:12px;flex-wrap:wrap}
+.preview .cap b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--olive)}
+.opts{display:grid;gap:30px}
+.opt label.t,.opt .t{display:block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--olive2);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(62,65,40,.28);font-size:15px;font-weight:500;transition:all .3s var(--ease)}
+.chip:hover{border-color:var(--olive)}
+.chip[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:var(--cream)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 8px;border-radius:999px;border:1.5px solid rgba(62,65,40,.28);font-size:14.5px;font-weight:500;transition:all .3s}
+.sw button[aria-pressed="true"]{border-color:var(--olive);box-shadow:inset 0 0 0 1.5px var(--olive);background:var(--cream)}
+.sw i{display:flex}
+.sw i em{width:16px;height:32px;display:block}
+.sw i em:first-child{border-radius:16px 0 0 16px}
+.sw i em:last-child{border-radius:0 16px 16px 0}
+.field input,.field textarea,.field select{width:100%;height:56px;border-radius:16px;border:1.5px solid rgba(62,65,40,.22);background:var(--cream);padding:0 18px;font:inherit;font-size:16px;color:var(--olive);transition:border-color .3s,box-shadow .3s}
+.field textarea{height:120px;padding:15px 18px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 4px rgba(143,154,106,.22)}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+form.order{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+form.order .full{grid-column:1/-1}
+form.order label{font-size:14px;font-weight:500;color:var(--olive2);display:block;margin-bottom:7px}
+.note{grid-column:1/-1;font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.note svg{width:16px;height:16px;flex:none;color:var(--terra)}
+.status{grid-column:1/-1;font-size:15px;color:var(--olive);background:var(--cream);border-radius:16px;padding:16px 18px;display:none}
+.status.on{display:block}
+
+/* know */
+.know{padding:140px 0 120px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.tile{border-radius:var(--r);padding:28px;background:var(--cream);box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:14px;min-height:250px}
+.tile .ic{width:58px;height:58px;border-radius:50%;background:var(--sage);display:grid;place-items:center}
+.tile .ic svg{width:30px;height:30px}
+.tile h3{font-size:25px;margin-top:6px}
+.tile p{font-size:15.5px;color:var(--mute);flex:1}
+.tile.hl{background:var(--olive);color:var(--cream)}
+.tile.hl p{color:rgba(251,248,239,.72)}
+.tile.hl .ic{background:rgba(220,218,184,.16)}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-top:110px}
+.qs{border-top:1.5px solid var(--olive)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px 0;font-family:var(--serif);font-size:clamp(20px,2vw,25px)}
+.q button i{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--olive);position:relative;flex:none;transition:background .3s,transform .4s var(--ease)}
+.q button i::before,.q button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.q button i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.q.on button i{background:var(--olive);color:var(--cream)}
+.q.on button i::after{transform:translate(-50%,-50%) rotate(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.q.on .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 50px 24px 0;color:var(--mute)}
+
+/* words */
+.words{padding:0 0 140px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.rev{border-radius:var(--r);padding:30px;border:1.5px dashed rgba(62,65,40,.25);min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.rev .qm{font-family:var(--serif);font-size:70px;line-height:.6;color:var(--sage2)}
+.rev .lines i{display:block;height:10px;border-radius:6px;background:rgba(62,65,40,.08);margin-bottom:10px}
+.rev .lines i:nth-child(2){width:86%}.rev .lines i:nth-child(3){width:64%}
+
+/* final */
+.final{background:var(--olive);color:var(--cream);padding:150px 0 0;overflow:hidden;position:relative}
+.final .wrap{text-align:center;position:relative;z-index:2}
+.final h2{font-size:clamp(46px,7.4vw,112px);color:var(--cream);max-width:1000px;margin:22px auto 26px}
+.final h2 em{color:var(--butter)}
+.final .eyebrow{color:var(--sage)}
+.final p{color:rgba(251,248,239,.72);max-width:520px;margin:0 auto 38px}
+.final .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.final .btn-line{border-color:rgba(220,218,184,.55);color:var(--cream)}
+.final .btn-line:hover{background:var(--cream);color:var(--olive)}
+.final .spill{position:relative;height:260px;margin-top:90px}
+footer{background:var(--oliveD);color:rgba(251,248,239,.7);padding:70px 0 40px;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+footer .badge{width:132px;height:132px}
+footer .mid{display:grid;gap:6px}
+footer .mid b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--cream)}
+footer a{text-decoration:none;border-bottom:1px solid rgba(220,218,184,.35)}
+footer .concept{grid-column:1/-1;border-top:1px solid rgba(220,218,184,.14);padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px)}
+.js.ready .rv{transition:none}
+.no-anim .rv{opacity:1!important;transform:none!important}
+
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:1fr;gap:10px}
+  .hero{padding-top:110px;min-height:auto}
+  .art{justify-self:center;max-width:480px;margin-top:10px}
+  .nav ul{display:none}
+  .meet,.faq,.plan .grid,.process .wrap{grid-template-columns:1fr}
+  .meet{gap:34px}.meet .slot{aspect-ratio:5/4;max-width:520px}
+  .faq{gap:30px}
+  .preview{position:relative;top:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .card,.card.wide{grid-column:span 1}
+  .card.wide:last-child{grid-column:1/-1}
+  .tiles{grid-template-columns:1fr 1fr}
+  .revs{grid-template-columns:1fr}
+  .process .pin{padding:80px 0 60px;height:auto;min-height:100svh}
+  .process .wrap{gap:18px}
+  .process h2{margin:12px 0 18px}
+  .steps li{padding:9px 0}
+  .steps li b{font-size:20px}
+  .steps li:not(.on) p{display:none}
+  footer .wrap{grid-template-columns:1fr;justify-items:start}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav .wrap{height:68px}
+  .brand b{font-size:20px}.brand .dot{width:38px;height:38px}
+  .nav .btn{height:42px;padding:0 18px}
+  .hero h1{font-size:clamp(50px,15vw,74px);margin:20px 0}
+  .hero .ctas .btn{flex:1;justify-content:center;padding:0 18px}
+  .facts{gap:8px 16px;margin-top:30px;font-size:13.5px}
+  .state{padding:100px 0 90px}
+  .meet{margin-top:70px}
+  .cards{grid-template-columns:1fr}
+  .card.wide:last-child{grid-column:auto}
+  .card .plate{height:190px}
+  .sets,.know{padding-top:100px}
+  .plan{padding:100px 0}
+  .fav{padding:60px 0 100px}
+  .rail{padding:6px 20px 24px}
+  .frame{flex-basis:76vw}
+  .tiles{grid-template-columns:1fr}
+  .tile{min-height:0}
+  form.order{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .process .pin{padding:70px 0 50px}
+  .steps li{grid-template-columns:34px 1fr}
+  .steps li span{font-size:13px}
+  .bar{bottom:-18px}
+  .final{padding-top:110px}
+  .final .spill{height:170px;margin-top:60px}
+  .q .a p{padding-right:0}
+  .head{margin-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .art .ring,.marquee .track,.scroll-cue i{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gloss" x1="0" y1="0" x2=".75" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="crumb" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#f0d4a2"/>
+      <stop offset="1" stop-color="#d9b074"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    <symbol id="scoop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-22 12 12)"><path d="M3.5 11h10a5 5 0 0 1-10 0z"/><path d="M13.2 10.7 20.5 6"/></g><g fill="currentColor"><circle cx="5.2" cy="19.2" r="1"/><circle cx="8" cy="21.4" r=".9"/><circle cx="3.6" cy="22.2" r=".8"/></g></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Another Baker, home">
+      <span class="dot"><svg style="color:var(--olive)"><use href="#scoop"/></svg></span>
+      <b>another baker</b>
+    </a>
+    <ul>
+      <li><a href="#process">How it's made</a></li>
+      <li><a href="#sets">Sets</a></li>
+      <li><a href="#know">Good to know</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-dark" href="#plan">Plan a set<svg><use href="#arrow"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <div class="copy">
+        <span class="eyebrow h-in"><i></i>Custom cookies by Nesreen</span>
+        <h1><span class="l"><span class="h-in">Made to be</span></span><span class="l"><span class="h-in"><em>remembered.</em></span></span></h1>
+        <p class="lede h-in">Hand iced sugar cookie sets for birthdays, milestones and the little details your people keep talking about. Made in Renton for the Seattle area.</p>
+        <div class="ctas h-in">
+          <a class="btn btn-dark" href="#plan">Plan your set<svg><use href="#arrow"/></svg></a>
+          <a class="btn btn-line" href="#sets">See the sets</a>
+        </div>
+        <div class="facts h-in">
+          <span><svg><use href="#pin"/></svg>Renton, WA · Seattle Area</span>
+          <span>Local pickup, no shipping</span>
+          <span>Est. 2025</span>
+          <span class="halal" lang="ar">حلال</span>
+        </div>
+      </div>
+      <div class="art" id="art" aria-hidden="true">
+        <div class="disc"></div>
+        <svg class="ring" viewBox="0 0 200 200"><defs><path id="circ" d="M100 100m-93 0a93 93 0 1 1 186 0a93 93 0 1 1-186 0"/></defs><text><textPath href="#circ">made to be remembered · another baker · renton, wa · est. 2025 · </textPath></text></svg>
+        <div class="crumbs" id="crumbs"></div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+  <section class="state" aria-label="About">
+    <div class="wrap">
+      <p class="big" id="big">Every set begins as a plain cookie and a blank page. By the time it's boxed, it's a name, a number, a favourite show, a flag from home. It's the part of the party people <span class="pipe">remember</span>.</p>
+
+      <div class="meet">
+        <div class="slot rv" role="img" aria-label="Space for a portrait of Nesreen">
+          <div class="inner">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26c0-7 5-12 12-12s12 5 12 12v4H20z"/><path d="M17 30h30l-3 22H20z"/><path d="M26 38h12M25 44h14"/></svg>
+            <span class="soon">Portrait of Nesreen to come</span>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow rv"><i></i>Meet the baker</span>
+          <h3 class="rv">Nesreen started Another Baker in 2025, one set at a time.</h3>
+          <p class="rv">This is where her story goes, in her own words: how it began, what she loves to pipe, and the set she still thinks about.</p>
+          <span class="soon rv">Nesreen's story to come</span>
+          <div class="stats rv">
+            <div><b>2025</b><small>Established</small></div>
+            <div><b>Renton</b><small>Home kitchen base</small></div>
+            <div><b class="halal" style="font-size:30px">حلال</b><small>Every set</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-label="How a set is made">
+    <div class="pin" id="pin">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow"><i></i>How it's made</span>
+          <h2>From dough to <em>keepsake.</em></h2>
+          <ol class="steps" id="steps">
+            <li class="on"><span>01</span><b>Cut and baked</b><p>Each cookie is cut to the shape your set needs, then baked.</p></li>
+            <li><span>02</span><b>Outlined</b><p>A fine line of icing traces every edge by hand.</p></li>
+            <li><span>03</span><b>Flooded</b><p>Colour fills the outline and settles smooth.</p></li>
+            <li><span>04</span><b>Detailed</b><p>Names, numbers, lettering and the small touches are piped on.</p></li>
+            <li><span>05</span><b>Ready for pickup</b><p>Packed for local pickup around Renton and Seattle. Sets don't ship.</p></li>
+          </ol>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <svg viewBox="0 0 600 440" id="scene">
+            <defs>
+              <clipPath id="floodClip"><circle id="floodC" cx="300" cy="215" r="0"/></clipPath>
+              <clipPath id="textClip"><rect id="textR" x="80" y="100" width="0" height="240"/></clipPath>
+              <path id="plq" d="M130 80H470Q470 130 525 130V300Q470 300 470 350H130Q130 300 75 300V130Q130 130 130 80Z"/>
+            </defs>
+            <ellipse cx="300" cy="400" rx="230" ry="18" fill="#000" opacity=".28" filter="url(#soft)" id="shadow"/>
+            <g id="cookie">
+              <use href="#plq" fill="#cfa56b" stroke="#cfa56b" stroke-width="34" stroke-linejoin="round" transform="translate(0 6)"/>
+              <use href="#plq" fill="#e6c48e" stroke="#e6c48e" stroke-width="30" stroke-linejoin="round"/>
+              <g id="bakeSpecks" fill="#d4ad73" opacity=".8"><circle cx="170" cy="120" r="3"/><circle cx="420" cy="160" r="2.5"/><circle cx="250" cy="300" r="2.5"/><circle cx="470" cy="270" r="3"/><circle cx="120" cy="240" r="2"/><circle cx="350" cy="110" r="2"/></g>
+            </g>
+            <g clip-path="url(#floodClip)" id="floodG">
+              <use href="#plq" fill="#dcdab8"/>
+              <use href="#plq" fill="url(#gloss)" opacity=".8"/>
+            </g>
+            <use href="#plq" id="outline" fill="none" stroke="#9fa677" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            <g id="detail">
+              <use href="#plq" fill="none" stroke="#3e4128" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 15" transform="translate(300 215) scale(.88) translate(-300 -215)" id="dots"/>
+              <g clip-path="url(#textClip)"><text x="300" y="232" text-anchor="middle" font-family="Leckerli One" font-size="92" fill="#3e4128">remember</text></g>
+              <g id="hearts" fill="#c8714f"><path d="M300 300c-9-6-14-11-14-17 0-5 4-8 8-8 3 0 5 2 6 4 1-2 3-4 6-4 4 0 8 3 8 8 0 6-5 11-14 17z"/><circle cx="230" cy="288" r="5" fill="#f2d98c"/><circle cx="370" cy="288" r="5" fill="#f2d98c"/></g>
+            </g>
+            <g id="tip" opacity="0">
+              <g transform="rotate(-38)">
+                <path d="M-6 -4 L6 -4 L2 -18 L-2 -18Z" fill="#c9cbd2"/>
+                <path d="M-24 -70 Q0 -84 24 -70 L8 -18 H-8Z" fill="#fbf8ef" opacity=".95"/>
+                <path d="M-18 -60 Q0 -70 18 -60 L7 -24 H-7Z" fill="#dcdab8"/>
+                <path d="M-24 -70 Q0 -84 24 -70" fill="none" stroke="#c8714f" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g id="boxed" opacity="0">
+              <path d="M60 188 H540" stroke="#c8714f" stroke-width="16" opacity=".0"/>
+              <g transform="translate(440 70) rotate(12)">
+                <path d="M0 0 H120 L140 30 L120 60 H0Z" fill="#fbf8ef"/>
+                <circle cx="118" cy="30" r="6" fill="#2c2e1c"/>
+                <text x="56" y="28" text-anchor="middle" font-family="Young Serif" font-size="14" fill="#3e4128">another baker</text>
+                <text x="56" y="46" text-anchor="middle" font-family="Instrument Sans" font-size="10" letter-spacing="2" fill="#6f705a">RENTON, WA</text>
+                <path d="M140 30 C170 20 190 40 215 24" fill="none" stroke="#dcdab8" stroke-width="2"/>
+              </g>
+            </g>
+          </svg>
+          <div class="bar"><i id="barI"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sets" id="sets" aria-label="Kinds of sets">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow rv"><i></i>The sets</span>
+          <h2 class="rv">Sets for the moments people <em>keep.</em></h2>
+        </div>
+        <p class="lede rv">Every set is custom. Bring the occasion, the names and the colours, and the cookies follow the theme down to the last dot.</p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="fav" aria-label="Favourite sets">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow rv"><i></i>Favourite sets of 2026</span>
+          <h2 class="rv">A year in <em>icing.</em></h2>
+        </div>
+        <div class="rail-ctl rv">
+          <button type="button" id="prev" aria-label="Previous set"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+          <button type="button" id="next" aria-label="Next set"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="plan" id="plan" aria-label="Plan your set">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:0">
+        <div>
+          <span class="eyebrow rv"><i></i>Plan your set</span>
+          <h2 class="rv">Start with a name. <em>We'll pipe the rest.</em></h2>
+        </div>
+        <p class="lede rv">Pick the occasion and a palette, type the name, and watch a first sketch of the set come together. Then send the idea along.</p>
+      </div>
+      <div class="grid">
+        <div class="preview rv">
+          <div class="tray"><svg viewBox="0 0 600 470" id="pv" role="img" aria-label="Live sketch of your cookie set"></svg></div>
+          <div class="cap"><b id="pvTitle">A birthday set</b><span>A sketch, not the final design</span></div>
+        </div>
+        <div class="opts">
+          <div class="opt rv">
+            <span class="t" id="occL">The occasion</span>
+            <div class="chips" role="group" aria-labelledby="occL" id="occ"></div>
+          </div>
+          <div class="opt rv">
+            <span class="t" id="palL">The palette</span>
+            <div class="sw" role="group" aria-labelledby="palL" id="pal"></div>
+          </div>
+          <div class="opt rv">
+            <div class="row2">
+              <div class="field"><label class="t" for="nm">Name on the set</label><input id="nm" maxlength="12" placeholder="Layla" autocomplete="off"></div>
+              <div class="field"><label class="t" for="num">Age or number</label><input id="num" inputmode="numeric" maxlength="2" placeholder="3" autocomplete="off"></div>
+            </div>
+          </div>
+          <form class="order rv" id="order" novalidate>
+            <div class="field"><label for="fn">Your name</label><input id="fn" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="dt">Pickup date</label><input id="dt" name="date" type="date"></div>
+            <div class="field"><label for="qty">How many cookies</label><input id="qty" name="qty" inputmode="numeric" placeholder="Your best guess"></div>
+            <div class="field full"><label for="msg">Anything else</label><textarea id="msg" name="msg" placeholder="Theme, colours, characters, lettering, allergies to mention"></textarea></div>
+            <div class="full"><button class="btn btn-dark" type="submit">Send my set idea<svg><use href="#arrow"/></svg></button></div>
+            <p class="note"><svg><use href="#scoop"/></svg>Design preview: this form doesn't send anything yet.</p>
+            <p class="status" id="status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="know" id="know" aria-label="Good to know">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow rv"><i></i>Good to know</span>
+          <h2 class="rv">Before you <em>order.</em></h2>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile rv"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="22" rx="12" ry="4"/><path d="M8 20l2-7h9l3 7"/><path d="M12 13l1-4h5l1 4"/></svg></div><h3>Pricing</h3><p>Set prices and sizes will be listed here.</p><span class="soon">Pricing to come</span></div>
+        <div class="tile rv"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4l5 5-9 9-4 1 1-4z"/><path d="M15 17c-4 4-8 3-9 8 3 0 6-1 8-3"/></svg></div><h3>Availability</h3><p>Open dates and how far ahead to book will live here.</p><span class="soon">Calendar to come</span></div>
+        <div class="tile hl rv"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#dcdab8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="16" cy="13" r="3"/></svg></div><h3>Local pickup</h3><p>Renton, WA and the Seattle area. Sets don't ship, so every one is collected close to home.</p></div>
+        <div class="tile rv"><div class="ic"><span class="halal" style="font-size:22px">حلال</span></div><h3>Halal</h3><p>Every set is halal, from the dough to the last piped dot.</p></div>
+      </div>
+
+      <div class="faq" id="faq">
+        <div>
+          <span class="eyebrow rv"><i></i>Questions</span>
+          <h2 class="rv" style="font-size:clamp(36px,4.2vw,58px);margin-top:18px">Asked and <em>answered.</em></h2>
+          <p class="lede rv" style="margin-top:20px">Also on Etsy. <span class="soon">Etsy shop link to come</span></p>
+        </div>
+        <div class="qs rv" id="qs">
+          <div class="q"><button type="button" aria-expanded="false">Do you ship cookies?<i></i></button><div class="a"><div><p>No. Sets are for local pickup around Renton and the Seattle area.</p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">Are the cookies halal?<i></i></button><div class="a"><div><p>Yes, every set is halal.</p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">Can you match my theme and colours?<i></i></button><div class="a"><div><p>Every set is custom, so names, numbers, themes and colours are planned around your event.</p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">How far ahead should I order?<i></i></button><div class="a"><div><p><span class="soon">Lead time to come</span></p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">How much does a set cost?<i></i></button><div class="a"><div><p><span class="soon">Pricing to come</span></p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">Where do I place an order?<i></i></button><div class="a"><div><p>For now, through the order link on Instagram at @anotherbaker.co.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="words" aria-label="Customer reviews">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:0">
+        <div>
+          <span class="eyebrow rv"><i></i>Kind words</span>
+          <h2 class="rv" style="font-size:clamp(34px,4vw,56px);margin-top:18px">What customers <em>say.</em></h2>
+        </div>
+      </div>
+      <div class="revs">
+        <div class="rev rv"><span class="qm">“</span><div class="lines"><i></i><i></i><i></i></div><span class="soon">Customer review to come</span></div>
+        <div class="rev rv"><span class="qm">“</span><div class="lines"><i></i><i></i><i></i></div><span class="soon">Customer review to come</span></div>
+        <div class="rev rv"><span class="qm">“</span><div class="lines"><i></i><i></i><i></i></div><span class="soon">Customer review to come</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final dark" aria-label="Order">
+    <div class="wrap">
+      <span class="eyebrow rv"><i></i>Renton · Seattle Area</span>
+      <h2 class="rv">Let's make something they'll <em>remember.</em></h2>
+      <p class="rv">Tell Nesreen the occasion and the date, and the set starts from there.</p>
+      <div class="ctas rv">
+        <a class="btn btn-sage" href="#plan">Plan your set<svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-line" href="https://www.instagram.com/anotherbaker.co/" target="_blank" rel="noopener">@anotherbaker.co</a>
+      </div>
+    </div>
+    <div class="spill" id="spill" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="badge" viewBox="0 0 200 200" aria-label="Another Baker logo" role="img">
+      <circle cx="100" cy="100" r="96" fill="#dcdab8"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="#3e4128" stroke-opacity=".18" stroke-width="1.5"/>
+      <svg x="84" y="40" width="34" height="34" style="color:#3e4128"><use href="#scoop"/></svg>
+      <text x="100" y="104" text-anchor="middle" font-family="Young Serif" font-size="37" fill="#3e4128">another</text>
+      <text x="100" y="140" text-anchor="middle" font-family="Young Serif" font-size="37" fill="#3e4128">baker</text>
+      <path d="M38 132h18M144 132h18" stroke="#3e4128" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="mid">
+      <b>Custom Cookies by Nesreen</b>
+      <span>Renton, WA · Seattle Area · Local pickup only · Est. 2025</span>
+      <span><a href="https://www.instagram.com/anotherbaker.co/" target="_blank" rel="noopener">Instagram @anotherbaker.co</a></span>
+    </div>
+    <span class="halal" style="color:var(--sage);font-size:34px">حلال</span>
+    <div class="concept"><span>Design concept by SteepSites. Not the official website.</span><span>© 2027 Another Baker</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showAll(){root.classList.add('no-anim');}
+  setTimeout(function(){if(!window.gsap)showAll();},2500);
+
+  /* ---------- cookie drawing ---------- */
+  function shade(hex,a){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
+    function f(c){return Math.max(0,Math.min(255,Math.round(a<0?c*(1+a):c+(255-c)*a)))}
+    return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);}
+  function star(){var p='',i,a,r;for(i=0;i<10;i++){a=-Math.PI/2+i*Math.PI/5;r=i%2?19:43;p+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(53+r*Math.sin(a)).toFixed(1);}return p+'Z';}
+  function stamp(){var p='M14 10',x,y;for(x=14;x<86;x+=8)p+='a4 4 0 0 1 8 0';for(y=10;y<90;y+=8)p+='a4 4 0 0 1 0 8';for(x=86;x>14;x-=8)p+='a4 4 0 0 1 -8 0';for(y=90;y>10;y-=8)p+='a4 4 0 0 1 0 -8';return p+'Z';}
+  var SH={
+    circle:'M50 7A43 43 0 1 1 49.9 7Z',
+    plaque:'M22 22H78Q78 32 90 32V68Q78 68 78 78H22Q22 68 10 68V32Q22 32 22 22Z',
+    heart:'M50 88C20 67 7 52 7 33C7 19 17 10 30 10C39 10 46 15 50 22C54 15 61 10 70 10C83 10 93 19 93 33C93 52 80 67 50 88Z',
+    star:star(),
+    one:'M42 8H60V78H72V93H28V78H42V34L29 40V25Z',
+    cloud:'M27 76C13 76 6 66 6 57C6 47 14 40 24 41C25 28 36 20 48 22C55 12 71 13 77 25C89 25 96 35 94 47C98 61 88 76 75 76Z',
+    balloon:'M50 6C72 6 86 24 86 43C86 63 69 79 55 81L59 92H41L45 81C31 79 14 63 14 43C14 24 28 6 50 6Z',
+    stamp:stamp(),
+    scallop:(function(){var p='',i,a,r;for(i=0;i<=48;i++){a=i/48*Math.PI*2;r=41+3.5*Math.cos(a*12);p+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1);}return p+'Z';})(),
+    bolt:'M56 5L20 56H46L38 95L80 40H54L62 5Z',
+    moon:'M62 8A42 42 0 1 0 92 66A34 34 0 1 1 62 8Z'
+  };
+  function T(t,c,s,y,font){return '<text x="50" y="'+(y||56)+'" text-anchor="middle" dominant-baseline="middle" font-family="'+(font||'Leckerli One')+'" font-size="'+(s||20)+'" fill="'+c+'">'+t+'</text>';}
+  function B(d,c,sc,gap){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 '+(gap||7)+'" transform="translate(50 50) scale('+(sc||.82)+') translate(-50 -50)"/>';}
+  function Dots(c,n,seed){var s='',i,x,y,k=seed||3;for(i=0;i<(n||7);i++){k=(k*9301+49297)%233280;x=26+(k/233280)*48;k=(k*9301+49297)%233280;y=28+(k/233280)*44;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.6" fill="'+c+'"/>';}return s;}
+  function Stripes(c){return '<g stroke="'+c+'" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M28 38h44M24 50h52M28 62h44"/></g>';}
+  function cookieG(shape,ic,detail,x,y,s,rot){
+    var d=SH[shape],out=shade(ic,-.14);
+    return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+') scale('+s+') translate(-50 -50)">'+
+      '<path d="'+d+'" fill="#000" opacity=".16" stroke="#000" stroke-width="12" stroke-linejoin="round" transform="translate(3 7)" filter="url(#soft)"/>'+
+      '<path d="'+d+'" fill="#cfa56b" stroke="#cfa56b" stroke-width="13" stroke-linejoin="round" transform="translate(0 1.6)"/>'+
+      '<path d="'+d+'" fill="#e6c48e" stroke="#e6c48e" stroke-width="11" stroke-linejoin="round"/>'+
+      '<path d="'+d+'" fill="'+ic+'" stroke="'+out+'" stroke-width="2" stroke-linejoin="round"/>'+
+      (detail||'')+
+      '<path d="'+d+'" fill="url(#gloss)" opacity=".7"/></g>';
+  }
+  function svgCookie(shape,ic,detail){return '<svg viewBox="-12 -12 124 124">'+cookieG(shape,ic,detail,50,50,1,0)+'</svg>';}
+  function place(host,items){items.forEach(function(it){var el=document.createElement('div');el.className='ck';el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.width=it.w+'%';el.style.transform='rotate('+(it.r||0)+'deg)';el.innerHTML=svgCookie(it.s,it.c,it.d);if(it.z)el.style.zIndex=it.z;host.appendChild(el);});}
+
+  var O='#3e4128',C='#fbf8ef',TE='#c8714f',BU='#f2d98c',BL='#efc3b9',SA='#dcdab8',SK='#aac6cf',LI='#c9bde0',MO='#8f9a6a';
+
+  /* ---------- hero art ---------- */
+  var art=document.getElementById('art');
+  var heroCk=[
+    {s:'plaque',c:C,d:T('another',O,15,45,'Young Serif')+T('baker',O,15,62,'Young Serif')+B(SH.plaque,MO,.84,6.5),x:18,y:28,w:64,r:-4,z:3},
+    {s:'one',c:BL,d:B(SH.one,C,.74,6),x:2,y:4,w:27,r:-12,z:2},
+    {s:'heart',c:TE,d:T('♥',C,18,48,'Young Serif'),x:70,y:5,w:25,r:14,z:2},
+    {s:'star',c:BU,d:Dots(O,4,9),x:76,y:58,w:24,r:10,z:4},
+    {s:'cloud',c:SK,d:T('hello',C,17,55),x:4,y:66,w:30,r:-6,z:4},
+    {s:'balloon',c:LI,d:'<path d="M34 30q8-12 18-14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>',x:46,y:72,w:21,r:6,z:5},
+    {s:'circle',c:MO,d:T('٣',C,40,54,'Aref Ruqaa')+B(SH.circle,BU,.82,7),x:38,y:-2,w:22,r:0,z:2}
+  ];
+  place(art,heroCk);
+  var crumbs=document.getElementById('crumbs'),cc=[BU,BL,SK,TE,C,LI];
+  for(var i=0;i<16;i++){var c=document.createElement('i');c.style.left=(8+Math.random()*84)+'%';c.style.top=(8+Math.random()*84)+'%';c.style.background=cc[i%cc.length];var z=4+Math.random()*6;c.style.width=c.style.height=z+'px';crumbs.appendChild(c);}
+
+  /* ---------- marquee ---------- */
+  var words=['names','numbers','first birthdays','favourite characters','flags from home','arabic lettering','party themes','made to be remembered'];
+  var mq=document.getElementById('mq'),h='';
+  for(var k=0;k<2;k++)words.forEach(function(w){h+='<span>'+w+'</span><b></b>';});mq.innerHTML=h;
+
+  /* ---------- statement words ---------- */
+  var big=document.getElementById('big');
+  (function wrap(node){Array.prototype.slice.call(node.childNodes).forEach(function(n){
+    if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return;}var s=document.createElement('span');s.className='w';s.textContent=t;f.appendChild(s);});node.replaceChild(f,n);}
+    else if(n.nodeType===1){n.classList.add('w');}
+  });})(big);
+
+  /* ---------- set cards ---------- */
+  var cards=[
+    {t:'Birthdays',p:'Names, ages and the party theme, matched cookie by cookie.',bg:'#f3e1d7',ck:[{s:'balloon',c:BL,d:'',x:4,y:12,w:26,r:-8},{s:'plaque',c:C,d:T('happy',TE,15,44)+T('birthday',TE,15,62),x:26,y:18,w:46,r:3},{s:'star',c:BU,d:Dots(TE,4,5),x:70,y:8,w:26,r:12}]},
+    {t:'First birthdays',p:'Soft colours and a big number one for the first of many.',bg:'#e6e9dc',ck:[{s:'one',c:SA,d:B(SH.one,C,.74,6),x:12,y:6,w:30,r:-6},{s:'scallop',c:C,d:T('one',MO,26,54),x:42,y:14,w:34,r:4},{s:'cloud',c:SK,d:'',x:70,y:46,w:26,r:-8}]},
+    {t:'Favourite characters',p:'The show or the anime they love, piped into the party.',bg:'#f4e7c8',ck:[{s:'bolt',c:BU,d:B(SH.bolt,O,.78,6),x:8,y:10,w:24,r:-10},{s:'circle',c:TE,d:T('8',C,46,55,'Young Serif'),x:34,y:12,w:34,r:0},{s:'star',c:SK,d:'',x:70,y:20,w:26,r:14}]},
+    {t:'Heritage and home',p:'Flags, landmarks and Arabic lettering for the places close to your heart.',bg:'#e9e4d6',wide:true,ck:[{s:'stamp',c:'#8b3a3a',d:T('فلسطين',C,17,54,'Aref Ruqaa'),x:10,y:10,w:28,r:-6},{s:'stamp',c:'#5e7b52',d:T('العراق',C,17,54,'Aref Ruqaa'),x:38,y:16,w:28,r:5},{s:'heart',c:C,d:T('حب','#8b3a3a',22,46,'Aref Ruqaa'),x:68,y:14,w:24,r:-4}]},
+    {t:'Just because',p:'Bring an idea and a colour, and the set can start right there.',bg:'#e7e3ef',wide:true,ck:[{s:'moon',c:BU,d:'',x:10,y:12,w:26,r:-10},{s:'heart',c:LI,d:B(SH.heart,C,.78,6.5),x:38,y:14,w:28,r:6},{s:'scallop',c:BL,d:Dots(C,6,12),x:66,y:20,w:26,r:0}]}
+  ];
+  var ch=document.getElementById('cards');
+  cards.forEach(function(c,i){var el=document.createElement('article');el.className='card rv'+(c.wide?' wide':'');el.innerHTML='<span class="n">0'+(i+1)+'</span><div class="plate" style="background:'+c.bg+'"></div><h3>'+c.t+'</h3><p>'+c.p+'</p>';ch.appendChild(el);place(el.querySelector('.plate'),c.ck);});
+
+  /* ---------- favourites rail ---------- */
+  var favs=[
+    {t:'Three times the fun',s:'A third birthday in rainbow and stars',bg:'linear-gradient(160deg,#f6e7e2,#eedbd2)',ck:[{s:'plaque',c:C,d:T('three',TE,16,44)+T('times',LI,14,60),x:14,y:16,w:60,r:-4},{s:'star',c:BU,d:'',x:58,y:46,w:34,r:12},{s:'balloon',c:SK,d:'',x:8,y:54,w:30,r:-8}]},
+    {t:'A lilac first birthday',s:'Bows, tiny dots and a big one',bg:'linear-gradient(160deg,#ebe6f1,#ddd5e8)',ck:[{s:'one',c:C,d:Dots(LI,6,4),x:10,y:12,w:40,r:-6},{s:'scallop',c:LI,d:T('one',C,24,54),x:46,y:22,w:42,r:6},{s:'heart',c:'#a7b48b',d:'',x:30,y:60,w:30,r:-4}]},
+    {t:'Palestine and Iraq',s:'Stamps, palms and Arabic lettering',bg:'linear-gradient(160deg,#ede7da,#e1d8c4)',ck:[{s:'stamp',c:'#8b3a3a',d:T('فلسطين',C,17,54,'Aref Ruqaa'),x:10,y:10,w:44,r:-6},{s:'stamp',c:'#5e7b52',d:T('العراق',C,17,54,'Aref Ruqaa'),x:46,y:36,w:44,r:6},{s:'circle',c:C,d:T('٢٦',O,28,54,'Aref Ruqaa'),x:12,y:60,w:30,r:0}]},
+    {t:'Pho ever one',s:'A first birthday with a noodle bowl twist',bg:'linear-gradient(160deg,#eef0e2,#dfe3cc)',ck:[{s:'circle',c:C,d:'<path d="M28 52q22 14 44 0" stroke="#c8714f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M34 46q16-10 32 0" stroke="#f2d98c" stroke-width="3" fill="none"/>',x:10,y:14,w:46,r:0},{s:'plaque',c:'#5e7b52',d:T('pho ever',C,15,45)+T('one',BU,17,62),x:40,y:44,w:54,r:5},{s:'one',c:TE,d:'',x:12,y:58,w:26,r:-10}]},
+    {t:'An anime eighth birthday',s:'Bold colour, lightning and the number eight',bg:'linear-gradient(160deg,#f6ead0,#efdcb4)',ck:[{s:'circle',c:'#e88a3c',d:T('8',C,48,55,'Young Serif'),x:30,y:10,w:46,r:0},{s:'bolt',c:BU,d:B(SH.bolt,O,.78,6),x:8,y:46,w:32,r:-10},{s:'star',c:SK,d:'',x:58,y:56,w:32,r:14}]},
+    {t:'My favourite sets of 2026',s:'Nesreen\'s own year in review',bg:'linear-gradient(160deg,#eae8d2,#dcdab8)',ck:[{s:'plaque',c:C,d:T('2026',O,24,53,'Young Serif')+B(SH.plaque,MO,.84,6.5),x:10,y:22,w:74,r:-3},{s:'heart',c:TE,d:'',x:56,y:62,w:26,r:12}]}
+  ];
+  var rail=document.getElementById('rail');
+  favs.forEach(function(f){var el=document.createElement('figure');el.className='frame rv';el.innerHTML='<div class="pic" style="background:'+f.bg+'"><span class="soon tag">Photo to come</span></div><h3>'+f.t+'</h3><small>'+f.s+'</small>';rail.appendChild(el);place(el.querySelector('.pic'),f.ck);});
+  function step(d){var fr=rail.querySelector('.frame');rail.scrollBy({left:d*(fr.offsetWidth+20),behavior:reduce?'auto':'smooth'});}
+  document.getElementById('prev').onclick=function(){step(-1)};document.getElementById('next').onclick=function(){step(1)};
+  (function(){var down=false,sx=0,sl=0;rail.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=rail.scrollLeft;rail.style.scrollSnapType='none';});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;rail.style.scrollSnapType='';});
+    window.addEventListener('pointermove',function(e){if(!down)return;rail.scrollLeft=sl-(e.clientX-sx);});})();
+
+  /* ---------- planner ---------- */
+  var OCC=[{k:'bday',l:'Birthday',n:'A birthday set'},{k:'first',l:'First birthday',n:'A first birthday set'},{k:'theme',l:'Themed party',n:'A themed party set'},{k:'home',l:'Heritage set',n:'A heritage set'},{k:'other',l:'Something else',n:'A set of your own'}];
+  var PAL=[{k:'sage',l:'Sage and cream',c:['#dcdab8','#8f9a6a','#fbf8ef','#3e4128','#f2d98c']},{k:'blush',l:'Blush and butter',c:['#efc3b9','#f2d98c','#fbf8ef','#9a4f42','#c8714f']},{k:'lilac',l:'Lilac and lemon',c:['#c9bde0','#f1e39a','#fbf8ef','#5d4a86','#aac6cf']},{k:'bright',l:'Bold and bright',c:['#e7744f','#2f9d8f','#f4c95d','#1f3a5f','#fbf8ef']}];
+  var st={o:'bday',p:'sage',n:'',num:''};
+  var occ=document.getElementById('occ'),pal=document.getElementById('pal');
+  OCC.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.l;b.setAttribute('aria-pressed',o.k===st.o);b.onclick=function(){st.o=o.k;Array.prototype.forEach.call(occ.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');draw(true);};occ.appendChild(b);});
+  PAL.forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',p.k===st.p);b.innerHTML='<i><em style="background:'+p.c[0]+'"></em><em style="background:'+p.c[1]+'"></em></i>'+p.l;b.onclick=function(){st.p=p.k;Array.prototype.forEach.call(pal.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');draw(true);};pal.appendChild(b);});
+  var pv=document.getElementById('pv');
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  function draw(pop){
+    var P=PAL.filter(function(p){return p.k===st.p})[0].c,b=P[0],a=P[1],l=P[2],ink=P[3],x=P[4];
+    var name=esc(st.n.trim()||'Layla'),num=esc((st.num||'').replace(/\D/g,'').slice(0,2)||(st.o==='first'?'1':'3'));
+    var fs=name.length>8?13:name.length>5?16:19;
+    var s='';
+    if(st.o==='bday'){s+=cookieG('balloon',a,'',110,120,1.35,-10)+cookieG('star',x,Dots(ink,4,7),500,110,1.2,14)+cookieG('circle',b,T(num,l,44,55,'Young Serif')+B(SH.circle,l,.82,7),130,340,1.35,0)+cookieG('cloud',l,T('yay',a,20,55),480,350,1.25,6);}
+    else if(st.o==='first'){s+=cookieG('one',b,B(SH.one,l,.74,6),115,130,1.3,-8)+cookieG('heart',a,'',495,115,1.15,12)+cookieG('scallop',l,T('one',ink,24,54),130,345,1.3,4)+cookieG('cloud',b,Dots(l,5,3),480,350,1.2,-6);}
+    else if(st.o==='theme'){s+=cookieG('bolt',x,B(SH.bolt,ink,.78,6),110,125,1.25,-12)+cookieG('star',a,'',495,115,1.25,10)+cookieG('circle',b,T(num,l,44,55,'Young Serif'),130,345,1.35,0)+cookieG('star',l,Dots(ink,4,11),480,350,1.15,-14);}
+    else if(st.o==='home'){s+=cookieG('stamp',b,T('سلام',l,18,54,'Aref Ruqaa'),115,125,1.3,-8)+cookieG('heart',l,T('حب',ink,22,46,'Aref Ruqaa'),495,115,1.15,10)+cookieG('stamp',a,T('بيت',l,18,54,'Aref Ruqaa'),130,345,1.3,6)+cookieG('moon',x,'',480,350,1.15,-6);}
+    else {s+=cookieG('moon',a,'',110,125,1.25,-10)+cookieG('heart',b,B(SH.heart,l,.78,6.5),495,115,1.2,10)+cookieG('scallop',l,Dots(a,6,5),130,345,1.25,0)+cookieG('cloud',b,'',480,350,1.2,-6);}
+    s+='<g class="hero-ck">'+cookieG('plaque',l,T(name,ink,fs,52)+B(SH.plaque,a,.84,6.5),300,235,2.7,-2)+'</g>';
+    pv.innerHTML=s;
+    document.getElementById('pvTitle').textContent=OCC.filter(function(o){return o.k===st.o})[0].n+(st.n.trim()?' for '+st.n.trim():'');
+    if(pop&&window.gsap&&!reduce){gsap.from(pv.children,{scale:.86,opacity:0,transformOrigin:'50% 50%',transformBox:'fill-box',duration:.42,stagger:.04,ease:'back.out(1.6)'});}
+  }
+  draw(false);
+  var nm=document.getElementById('nm'),nu=document.getElementById('num'),tmr;
+  nm.addEventListener('input',function(){st.n=nm.value;clearTimeout(tmr);tmr=setTimeout(function(){draw(false)},60);});
+  nu.addEventListener('input',function(){nu.value=nu.value.replace(/\D/g,'');st.num=nu.value;draw(false);});
+  document.getElementById('order').addEventListener('submit',function(e){e.preventDefault();var f=(document.getElementById('fn').value.trim().split(' ')[0])||'there';var s=document.getElementById('status');s.textContent='Thank you, '+f+'. This is a design preview, so nothing was sent. For now, Another Baker takes orders through the link on Instagram.';s.classList.add('on');});
+
+  /* ---------- FAQ ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.q button'),function(b){b.addEventListener('click',function(){var q=b.parentNode,on=!q.classList.contains('on');q.classList.toggle('on',on);b.setAttribute('aria-expanded',on);});});
+
+  /* ---------- final spill ---------- */
+  place(document.getElementById('spill'),[
+    {s:'heart',c:BL,d:'',x:6,y:30,w:10,r:-14},{s:'star',c:BU,d:'',x:18,y:8,w:11,r:10},{s:'plaque',c:C,d:T('thank you',O,14,53),x:31,y:24,w:17,r:-4},
+    {s:'circle',c:SA,d:T('حلال',O,20,54,'Aref Ruqaa'),x:50,y:12,w:11,r:0},{s:'cloud',c:SK,d:'',x:64,y:36,w:12,r:6},{s:'balloon',c:LI,d:'',x:78,y:6,w:9,r:-8},{s:'moon',c:BU,d:'',x:89,y:34,w:9,r:12}
+  ]);
+
+  /* ---------- nav ---------- */
+  var nav=document.getElementById('nav'),lastY=0;
+  window.addEventListener('scroll',function(){var y=window.scrollY;nav.classList.toggle('scrolled',y>20);nav.classList.toggle('hide',y>lastY&&y>500);lastY=y;},{passive:true});
+
+  /* ---------- motion ---------- */
+  if(!window.gsap){showAll();return;}
+  root.classList.add('ready');
+  gsap.registerPlugin(ScrollTrigger);
+  var outline=document.getElementById('outline'),L=outline.getTotalLength?outline.getTotalLength():1500;
+
+  if(reduce){
+    showAll();
+    Array.prototype.forEach.call(big.querySelectorAll('.w'),function(w){w.style.color='';});
+    gsap.set('#floodC',{attr:{r:420}});gsap.set('#textR',{attr:{width:480}});gsap.set('#boxed',{opacity:1});
+    document.querySelectorAll('#steps li').forEach(function(li){li.classList.add('on')});
+    big.querySelectorAll('.w').forEach(function(w){w.style.color='var(--olive)'});
+    return;
+  }
+
+  /* hero: fully in place inside ~1s */
+  var hin=gsap.utils.toArray('.h-in');
+  gsap.from(hin,{yPercent:40,opacity:0,duration:.55,stagger:.05,ease:'power3.out'});
+  var cks=art.querySelectorAll('.ck');
+  gsap.from(cks,{scale:.6,opacity:0,y:30,duration:.55,stagger:.045,ease:'back.out(1.7)',delay:.08});
+  gsap.from(art.querySelector('.disc'),{scale:.85,opacity:0,duration:.6,ease:'power3.out'});
+  cks.forEach(function(el,i){gsap.to(el,{y:(i%2?-10:10),rotation:'+='+(i%2?3:-3),duration:2.6+i*.3,repeat:-1,yoyo:true,ease:'sine.inOut',delay:.7});});
+  gsap.to(art,{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.2}});
+  if(window.matchMedia('(pointer:fine)').matches){
+    var qx=[];cks.forEach(function(el){qx.push(gsap.quickTo(el,'x',{duration:.8,ease:'power3'}));});
+    art.addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5;cks.forEach(function(el,i){qx[i](dx*(14+i*5));});});
+    art.addEventListener('pointerleave',function(){qx.forEach(function(f){f(0)})});
+  }
+
+  /* reveals: start before entering view, short */
+  ScrollTrigger.batch('.rv',{start:'top 110%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:.45,stagger:.05,ease:'power3.out',overwrite:true});}});
+  setTimeout(function(){ScrollTrigger.refresh();},400);
+
+  /* statement word fill */
+  gsap.to(big.querySelectorAll('.w'),{color:'#3e4128',stagger:.04,ease:'none',scrollTrigger:{trigger:big,start:'top 88%',end:'bottom 45%',scrub:.2}});
+  gsap.fromTo(big.querySelector('.pipe'),{color:'rgba(200,113,79,.25)'},{color:'#c8714f',scrollTrigger:{trigger:big,start:'center 70%',end:'bottom 45%',scrub:.2}});
+
+  /* process: the signature scene */
+  gsap.set(outline,{strokeDasharray:L,strokeDashoffset:L});
+  gsap.set('#dots',{opacity:0});gsap.set('#hearts',{opacity:0,scale:.6,transformOrigin:'50% 50%',transformBox:'fill-box'});
+  gsap.set('#cookie',{scale:.92,transformOrigin:'50% 50%',transformBox:'fill-box'});gsap.set('#bakeSpecks',{opacity:0});
+  var tip=document.getElementById('tip'),steps=document.querySelectorAll('#steps li'),bar=document.getElementById('barI');
+  var prog={v:0};
+  function moveTip(){var p=outline.getPointAtLength(L*prog.v);tip.setAttribute('transform','translate('+p.x+' '+p.y+')');}
+  var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#pin',start:'top top',end:'+=260%',pin:true,scrub:.2,anticipatePin:1,
+    onUpdate:function(s){var i=Math.min(4,Math.floor(s.progress*5.0001));steps.forEach(function(li,j){li.classList.toggle('on',j===i)});bar.style.transform='scaleX('+s.progress+')';}}});
+  tl.to('#cookie',{scale:1,duration:.6,ease:'power2.out'})
+    .to('#bakeSpecks',{opacity:1,duration:.3},'<')
+    .to(tip,{opacity:1,duration:.15})
+    .to(prog,{v:1,duration:1,onUpdate:moveTip},'<')
+    .to(outline,{strokeDashoffset:0,duration:1},'<')
+    .to(tip,{opacity:0,duration:.15})
+    .to('#floodC',{attr:{r:420},duration:1,ease:'power1.in'})
+    .to(outline,{stroke:'#c8c79d',duration:.6},'<.4')
+    .to('#textR',{attr:{width:480},duration:.8})
+    .to('#dots',{opacity:1,duration:.4},'<.2')
+    .to('#hearts',{opacity:1,scale:1,duration:.4,ease:'back.out(2)'})
+    .to('#boxed',{opacity:1,duration:.5})
+    .from('#boxed g',{y:-40,rotation:-8,duration:.6,ease:'power2.out'},'<')
+    .to('#cookie,#floodG,#outline,#detail',{y:-8,duration:.6},'<');
+
+  /* cards & frames subtle float on scroll */
+  gsap.utils.toArray('.plate').forEach(function(p){gsap.fromTo(p.querySelectorAll('.ck'),{y:24},{y:-10,stagger:.05,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:.2}});});
+  gsap.fromTo('#spill .ck',{y:80},{y:0,stagger:.04,ease:'power2.out',scrollTrigger:{trigger:'.final',start:'top 80%',end:'bottom bottom',scrub:.2}});
+})();
+</script>
+</body>
+</html>
