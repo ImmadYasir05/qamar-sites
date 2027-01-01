@@ -178,7 +178,7 @@ h2 em,h1 em{font-style:italic}
 .cart h2 .script{color:var(--rose);font-size:1.12em}
 .cart p.lede{margin-top:24px;color:var(--ink-2);font-size:18px;max-width:38ch}
 .stagecart{position:relative;height:clamp(420px,46vw,640px)}
-.cartsvg{position:absolute;left:0;bottom:0;width:min(100%,560px);height:auto;will-change:transform}
+.cartsvg{position:absolute;left:0;bottom:6px;width:min(100%,560px);height:auto;will-change:transform}
 .ground{height:60px;background:linear-gradient(var(--sage-ll),var(--sage-l));position:relative}
 .ground::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:radial-gradient(circle at 10px 10px, var(--cream) 9px, transparent 10px) 0 0/20px 10px repeat-x;transform:translateY(-100%)}
 .ways{background:var(--sage-l);padding:20px 0 120px}
@@ -333,18 +333,19 @@ footer .brand small{color:var(--blush)}
       <path d="M32.2 13.6l3 3.6-3 3.6-3-3.6z" fill="#E3A4A4"/>
     </symbol>
     <symbol id="dove" viewBox="0 0 150 100">
-      <g fill="#FBF7EE" stroke="#6B6F45" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-        <path class="wing-b" d="M62 52 C58 30 70 10 96 2 C90 16 88 30 84 44 Z" fill="#EFEBDD"/>
-        <path d="M14 66 C26 52 46 46 66 48 C74 40 86 34 98 36 C104 36 108 39 110 43 L122 44 L110 49 C108 58 100 66 88 70 C70 78 46 80 30 76 L8 82 L18 72 Z"/>
-        <path class="wing-f" d="M52 56 C50 30 64 12 90 8 C84 24 82 38 74 54 Z"/>
-        <path d="M60 30 C66 24 74 18 84 14 M58 40 C64 34 72 28 80 24" fill="none" stroke-width="1.1"/>
-        <path d="M28 70 C20 74 14 80 8 82 M30 74 C24 80 18 86 12 90 M34 76 C30 84 26 90 22 96" fill="none" stroke-width="1.2"/>
-        <circle cx="102" cy="41" r="1.6" fill="#3A2A22" stroke="none"/>
+      <g fill="#FBF7EE" stroke="#5C6139" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <path class="wing-b" d="M74 47 C76 30 86 14 106 4 C104 16 100 30 92 44 Z" fill="#ECE7D6"/>
+        <path d="M6 64 C12 58 22 55 32 56 L30 66 C22 68 12 70 6 64 Z"/>
+        <path d="M10 63 L30 60 M12 67 L30 63" fill="none" stroke-width=".8"/>
+        <path d="M28 58 C42 48 62 45 80 49 C88 41 98 37 108 39 C114 40 118 44 119 48 L130 50 L119 54 C116 63 106 69 92 71 C72 75 48 71 28 64 Z"/>
+        <path class="wing-f" d="M56 52 C44 40 38 24 42 6 C50 10 58 16 64 24 C70 32 76 42 80 50 C72 54 62 55 56 52 Z"/>
+        <path d="M46 14 C52 24 58 34 66 46 M43 24 C49 32 55 40 62 49 M53 12 C60 22 66 32 72 44" fill="none" stroke-width=".75"/>
+        <circle cx="109" cy="45" r="1.5" fill="#3A2A22" stroke="none"/>
       </g>
-      <g transform="translate(116 38) rotate(12)">
-        <rect x="0" y="0" width="26" height="18" rx="1.5" fill="#FBF7EE" stroke="#6B6F45" stroke-width="1.4"/>
-        <path d="M0 0 L13 10 L26 0" fill="none" stroke="#6B6F45" stroke-width="1.3"/>
-        <path d="M13 8.5 c-1.6-2.2-4.6-.6-3 1.6l3 3 3-3c1.6-2.2-1.4-3.8-3-1.6z" fill="#C4496A"/>
+      <g transform="translate(126 44) rotate(14)">
+        <rect x="0" y="0" width="22" height="15" rx="1.5" fill="#FBF7EE" stroke="#5C6139" stroke-width="1.1"/>
+        <path d="M0 0 L11 8.5 L22 0" fill="none" stroke="#5C6139" stroke-width="1"/>
+        <path d="M11 7.5 c-1.4-1.9-4-.5-2.6 1.4l2.6 2.6 2.6-2.6c1.4-1.9-1.2-3.3-2.6-1.4z" fill="#C4496A"/>
       </g>
     </symbol>
     <symbol id="filig" viewBox="0 0 220 220">
@@ -502,6 +503,7 @@ footer .brand small{color:var(--blush)}
       <div class="stagecart" id="stagecart">
         <svg class="cartsvg" id="cartsvg" viewBox="0 0 600 660" role="img" aria-label="Illustration of the sage green Jameela Cafe cart with a scalloped canopy">
           <defs>
+            <g id="flw"><g fill="#E3A4A4"><circle cx="0" cy="-7" r="5"/><circle cx="6.6" cy="-2.2" r="5"/><circle cx="4" cy="5.6" r="5"/><circle cx="-4" cy="5.6" r="5"/><circle cx="-6.6" cy="-2.2" r="5"/></g><circle r="3" fill="#C4496A"/></g>
             <linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9AA26A"/><stop offset="1" stop-color="#7E8653"/></linearGradient>
             <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8F9760"/><stop offset="1" stop-color="#737A49"/></linearGradient>
             <linearGradient id="pl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4EBCB"/><stop offset="1" stop-color="#DCCB98"/></linearGradient>
@@ -532,11 +534,10 @@ footer .brand small{color:var(--blush)}
           <text x="300" y="530" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="32" fill="#9C6B3C">Jameela</text>
           <text x="300" y="566" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="28" fill="#9C6B3C">Cafe</text>
           <!-- doves on cart -->
-          <g transform="translate(150 488) scale(.52)"><use href="#dove"/></g>
-          <g transform="translate(450 488) scale(-.52 .52)"><use href="#dove"/></g>
+          <g transform="translate(143 494) scale(.5)"><use href="#dove" width="150" height="100"/></g>
+          <g transform="translate(457 494) scale(-.5 .5)"><use href="#dove" width="150" height="100"/></g>
           <!-- florals -->
-          <g id="flw"><g fill="#E3A4A4"><circle cx="0" cy="-7" r="5"/><circle cx="6.6" cy="-2.2" r="5"/><circle cx="4" cy="5.6" r="5"/><circle cx="-4" cy="5.6" r="5"/><circle cx="-6.6" cy="-2.2" r="5"/></g><circle r="3" fill="#C4496A"/></g>
-          <use href="#flw" x="196" y="566"/><use href="#flw" x="404" y="566"/><use href="#flw" x="214" y="580" transform="scale(1)"/><use href="#flw" x="386" y="580"/>
+          <use href="#flw" x="214" y="548"/><use href="#flw" x="386" y="548"/><use href="#flw" x="112" y="478"/><use href="#flw" x="488" y="478"/>
           <!-- wheels -->
           <g id="wheelL" transform="translate(170 596)"><g class="spin"><circle r="54" fill="none" stroke="#6D7444" stroke-width="11"/><circle r="54" fill="none" stroke="#9AA26A" stroke-width="5"/><g stroke="#7E8653" stroke-width="5" stroke-linecap="round"><line x1="0" y1="-50" x2="0" y2="50"/><line x1="-50" y1="0" x2="50" y2="0"/><line x1="-35" y1="-35" x2="35" y2="35"/><line x1="-35" y1="35" x2="35" y2="-35"/><line x1="-19" y1="-46" x2="19" y2="46"/><line x1="-46" y1="-19" x2="46" y2="19"/><line x1="-46" y1="19" x2="46" y2="-19"/><line x1="-19" y1="46" x2="19" y2="-46"/></g><circle r="11" fill="#9AA26A" stroke="#5C6139" stroke-width="2"/></g></g>
           <g id="wheelR" transform="translate(430 596)"><g class="spin"><circle r="54" fill="none" stroke="#6D7444" stroke-width="11"/><circle r="54" fill="none" stroke="#9AA26A" stroke-width="5"/><g stroke="#7E8653" stroke-width="5" stroke-linecap="round"><line x1="0" y1="-50" x2="0" y2="50"/><line x1="-50" y1="0" x2="50" y2="0"/><line x1="-35" y1="-35" x2="35" y2="35"/><line x1="-35" y1="35" x2="35" y2="-35"/><line x1="-19" y1="-46" x2="19" y2="46"/><line x1="-46" y1="-19" x2="46" y2="19"/><line x1="-46" y1="19" x2="46" y2="-19"/><line x1="-19" y1="46" x2="19" y2="-46"/></g><circle r="11" fill="#9AA26A" stroke="#5C6139" stroke-width="2"/></g></g>
