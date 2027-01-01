@@ -1,0 +1,13 @@
+import { busyDays } from '../src/lib/calendar.mjs';
+import assert from 'node:assert/strict';
+const cal = (...e) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:x', ...e.flatMap((x, i) => ['BEGIN:VEVENT', `UID:${x.find((l) => l.startsWith('UID:'))?.slice(4) || 'u' + i}`, ...x.filter((l) => !l.startsWith('UID:')), 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
+const d = (ics, w) => Object.keys(busyDays(ics, w, '2027-01-01', '2028-12-31')).sort();
+assert.deepEqual(d(cal(['DTSTART;VALUE=DATE:20270508', 'DTEND;VALUE=DATE:20270510', 'SUMMARY:Wedding'])), ['2027-05-08', '2027-05-09']);
+assert.deepEqual(d(cal(['DTSTART:20270509T003000Z', 'DTEND:20270509T040000Z'])), ['2027-05-08'], 'evening in Virginia stays on its own day');
+assert.deepEqual(d(cal(['DTSTART;TZID=America/New_York:20270508T180000', 'DTEND;TZID=America/New_York:20270509T013000'])), ['2027-05-08'], 'past midnight');
+assert.deepEqual(d(cal(['DTSTART;VALUE=DATE:20270508', 'TRANSP:TRANSPARENT'], ['DTSTART;VALUE=DATE:20270509', 'STATUS:CANCELLED'])), []);
+assert.deepEqual(d(cal(['DTSTART;VALUE=DATE:20270508', 'SUMMARY:Booked: Sana'], ['DTSTART;VALUE=DATE:20270509', 'SUMMARY:Dentist'])  , 'booked'), ['2027-05-08']);
+assert.deepEqual(d(cal(['DTSTART;VALUE=DATE:20200104', 'RRULE:FREQ=WEEKLY;UNTIL=20270116'])), ['2027-01-02', '2027-01-09', '2027-01-16']);
+assert.deepEqual(d(cal(['UID:r', 'DTSTART;VALUE=DATE:20270102', 'RRULE:FREQ=WEEKLY;COUNT=3', 'EXDATE;VALUE=DATE:20270109'], ['UID:r', 'RECURRENCE-ID;VALUE=DATE:20270116', 'DTSTART;VALUE=DATE:20270117', 'DTEND;VALUE=DATE:20270118'])), ['2027-01-02', '2027-01-17'], 'moved and skipped dates');
+assert.deepEqual(d(cal(['DTSTART;VALUE=DATE:20260101', 'DTEND;VALUE=DATE:20260102'])), []);
+console.log('calendar reading ok');
