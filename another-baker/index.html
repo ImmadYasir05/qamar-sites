@@ -25,7 +25,6 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{font-family:var(--sans);color:var(--olive);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img,svg{display:block;max-width:100%}
@@ -777,6 +776,8 @@ footer .concept{grid-column:1/-1;border-top:1px solid rgba(220,218,184,.14);padd
     {s:'circle',c:SA,d:T('حلال',O,20,54,'Aref Ruqaa'),x:50,y:12,w:11,r:0},{s:'cloud',c:SK,d:'',x:64,y:36,w:12,r:6},{s:'balloon',c:LI,d:'',x:78,y:6,w:9,r:-8},{s:'moon',c:BU,d:'',x:89,y:34,w:9,r:12}
   ]);
 
+  /* ---------- anchors ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');var t=id==='#top'?document.body:document.querySelector(id);if(!t)return;e.preventDefault();var y=id==='#top'?0:t.getBoundingClientRect().top+window.scrollY-(id==='#process'?0:70);window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});});});
   /* ---------- nav ---------- */
   var nav=document.getElementById('nav'),lastY=0;
   window.addEventListener('scroll',function(){var y=window.scrollY;nav.classList.toggle('scrolled',y>20);nav.classList.toggle('hide',y>lastY&&y>500);lastY=y;},{passive:true});
