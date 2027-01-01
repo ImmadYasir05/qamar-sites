@@ -58,7 +58,7 @@ section{position:relative}
 .nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
 .nav-in{pointer-events:auto;max-width:1180px;margin:0 auto;padding:0 10px 0 16px;height:62px;display:flex;align-items:center;justify-content:space-between;border-radius:999px;transition:background .4s,box-shadow .4s,backdrop-filter .4s;margin-inline:14px}
 @media (min-width:1210px){.nav-in{margin-inline:auto}}
-.nav.scrolled .nav-in{background:rgba(10,20,48,.74);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 rgba(232,207,151,.14) inset,0 20px 40px -24px rgba(0,0,0,.6)}
+.nav.scrolled .nav-in{background:rgba(10,20,48,.9);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 rgba(232,207,151,.14) inset,0 20px 40px -24px rgba(0,0,0,.6)}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream)}
 .brand svg{width:38px;height:38px}
 .brand b{font-family:var(--mark);font-weight:500;font-size:25px;letter-spacing:.01em;line-height:1}
@@ -86,7 +86,7 @@ section{position:relative}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 .hero-horizon{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(10,20,48,0),rgba(10,20,48,.85));pointer-events:none}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
-.hero h1{font-size:clamp(44px,6.3vw,92px);margin:22px 0 26px;max-width:11.5ch}
+.hero h1{font-size:clamp(44px,6vw,86px);margin:22px 0 26px;max-width:11.5ch}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .l>span{display:block}
 .hero .lede{margin-bottom:36px}
@@ -121,7 +121,7 @@ section{position:relative}
 .meaning-word .pron i{font-style:italic;font-family:var(--serif)}
 .meaning-word .hand{font-size:30px;display:block;margin-top:8px;color:var(--goldd)}
 .meaning-text p.statement{font-family:var(--serif);font-size:clamp(25px,2.6vw,36px);line-height:1.3;color:var(--text)}
-.meaning-text p.statement .w{opacity:.18;transition:opacity .2s}
+.meaning-text p.statement .w{opacity:.2}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:54px}
 .fact{background:var(--paper);border:1px solid rgba(21,38,79,.08);border-radius:18px;padding:22px 20px}
 .fact svg{width:26px;height:26px;color:var(--royal);margin-bottom:16px}
@@ -173,16 +173,18 @@ section{position:relative}
 .menu-note{margin-top:26px;font-size:14.5px;color:var(--mute);display:flex;gap:10px;align-items:center}
 .menu-note svg{width:18px;height:18px;color:var(--goldd);flex:none}
 .frame-wrap{position:relative;display:flex;justify-content:center;padding:20px 0}
-.bloom{position:absolute;border-radius:50%;filter:blur(2px)}
-.frame{position:relative;width:min(430px,100%);aspect-ratio:.78;border-radius:215px 215px 18px 18px;padding:14px;background:linear-gradient(145deg,#f1d9a0,#b98f45 30%,#e9cc8d 55%,#a57e38 80%,#e5c88a);box-shadow:0 40px 80px -40px rgba(21,38,79,.5),0 2px 0 rgba(255,255,255,.5) inset}
+.bloom{position:absolute;border-radius:50%;filter:blur(18px);opacity:.6}
+.frame{position:relative;width:min(430px,100%);aspect-ratio:.86;border-radius:215px 215px 18px 18px;padding:14px;background:linear-gradient(145deg,#f1d9a0,#b98f45 30%,#e9cc8d 55%,#a57e38 80%,#e5c88a);box-shadow:0 40px 80px -40px rgba(21,38,79,.5),0 2px 0 rgba(255,255,255,.5) inset}
 .frame-in{position:relative;height:100%;border-radius:203px 203px 10px 10px;background:linear-gradient(180deg,#fffdf8,#f7f1e4);box-shadow:0 0 0 1px rgba(165,126,56,.4) inset,0 0 0 7px #fffdf8 inset,0 0 0 8px rgba(165,126,56,.25) inset;display:flex;flex-direction:column;align-items:center;padding:74px 40px 34px;text-align:center;overflow:hidden}
 .frame-in .title{font-family:var(--hand);font-size:56px;line-height:1;color:var(--navy);font-weight:500}
 .menu-list{margin-top:26px;width:100%;position:relative;flex:1}
-.menu-panel{position:absolute;inset:0;display:flex;flex-direction:column;gap:22px}
+.menu-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.orn{display:flex;align-items:center;gap:10px;color:var(--goldd);margin-top:14px}.orn i{width:46px;height:1px;background:currentColor;opacity:.6}.orn svg{width:12px;height:12px}
+.soon{font-family:var(--hand);font-size:21px;color:var(--goldd);margin-top:6px}
 .menu-panel[hidden]{display:none}
 .item b{display:block;font-family:var(--serif);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:17px;color:var(--navy)}
 .item span{font-family:var(--serif);font-size:14.5px;color:var(--mute);font-style:italic}
-.frame-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--royal);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase}
+.frame-foot{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--royal);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase}
 .frame-foot svg{width:22px;height:22px}
 
 /* ---------- cart ---------- */
@@ -396,7 +398,7 @@ fieldset{border:0;min-width:0}
       <svg class="ring" viewBox="0 0 500 500">
         <defs><path id="ringPath" d="M250 250m-228 0a228 228 0 1 1 456 0a228 228 0 1 1 -456 0"/></defs>
         <circle cx="250" cy="250" r="244" fill="none" stroke="rgba(232,207,151,.22)" stroke-dasharray="2 7"/>
-        <text><textPath href="#ringPath">chai · coffee · mocktails · orlando · chai · coffee · mocktails · central florida ·</textPath></text>
+        <text><textPath href="#ringPath">chai · coffee · mocktails · orlando · chai · coffee · mocktails · central florida · chai · coffee · mocktails · orlando · weddings &amp; events ·</textPath></text>
       </svg>
       <svg class="moon-svg" viewBox="0 0 400 400" id="heroMoon"></svg>
       <svg class="hero-star"><use href="#star" color="#fcf7ea"/></svg>
@@ -532,13 +534,12 @@ fieldset{border:0;min-width:0}
     <div class="frame-wrap rv" aria-live="polite">
       <span class="bloom" style="width:160px;height:160px;right:2%;top:6%;background:radial-gradient(circle at 40% 40%,#c9d5f2,#8ea4d8);opacity:.55"></span>
       <span class="bloom" style="width:110px;height:110px;right:-2%;top:28%;background:radial-gradient(circle,#fff,#eef0f6);opacity:.9"></span>
-      <span class="bloom" style="width:34px;height:34px;right:14%;top:30%;background:#1b2a57"></span>
-      <span class="bloom" style="width:26px;height:26px;right:6%;top:46%;background:#1b2a57"></span>
-      <span class="bloom" style="width:130px;height:130px;left:0;bottom:6%;background:radial-gradient(circle,#fff,#e9ecf4);opacity:.85"></span>
+                  <span class="bloom" style="width:130px;height:130px;left:0;bottom:6%;background:radial-gradient(circle,#fff,#e9ecf4);opacity:.85"></span>
       <span class="bloom" style="width:90px;height:90px;left:9%;bottom:20%;background:radial-gradient(circle at 40% 40%,#c9d5f2,#8ea4d8);opacity:.5"></span>
       <div class="frame">
         <div class="frame-in">
           <div class="title" id="menuTitle">Mocktails</div>
+          <div class="orn" aria-hidden="true"><i></i><svg><use href="#star"/></svg><i></i></div>
           <div class="menu-list">
             <div class="menu-panel" role="tabpanel" id="p-mock" aria-labelledby="t-mock">
               <div class="item"><b>Moonlight</b><span>mango lemonade</span></div>
@@ -553,6 +554,7 @@ fieldset{border:0;min-width:0}
               <div class="item"><b>Bottled latte</b><span>handcrafted, in the navy label</span></div>
             </div>
           </div>
+          <p class="soon">more signatures to come</p>
           <div class="frame-foot"><svg viewBox="0 0 100 100"><use href="#cres" width="100" height="100"/></svg>chaandchai</div>
         </div>
       </div>
@@ -586,8 +588,9 @@ fieldset{border:0;min-width:0}
         </g>
         <!-- runner -->
         <g clip-path="url(#runnerClip)">
-          <rect x="250" y="250" width="140" height="176" fill="url(#clothG)"/>
-          <path d="M250 426l10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6V410H250z" fill="url(#clothG)"/>
+          <rect x="250" y="250" width="140" height="150" fill="url(#clothG)"/>
+          <path d="M250 398h140v4l-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5z" fill="#121f45"/>
+          <path d="M258 396h124" stroke="#cfa968" stroke-width="1.2" opacity=".7"/>
           <use href="#cres" x="306" y="286" width="22" height="22" color="#fcf7ea"/>
           <use href="#star" x="322" y="286" width="9" height="9" color="#fcf7ea"/>
           <text x="320" y="346" text-anchor="middle" font-family="Alegreya Sans" font-weight="500" font-size="38" fill="#fcf7ea">Chaand</text>
@@ -617,7 +620,7 @@ fieldset{border:0;min-width:0}
         </g>
         <!-- florals -->
         <g class="c-flo">
-          <circle cx="508" cy="228" r="20" fill="#f7f6f2"/><circle cx="532" cy="238" r="16" fill="#eef0f6"/><circle cx="486" cy="242" r="14" fill="#fbfaf6"/>
+          <circle cx="508" cy="228" r="20" fill="#f7f6f2"/><circle cx="532" cy="238" r="16" fill="#eef0f6"/><circle cx="486" cy="242" r="14" fill="#fbfaf6"/><g fill="none" stroke="#cfd4e2" stroke-width="1.2"><path d="M508 222a6 6 0 1 1-5 8M508 216a12 12 0 1 1-11 14"/><path d="M532 234a4 4 0 1 1-3 6M532 229a9 9 0 1 1-8 11"/><path d="M486 239a4 4 0 1 1-3 5M486 234a8 8 0 1 1-7 10"/></g>
           <circle cx="520" cy="202" r="13" fill="#9fb3e0"/><circle cx="538" cy="188" r="10" fill="#b8c7ec"/><circle cx="504" cy="186" r="9" fill="#8ea4d8"/><circle cx="548" cy="212" r="9" fill="#9fb3e0"/><circle cx="528" cy="170" r="7" fill="#c9d5f2"/>
           <circle cx="496" cy="214" r="6" fill="#1b2a57"/><circle cx="548" cy="232" r="5" fill="#1b2a57"/><circle cx="516" cy="246" r="5" fill="#1b2a57"/>
           <path d="M470 250q-6-20 6-34" stroke="#6f8a6a" stroke-width="2" fill="none"/>
@@ -741,7 +744,7 @@ fieldset{border:0;min-width:0}
     <p class="tag rv">chai · coffee · mocktails</p>
     <div class="foot-grid">
       <div><h4>Instagram</h4><a href="https://www.instagram.com/chaandchai/" target="_blank" rel="noopener">@chaandchai</a></div>
-      <div><h4>What we pour</h4>Handcrafted mocktails, chai &amp; coffee</div>
+      <div><h4>On the menu</h4>Handcrafted mocktails, chai &amp; coffee</div>
       <div><h4>Where</h4>Orlando based · Central Florida events</div>
     </div>
     <p class="concept">Design concept by SteepSites. Not the official website.</p>
@@ -773,7 +776,7 @@ fieldset{border:0;min-width:0}
     el('stop',{offset:'.5','stop-color':'rgba(252,247,234,.55)'},gg);el('stop',{offset:'1','stop-color':'rgba(252,247,234,0)'},gg);
     var cp=el('clipPath',{id:id+'C'},d);var cpath=el('path',{},cp);
     var glow=el('circle',{cx:200,cy:200,r:196,fill:'url(#'+id+'G)'},svg);
-    el('circle',{cx:200,cy:200,r:130,fill:'rgba(169,187,230,.07)',stroke:'rgba(232,207,151,.28)','stroke-width':1},svg);
+    el('circle',{cx:200,cy:200,r:130,fill:'#101d42',stroke:'rgba(232,207,151,.32)','stroke-width':1},svg);
     var g=el('g',{'clip-path':'url(#'+id+'C)'},svg);
     el('circle',{cx:200,cy:200,r:130,fill:'url(#'+id+'L)'},g);
     [[160,160,26,.09],[236,142,16,.08],[226,226,30,.07],[170,246,14,.09],[262,196,10,.1],[196,188,9,.08],[148,206,11,.07],[252,262,12,.06],[208,120,8,.07]].forEach(function(c){
@@ -877,7 +880,7 @@ fieldset{border:0;min-width:0}
     gsap.from(e,{opacity:0,y:26,duration:.45,ease:'power2.out',scrollTrigger:{trigger:e,start:'top 110%',once:true}});
   });
   /* statement words light up */
-  gsap.to('#statement .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#statement',start:'top 88%',end:'bottom 55%',scrub:.2}});
+  gsap.to('#statement .w',{opacity:1,duration:.35,stagger:.012,ease:'power1.out',scrollTrigger:{trigger:'#statement',start:'top 110%',once:true}});
 
   /* cart scene */
   var cartTl=gsap.timeline({scrollTrigger:{trigger:'#cartSvg',start:'top 95%',once:true}});
@@ -888,7 +891,6 @@ fieldset{border:0;min-width:0}
     .from('.c-flo circle',{scale:0,transformOrigin:'50% 50%',transformBox:'fill-box',duration:.4,stagger:{each:.02,from:'random'},ease:'back.out(1.8)'},.3)
     .from('.c-moon',{y:20,opacity:0,duration:.6},.1);
   gsap.to('.c-stars circle',{opacity:.3,duration:1.6,stagger:{each:.3,repeat:-1,yoyo:true}});
-  gsap.to('.c-wheels path',{rotation:360,transformOrigin:'50% 50%',transformBox:'fill-box',duration:16,repeat:-1,ease:'none'});
 
   /* gallery drift */
   gsap.utils.toArray('.arch').forEach(function(a,i){gsap.fromTo(a,{y:i%2?30:0},{y:i%2?-20:-10,ease:'none',scrollTrigger:{trigger:'#moments',start:'top bottom',end:'bottom top',scrub:.2}})});
@@ -911,7 +913,7 @@ fieldset{border:0;min-width:0}
         var i=p<.34?0:p<.67?1:2;
         bars.forEach(function(b,j){var v=Math.max(0,Math.min(1,(p-j/3)*3));b.style.transform='scaleX('+v+')'});
         if(i!==last){last=i;
-          texts.forEach(function(t,j){gsap.to(t,{opacity:j===i?1:0,y:j===i?0:(j<i?-24:24),duration:.4,ease:'power2.out',overwrite:true,onStart:function(){if(j===i)t.style.visibility='visible'},onComplete:function(){if(j!==i)t.style.visibility='hidden'}})});
+          texts.forEach(function(t,j){gsap.to(t,{opacity:j===i?1:0,y:j===i?0:(j<i?-24:24),duration:j===i?.4:.18,delay:j===i?.12:0,ease:'power2.out',overwrite:true,onStart:function(){if(j===i)t.style.visibility='visible'},onComplete:function(){if(j!==i)t.style.visibility='hidden'}})});
           arts.forEach(function(a,j){gsap.to(a,{opacity:j===i?1:0,scale:j===i?1:.92,duration:.45,ease:'power2.out',overwrite:true})});
           document.getElementById('pourGlow').style.background='radial-gradient(44% 52% at 50% 52%,'+glowCols[i]+',transparent 70%)';
         }
