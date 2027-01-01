@@ -341,7 +341,7 @@ footer .concept{grid-column:1/-1;border-top:1px solid rgba(220,218,184,.14);padd
     <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
     <symbol id="scoop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-22 12 12)"><path d="M3.5 11h10a5 5 0 0 1-10 0z"/><path d="M13.2 10.7 20.5 6"/></g><g fill="currentColor"><circle cx="5.2" cy="19.2" r="1"/><circle cx="8" cy="21.4" r=".9"/><circle cx="3.6" cy="22.2" r=".8"/></g></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="mapPin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
@@ -373,7 +373,7 @@ footer .concept{grid-column:1/-1;border-top:1px solid rgba(220,218,184,.14);padd
           <a class="btn btn-line" href="#sets">See the sets</a>
         </div>
         <div class="facts h-in">
-          <span><svg><use href="#pin"/></svg>Renton, WA · Seattle Area</span>
+          <span><svg><use href="#mapPin"/></svg>Renton, WA · Seattle Area</span>
           <span>Local pickup, no shipping</span>
           <span>Est. 2025</span>
           <span class="halal" lang="ar">حلال</span>
@@ -842,7 +842,6 @@ footer .concept{grid-column:1/-1;border-top:1px solid rgba(220,218,184,.14);padd
     .from('#boxed g',{y:-40,rotation:-8,duration:.6,ease:'power2.out'},'<')
     .to('#cookie,#floodG,#outline,#detail',{y:-8,duration:.6},'<');
 
-  if(/dbg/.test(location.search)){var db=document.createElement('div');db.style.cssText='position:fixed;left:8px;bottom:8px;z-index:999;background:#000;color:#0f0;font:12px monospace;padding:6px;white-space:pre';document.body.appendChild(db);setInterval(function(){var t=tl.scrollTrigger;db.textContent='y '+Math.round(scrollY)+' start '+Math.round(t.start)+' end '+Math.round(t.end)+' p '+t.progress.toFixed(2)+' ih '+innerHeight+' H '+document.documentElement.scrollHeight;},300);}
   /* cards & frames subtle float on scroll */
   gsap.utils.toArray('.plate').forEach(function(p){gsap.fromTo(p.querySelectorAll('.ck'),{y:24},{y:-10,stagger:.05,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:.2}});});
   gsap.fromTo('#spill .ck',{y:80},{y:0,stagger:.04,ease:'power2.out',scrollTrigger:{trigger:'.final',start:'top 80%',end:'bottom bottom',scrub:.2}});
