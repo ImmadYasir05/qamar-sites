@@ -679,7 +679,7 @@ footer .brand small{color:var(--blush)}
   if(CAP){
     root.classList.add('cap'); if(Q.has('nonav')) root.classList.add('nonav');
     var go=function(){
-      var y=+Q.get('y')||0; window.scrollTo(0,y);
+      var y=+Q.get('y')||0; if(Q.get('to')){var el=document.getElementById(Q.get('to')); if(el) y=Math.round(el.getBoundingClientRect().top+scrollY+(+Q.get('off')||0));} window.scrollTo(0,y);
       if(Q.has('h')){var l=document.getElementById('hlabel');l.style.display='block';l.textContent='H='+document.documentElement.scrollHeight+' vw='+innerWidth+' vh='+innerHeight+' y='+scrollY;}
       document.body.setAttribute('data-ready','1');
     };
