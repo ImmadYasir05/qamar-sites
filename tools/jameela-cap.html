@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>cap</title>
+<style>html,body{margin:0;background:#111;overflow:hidden}iframe{position:absolute;top:20px;border:0;background:#fff}</style></head><body>
+<script>
+var Q=new URLSearchParams(location.search),ys=(Q.get('ys')||'0').split(','),w=+Q.get('w')||390,h=+Q.get('h')||844,ex=Q.get('ex')||'';
+ys.forEach(function(y,i){var f=document.createElement('iframe');f.width=w;f.height=h;f.style.left=(20+i*(w+40))+'px';f.src='/jameela-cafe/?cap=1&nonav=1&y='+y+(ex?'&'+ex.replace(/;/g,'&'):'');if(y==='nav'){f.src='/jameela-cafe/?cap=1&y=0'+(ex?'&'+ex.replace(/;/g,'&'):'')}document.body.appendChild(f)});
+</script></body></html>
