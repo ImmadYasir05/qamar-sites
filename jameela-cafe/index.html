@@ -153,13 +153,13 @@ h2 em,h1 em{font-style:italic}
 .cake .cr2{top:60%;height:12%;background:linear-gradient(#FBF3E6,#EEDFC4)}
 .cake .sp2{top:72%;height:28%;background:linear-gradient(#E8C37F,#D8AE68)}
 .cake .drip{top:20%;height:6%;background:repeating-radial-gradient(circle at 20px -6px, #9C6536 0 12px, transparent 13px 40px);opacity:.9}
-.box{position:absolute;left:10%;right:10%;bottom:8%;height:22%;background:linear-gradient(#7E8653,#6A7145);border-radius:4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2)}
+.box{position:absolute;left:10%;right:10%;bottom:8%;height:20%;box-shadow:0 -6px 14px -8px rgba(0,0,0,.35);background:linear-gradient(#7E8653,#6A7145);border-radius:4px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2)}
 .box::before{content:"";position:absolute;inset:8px;border:1px solid rgba(243,236,221,.5);border-radius:2px}
 /* iced cup */
 .f-cup{background:radial-gradient(120% 70% at 50% 0%, #F3E4E0, #E2C3BD)}
 .cup{position:absolute;left:27%;right:27%;top:16%;bottom:10%;clip-path:polygon(0 6%,100% 6%,88% 100%,12% 100%);background:linear-gradient(180deg, #F7EEE6 0 16%, #E9D6C2 16% 30%, #C59A6E 30% 52%, #E8D4BF 52% 64%, #B98656 64% 100%)}
 .cup::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(255,255,255,.55), transparent 18%, transparent 78%, rgba(255,255,255,.35));}
-.lid{position:absolute;left:23%;right:23%;top:11%;height:7%;border-radius:50% 50% 8px 8px/100% 100% 8px 8px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.55));box-shadow:0 4px 10px -4px rgba(0,0,0,.2)}
+.lid{position:absolute;left:24%;right:24%;top:15.5%;z-index:1;height:7%;border-radius:50% 50% 8px 8px/100% 100% 8px 8px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.55));box-shadow:0 4px 10px -4px rgba(0,0,0,.2)}
 .label{position:absolute;left:33%;right:33%;top:50%;height:16%;border-radius:10px;background:var(--cup);display:grid;place-items:center;color:#FCEFEF;font-family:var(--serif);font-style:italic;font-size:clamp(14px,1.5vw,20px);line-height:.92;text-align:center;box-shadow:0 0 0 2px rgba(255,255,255,.6) inset}
 /* chai */
 .f-chai{background:radial-gradient(120% 70% at 50% 0%, #E9EAD6, #C9CCA6)}
@@ -486,7 +486,7 @@ footer .brand small{color:var(--blush)}
         <figcaption><i>$8</i><b>Biscoff Whipped Coffee</b><span>Cookie-butter cold foam, Biscoff crumble.</span></figcaption>
       </figure>
       <figure class="rv">
-        <div class="frame f-cake"><div class="box"></div><div class="cake"><i class="sp2"></i><i class="cr2"></i><i class="sp1"></i><i class="cr1"></i><i class="crumb"></i><i class="drip"></i></div><span class="ph">Photo to come</span></div>
+        <div class="frame f-cake"><div class="cake"><i class="sp2"></i><i class="cr2"></i><i class="sp1"></i><i class="cr1"></i><i class="crumb"></i></div><div class="box"></div><span class="ph">Photo to come</span></div>
         <figcaption><i>$14</i><b>The Lotus</b><span>Vanilla sponge, cookie-butter milk, Biscoff and cream.</span></figcaption>
       </figure>
       <figure class="rv">
