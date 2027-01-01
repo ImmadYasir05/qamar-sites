@@ -447,7 +447,7 @@ footer .concept{grid-column:1/-1;border-top:1px solid rgba(220,218,184,.14);padd
               <use href="#plq" fill="#dcdab8"/>
               <use href="#plq" fill="url(#gloss)" opacity=".8"/>
             </g>
-            <use href="#plq" id="outline" fill="none" stroke="#9fa677" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M130 80H470Q470 130 525 130V300Q470 300 470 350H130Q130 300 75 300V130Q130 130 130 80Z" id="outline" fill="none" stroke="#9fa677" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
             <g id="detail">
               <use href="#plq" fill="none" stroke="#3e4128" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 15" transform="translate(300 215) scale(.88) translate(-300 -215)" id="dots"/>
               <g clip-path="url(#textClip)"><text x="300" y="232" text-anchor="middle" font-family="Leckerli One" font-size="92" fill="#3e4128">remember</text></g>
@@ -786,7 +786,7 @@ footer .concept{grid-column:1/-1;border-top:1px solid rgba(220,218,184,.14);padd
   if(!window.gsap){showAll();return;}
   root.classList.add('ready');
   gsap.registerPlugin(ScrollTrigger);
-  var outline=document.getElementById('outline'),L=outline.getTotalLength?outline.getTotalLength():1500;
+  var outline=document.getElementById('outline'),L=outline.getTotalLength();
 
   if(reduce){
     showAll();
