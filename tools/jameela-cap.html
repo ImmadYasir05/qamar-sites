@@ -1,6 +1,11 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>cap</title>
-<style>html,body{margin:0;background:#111;overflow:hidden}iframe{position:absolute;top:20px;border:0;background:#fff}</style></head><body>
+<style>html,body{margin:0;background:#15140f;overflow:hidden;font:12px monospace;color:#888}iframe{position:absolute;top:0;border:0;background:#fff;visibility:hidden}iframe.on{visibility:visible}#lb{position:fixed;right:8px;bottom:6px}</style></head><body>
+<div id="lb" aria-live="polite">b0</div>
 <script>
-var Q=new URLSearchParams(location.search),ys=(Q.get('ys')||'0').split(','),w=+Q.get('w')||390,h=+Q.get('h')||844,ex=Q.get('ex')||'';
-ys.forEach(function(y,i){var f=document.createElement('iframe');f.width=w;f.height=h;f.style.left=(20+i*(w+40))+'px';f.src='/jameela-cafe/?cap=1&nonav=1&y='+y+(ex?'&'+ex.replace(/;/g,'&'):'');if(y==='nav'){f.src='/jameela-cafe/?cap=1&y=0'+(ex?'&'+ex.replace(/;/g,'&'):'')}document.body.appendChild(f)});
+var Q=new URLSearchParams(location.search),w=+Q.get('w')||390,h=+Q.get('h')||844,per=+Q.get('per')||1,gap=+Q.get('gap')||40,left=+Q.get('left')||0,top=+Q.get('top')||0;
+var frames=(Q.get('frames')||'y=0').split('|'),ifs=[],b=0,nb=Math.ceil(frames.length/per);
+frames.forEach(function(q,i){var f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.width=w;f.height=h;f.style.left=(left+(i%per)*(w+gap))+'px';f.style.top=top+'px';f.src='/jameela-cafe/?cap=1&'+q;document.body.appendChild(f);ifs.push(f)});
+function show(){ifs.forEach(function(f,i){f.classList.toggle('on',Math.floor(i/per)===b)});document.getElementById('lb').textContent='b'+b+'/'+nb;}
+show();
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'){b=Math.min(nb-1,b+1);show()}if(e.key==='ArrowLeft'){b=Math.max(0,b-1);show()}});
 </script></body></html>
