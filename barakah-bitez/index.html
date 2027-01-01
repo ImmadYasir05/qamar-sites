@@ -146,7 +146,7 @@ section{position:relative}
 .steps b{font-family:var(--serif);font-size:26px;font-weight:400;display:flex;align-items:baseline;gap:12px;font-variation-settings:'SOFT' 100}
 .steps b small{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--rosed)}
 .steps p{font-size:15px;line-height:1.5;color:var(--mute);max-width:380px}
-.stage{position:relative;border-radius:36px;background:radial-gradient(circle at 50% 45%,#FCEDEF,#F6DADE 70%);padding:10px;box-shadow:inset 0 0 0 1px rgba(42,22,19,.05)}
+.stage{position:relative;overflow:hidden;border-radius:36px;background:radial-gradient(circle at 50% 45%,#FCEDEF,#F6DADE 70%);padding:10px;box-shadow:inset 0 0 0 1px rgba(42,22,19,.05)}
 .sig-svg{width:100%;height:auto;max-height:calc(100svh - 150px);overflow:visible}
 .sig-pin{padding-top:60px}
 .stamp-ar{font-family:var(--ar);font-size:34px;fill:var(--ink);font-weight:700}
@@ -191,7 +191,7 @@ section{position:relative}
 .your strong{font-weight:600}
 .toy .cta{margin-top:22px}
 .toy-note{margin-top:14px;font-size:13.5px;color:var(--mute)}
-@media(max-width:920px){.toy .wrap{grid-template-columns:1fr;gap:36px}.toy-card{padding:12px;border-radius:26px}}
+@media(max-width:920px){.toy .wrap{grid-template-columns:1fr;gap:30px}.toy-card{padding:8px;border-radius:24px;position:sticky;top:86px;z-index:4;box-shadow:0 20px 40px -24px rgba(122,52,40,.45)}.toy-card .tag{top:12px;left:12px}}
 
 /* offer */
 .offer{background:var(--cream)}
@@ -209,7 +209,7 @@ section{position:relative}
 .card p{color:var(--mute);margin:0 8px 22px;font-size:16px}
 .card .cfoot{margin:auto 8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .card .n{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--rosed)}
-@media(max-width:920px){.cards{grid-template-columns:1fr}}
+@media(max-width:920px){.cards{grid-template-columns:1fr}.card .art{aspect-ratio:16/10}.card .art svg{width:70%}}
 
 /* gallery */
 .gal{background:var(--paper);overflow:hidden;border-top:1px solid var(--line)}
@@ -770,7 +770,7 @@ $$('.rv').forEach(function(el){gsap.from(el,{y:24,opacity:0,duration:.45,ease:'p
 /* statement words light up */
 var stx=$('#stmtText');
 (function split(node){$$('*',stx).length;var html='';stx.childNodes.forEach(function(n){if(n.nodeType===3){html+=n.textContent.split(/(\s+)/).map(function(w){return /^\s+$/.test(w)||!w?w:'<span class="w">'+w+'</span>'}).join('')}else{html+='<em>'+n.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ')+'</em>'}});stx.innerHTML=html})();
-gsap.to('#stmtText .w',{opacity:1,ease:'none',stagger:.05,scrollTrigger:{trigger:'#stmtText',start:'top 100%',end:'top 45%',scrub:.2}});
+gsap.to('#stmtText .w',{opacity:1,ease:'none',stagger:.05,scrollTrigger:{trigger:'#stmtText',start:'top 100%',end:'top 62%',scrub:.2}});
 
 /* signature pinned scene */
 var drops=$$('.drop',sig),bx=$('.bx',sig),gr=$('.gr',sig),steam=$('.steam',sig);
@@ -778,10 +778,10 @@ var sb=$$('.sb',sig),ss=$$('.ss',sig),ssu=$$('.ssu',sig),sdz=$$('.sdz path',sig)
 sdz.forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
 gsap.set(spcs,{scale:0,transformOrigin:'50% 50%'});
 gsap.set(bx,{opacity:0,y:'+=40'});gsap.set(sb,{y:'-=360',opacity:0});gsap.set(ss,{y:'-=300',opacity:0});gsap.set(ssu,{opacity:0});gsap.set(stamp,{scale:0,rotation:-30,transformOrigin:'50% 50%'});
-gsap.set(drops,{y:'-=140',opacity:0});
+gsap.set(drops,{y:'-=140',opacity:.9});
 var stl=gsap.timeline({defaults:{ease:'none'}});
 /* 0 to 1: pour */
-stl.to(drops,{y:'+=140',opacity:1,duration:.5,stagger:.04,ease:'power2.in'},0)
+stl.to(drops,{y:'+=140',opacity:1,duration:.45,stagger:.03,ease:'power2.in'},0)
    .to(drops,{opacity:0,duration:.1,stagger:.04},.45)
    .to(spcs,{scale:1,duration:.5,stagger:.04,ease:'back.out(1.6)'},.45)
 /* 1 to 2: flip */
