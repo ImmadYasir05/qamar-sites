@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Chaand · Mocktails, Chai &amp; Coffee Cart · Orlando | Design Concept</title>
+<meta name="description" content="A design concept for Chaand, a Central Florida specialty beverage cart pouring handcrafted mocktails, chai and coffee. Orlando based, Muslim owned.">
+<meta name="theme-color" content="#0a1430">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%232b4a8b'/%3E%3Cpath d='M58 25a27 27 0 1 0 17 44 22 22 0 1 1-17-44z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Hanken+Grotesk:wght@300;400;500;600&family=Alegreya+Sans:wght@500;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1430;--night:#0f1c3f;--navy:#15264f;--royal:#2b4a8b;--peri:#a9bbe6;
+  --gold:#cfa968;--gold2:#e8cf97;--goldd:#a9843f;
+  --cream:#f5efe3;--paper:#fbf8f2;--moon:#fcf7ea;
+  --mango:#f0a63a;--pom:#c8394f;--chai:#b7784a;--latte:#cda27a;
+  --text:#18244a;--mute:#5b6483;--lmute:rgba(245,239,227,.68);
+  --serif:'Prata',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--mark:'Alegreya Sans',sans-serif;--hand:'Caveat',cursive;
+  --r:22px;--wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--sans);color:var(--text);background:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--goldd);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.dark .eyebrow{color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,62px)}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
+.light h2 em{color:var(--royal)}
+.lede{font-size:clamp(17px,1.5vw,19.5px);color:var(--mute);max-width:560px}
+.dark .lede{color:var(--lmute)}
+.hand{font-family:var(--hand);color:var(--gold);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .3s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 10px 30px -12px rgba(207,169,104,.7)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 38px -14px rgba(207,169,104,.9)}
+.btn-line{border:1px solid rgba(232,207,151,.45);color:var(--cream)}
+.btn-line:hover{background:rgba(232,207,151,.1)}
+.btn-navy{background:var(--navy);color:var(--cream)}
+.btn-navy:hover{transform:translateY(-2px);background:var(--royal)}
+section{position:relative}
+.dark{background:var(--ink);color:var(--cream)}
+.light{background:var(--cream);color:var(--text)}
+.pad{padding:clamp(90px,12vw,160px) 0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+.nav-in{pointer-events:auto;max-width:1180px;margin:0 auto;padding:0 10px 0 16px;height:62px;display:flex;align-items:center;justify-content:space-between;border-radius:999px;transition:background .4s,box-shadow .4s,backdrop-filter .4s;margin-inline:14px}
+@media (min-width:1210px){.nav-in{margin-inline:auto}}
+.nav.scrolled .nav-in{background:rgba(10,20,48,.74);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 rgba(232,207,151,.14) inset,0 20px 40px -24px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream)}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:var(--mark);font-weight:500;font-size:25px;letter-spacing:.01em;line-height:1}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:14.5px;font-weight:500;padding:9px 15px;border-radius:999px;opacity:.82;transition:opacity .2s,background .2s}
+.nav-links a:hover{opacity:1;background:rgba(232,207,151,.1)}
+.nav-links .btn{height:44px;padding:0 20px;opacity:1;margin-left:8px;font-size:14.5px}
+.nav-links .btn:hover{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.menu-btn{display:none;width:46px;height:46px;border-radius:50%;background:rgba(232,207,151,.12);align-items:center;justify-content:center;color:var(--cream)}
+.menu-btn span{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .3s}
+.menu-btn span::after{content:"";position:absolute;left:0;top:6px;width:18px;height:1.5px;background:currentColor;transition:transform .3s,top .3s}
+.menu-btn span::before{content:"";position:absolute;left:0;top:-6px;width:18px;height:1.5px;background:currentColor;transition:transform .3s,top .3s}
+.menu-btn[aria-expanded=true] span{background:transparent}
+.menu-btn[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:45;background:rgba(10,20,48,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:0 32px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.sheet.open{opacity:1;visibility:visible}
+.sheet a{font-family:var(--serif);font-size:40px;color:var(--cream);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(232,207,151,.14)}
+.sheet .btn{margin-top:30px;font-family:var(--sans);font-size:16px;align-self:flex-start;border:0}
+.sheet .hand{font-size:24px;margin-top:26px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 78% 30%,#1c3370 0%,var(--night) 42%,var(--ink) 78%);color:var(--cream);padding:120px 0 90px}
+@supports(min-height:100svh){.hero{min-height:100svh}}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero-horizon{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(10,20,48,0),rgba(10,20,48,.85));pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(44px,6.3vw,92px);margin:22px 0 26px;max-width:11.5ch}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l>span{display:block}
+.hero .lede{margin-bottom:36px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.tonight{margin-top:42px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--lmute)}
+.tonight svg{width:34px;height:34px;flex:none}
+.tonight b{color:var(--cream);font-weight:500}
+.moon-stage{position:relative;aspect-ratio:1;width:min(520px,100%);justify-self:end}
+.moon-stage .ring{position:absolute;inset:0;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.moon-stage .ring text{font-family:var(--hand);font-size:21px;fill:var(--gold);letter-spacing:.06em}
+.moon-svg{position:absolute;inset:11%}
+.hero-star{position:absolute;right:9%;top:13%;width:42px;height:42px;filter:drop-shadow(0 0 12px rgba(252,247,234,.8));animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.82) rotate(12deg);opacity:.8}}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--lmute)}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);border-top:1px solid rgba(232,207,151,.14);border-bottom:1px solid rgba(232,207,151,.14);overflow:hidden;padding:20px 0}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq-track span{display:flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);color:var(--cream);white-space:nowrap}
+.mq-track svg{width:20px;height:20px;color:var(--gold)}
+.mq-track .hand{font-size:1.15em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- meaning ---------- */
+.meaning .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.meaning-word{position:sticky;top:120px}
+.meaning-word .big{font-family:var(--mark);font-weight:500;font-size:clamp(84px,12vw,168px);line-height:.9;color:var(--navy);letter-spacing:-.01em}
+.meaning-word .pron{font-size:15px;color:var(--mute);margin-top:18px;display:flex;gap:14px;align-items:center}
+.meaning-word .pron i{font-style:italic;font-family:var(--serif)}
+.meaning-word .hand{font-size:30px;display:block;margin-top:8px;color:var(--goldd)}
+.meaning-text p.statement{font-family:var(--serif);font-size:clamp(25px,2.6vw,36px);line-height:1.3;color:var(--text)}
+.meaning-text p.statement .w{opacity:.18;transition:opacity .2s}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:54px}
+.fact{background:var(--paper);border:1px solid rgba(21,38,79,.08);border-radius:18px;padding:22px 20px}
+.fact svg{width:26px;height:26px;color:var(--royal);margin-bottom:16px}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2}
+.fact span{font-size:14px;color:var(--mute)}
+.story-card{margin-top:14px;border-radius:18px;padding:22px 24px;border:1px dashed rgba(169,132,63,.55);display:flex;gap:16px;align-items:center;color:var(--mute);font-size:15px;background:linear-gradient(90deg,rgba(207,169,104,.08),transparent)}
+.story-card svg{width:40px;height:40px;flex:none}
+.story-card b{color:var(--text);font-weight:600}
+
+/* ---------- pours (signature) ---------- */
+.pours{background:var(--ink);color:var(--cream);overflow:hidden}
+.pours-head{text-align:center;padding-top:clamp(90px,11vw,150px)}
+.pours-head .lede{margin:18px auto 0}
+.pour-pin{position:relative;height:100vh;height:100svh;min-height:640px}
+.pour-glow{position:absolute;inset:0;background:radial-gradient(44% 52% at 50% 52%,rgba(183,120,74,.42),transparent 70%);transition:none}
+.pour-grid{position:relative;z-index:2;height:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;align-items:center;gap:40px}
+.pour-texts{position:relative;min-height:320px}
+.pour-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.pour-text .num{font-family:var(--hand);font-size:28px;color:var(--gold)}
+.pour-text h3{font-size:clamp(38px,4vw,58px);margin:6px 0 16px}
+.pour-text p{color:var(--lmute);max-width:390px}
+.pour-text .phase{margin-top:22px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;gap:10px;align-items:center}
+.pour-text .phase svg{width:18px;height:18px}
+.pour-moon{position:relative;aspect-ratio:1}
+.pour-moon svg{width:100%;height:100%}
+.pour-art{position:relative;height:340px}
+.pour-art svg.art{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%}
+.art{fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.art .f-chai{fill:var(--chai);stroke:none}
+.art .f-latte{fill:var(--latte);stroke:none;opacity:.9}
+.art .f-navy{fill:var(--royal);stroke:none}
+.art .f-cream{fill:var(--moon);stroke:none}
+.art .t{fill:var(--moon);stroke:none;font-family:var(--mark);font-weight:500}
+.art .drip{stroke:var(--chai);stroke-width:3;stroke-dasharray:6 10;animation:drip 1s linear infinite}
+@keyframes drip{to{stroke-dashoffset:-16}}
+.art .steam{stroke:rgba(252,247,234,.55);stroke-width:1.4;animation:steam 3s ease-in-out infinite}
+.art .steam:nth-of-type(2){animation-delay:.6s}.art .steam:nth-of-type(3){animation-delay:1.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.pour-dots{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+.pour-dots i{width:34px;height:3px;border-radius:2px;background:rgba(232,207,151,.22);overflow:hidden;position:relative}
+.pour-dots i b{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.mini-moon{display:none}
+
+/* ---------- menu ---------- */
+.menu .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
+.tabs{display:inline-flex;gap:4px;padding:5px;background:var(--paper);border-radius:999px;border:1px solid rgba(21,38,79,.08);margin-top:34px}
+.tabs button{padding:11px 22px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--mute);transition:background .3s,color .3s}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--cream)}
+.menu-note{margin-top:26px;font-size:14.5px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.menu-note svg{width:18px;height:18px;color:var(--goldd);flex:none}
+.frame-wrap{position:relative;display:flex;justify-content:center;padding:20px 0}
+.bloom{position:absolute;border-radius:50%;filter:blur(2px)}
+.frame{position:relative;width:min(430px,100%);aspect-ratio:.78;border-radius:215px 215px 18px 18px;padding:14px;background:linear-gradient(145deg,#f1d9a0,#b98f45 30%,#e9cc8d 55%,#a57e38 80%,#e5c88a);box-shadow:0 40px 80px -40px rgba(21,38,79,.5),0 2px 0 rgba(255,255,255,.5) inset}
+.frame-in{position:relative;height:100%;border-radius:203px 203px 10px 10px;background:linear-gradient(180deg,#fffdf8,#f7f1e4);box-shadow:0 0 0 1px rgba(165,126,56,.4) inset,0 0 0 7px #fffdf8 inset,0 0 0 8px rgba(165,126,56,.25) inset;display:flex;flex-direction:column;align-items:center;padding:74px 40px 34px;text-align:center;overflow:hidden}
+.frame-in .title{font-family:var(--hand);font-size:56px;line-height:1;color:var(--navy);font-weight:500}
+.menu-list{margin-top:26px;width:100%;position:relative;flex:1}
+.menu-panel{position:absolute;inset:0;display:flex;flex-direction:column;gap:22px}
+.menu-panel[hidden]{display:none}
+.item b{display:block;font-family:var(--serif);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:17px;color:var(--navy)}
+.item span{font-family:var(--serif);font-size:14.5px;color:var(--mute);font-style:italic}
+.frame-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--royal);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase}
+.frame-foot svg{width:22px;height:22px}
+
+/* ---------- cart ---------- */
+.cart .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.cart-art{position:relative;border-radius:28px;background:radial-gradient(90% 80% at 50% 20%,#1d3672,var(--night) 70%);overflow:hidden;box-shadow:0 0 0 1px rgba(232,207,151,.14) inset}
+.cart-art svg{width:100%;height:auto}
+.expect{list-style:none;margin-top:34px;display:grid;gap:2px}
+.expect li{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(232,207,151,.14)}
+.expect li svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:3px}
+.expect b{display:block;font-weight:500;color:var(--cream);font-size:17.5px}
+.expect span{color:var(--lmute);font-size:15px}
+.occasions{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.occasions span{padding:9px 16px;border-radius:999px;border:1px solid rgba(232,207,151,.3);font-size:14px;color:var(--gold2)}
+
+/* ---------- gallery ---------- */
+.gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.arches{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:end}
+.arch{position:relative;border-radius:999px 999px 20px 20px;overflow:hidden;aspect-ratio:.62;background:linear-gradient(170deg,var(--navy),var(--ink));color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px;isolation:isolate}
+.arch:nth-child(2),.arch:nth-child(4){aspect-ratio:.54}
+.arch:nth-child(3){aspect-ratio:.5}
+.arch::before{content:"";position:absolute;inset:8px;border-radius:999px 999px 14px 14px;border:1px solid rgba(232,207,151,.35);z-index:-1}
+.arch .sheen{position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 40%,rgba(252,247,234,.14) 50%,transparent 60%);transform:translateX(-60%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.arch:hover .sheen{transform:translateX(60%)}
+.arch svg.ic{width:46px;height:46px;margin:0 auto auto;color:var(--gold);opacity:.9;margin-top:34%}
+.arch b{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.2}
+.arch span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.arch.warm{background:linear-gradient(170deg,#c98a3f,#8c3a2e)}
+.arch.warm::before{border-color:rgba(252,247,234,.45)}
+.arch.warm span{color:var(--moon)}
+.arch.blue{background:linear-gradient(170deg,#3b5a9e,var(--navy))}
+
+/* ---------- steps + words ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px;counter-reset:s}
+.step{position:relative;border-radius:var(--r);padding:34px 30px 32px;background:linear-gradient(180deg,rgba(43,74,139,.32),rgba(21,38,79,.18));box-shadow:0 0 0 1px rgba(232,207,151,.14) inset;overflow:hidden}
+.step .ph{width:64px;height:64px;margin-bottom:40px}
+.step h3{font-size:27px;margin-bottom:10px}
+.step p{color:var(--lmute);font-size:15.5px}
+.step .n{position:absolute;right:24px;top:22px;font-family:var(--hand);font-size:26px;color:var(--gold)}
+.words{margin-top:80px;border-radius:28px;padding:clamp(34px,5vw,60px);background:linear-gradient(120deg,rgba(207,169,104,.14),rgba(43,74,139,.12));box-shadow:0 0 0 1px rgba(232,207,151,.18) inset;display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center}
+.words .q{font-family:var(--serif);font-size:110px;line-height:.6;color:var(--gold);height:50px}
+.words p{font-family:var(--serif);font-size:clamp(22px,2.4vw,31px);line-height:1.3}
+.words small{display:block;margin-top:12px;font-family:var(--sans);font-size:14px;color:var(--lmute);letter-spacing:.02em}
+.crescents{display:flex;gap:6px;color:var(--gold)}
+.crescents svg{width:22px;height:22px}
+
+/* ---------- faq ---------- */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.qa{border-top:1px solid rgba(21,38,79,.14)}
+.qa details{border-bottom:1px solid rgba(21,38,79,.14)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:var(--serif);font-size:clamp(20px,2vw,25px)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(21,38,79,.2);flex:none;position:relative;transition:transform .35s,background .3s}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--navy);transform:translate(-50%,-50%)}
+.qa summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s}
+.qa details[open] summary i{background:var(--navy)}
+.qa details[open] summary i::before{background:var(--cream)}
+.qa details[open] summary i::after{transform:translate(-50%,-50%) rotate(0);background:var(--cream)}
+.qa .a{padding:0 60px 26px 0;color:var(--mute)}
+
+/* ---------- inquire ---------- */
+.inquire{background:radial-gradient(80% 70% at 85% 0%,#1d3672,var(--ink) 60%);color:var(--cream);overflow:hidden}
+.inq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.contact-list{margin-top:40px;display:grid;gap:12px}
+.contact-list a,.contact-list div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(43,74,139,.2);box-shadow:0 0 0 1px rgba(232,207,151,.14) inset;text-decoration:none;font-size:15.5px}
+.contact-list svg{width:20px;height:20px;color:var(--gold);flex:none}
+.contact-list em{font-style:normal;color:var(--lmute);font-size:13.5px;margin-left:auto}
+form.inq{border-radius:28px;padding:clamp(26px,4vw,44px);background:rgba(252,247,234,.04);box-shadow:0 0 0 1px rgba(232,207,151,.18) inset;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label,.field legend{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:500}
+.field input,.field textarea,.field select{font:inherit;font-size:16px;color:var(--cream);background:rgba(10,20,48,.55);border:1px solid rgba(232,207,151,.22);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(245,239,227,.38)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(207,169,104,.15)}
+.field input[type=date]{color-scheme:dark}
+fieldset{border:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{cursor:pointer;text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--cream)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(232,207,151,.28);transition:background .25s,border-color .25s,color .25s}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.status{font-size:14.5px;color:var(--gold2);max-width:420px}
+.preview-note{grid-column:1/-1;font-size:13.5px;color:var(--lmute);display:flex;gap:10px;align-items:center}
+.preview-note svg{width:16px;height:16px;color:var(--gold);flex:none}
+
+/* ---------- footer ---------- */
+.foot{background:#070f26;color:var(--cream);padding:90px 0 40px;overflow:hidden;position:relative}
+.foot .bigmark{display:flex;align-items:flex-end;gap:clamp(10px,2vw,26px);line-height:.8}
+.foot .bigmark svg{width:clamp(70px,12vw,170px);height:auto;flex:none;margin-bottom:.06em}
+.foot .bigmark b{font-family:var(--mark);font-weight:500;font-size:clamp(90px,19vw,270px);letter-spacing:-.01em}
+.foot .tag{font-family:var(--hand);font-size:clamp(24px,2.6vw,34px);color:var(--gold);margin-top:18px}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px;padding-top:34px;border-top:1px solid rgba(232,207,151,.14);font-size:15px;color:var(--lmute)}
+.foot-grid h4{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+.foot-grid a{color:var(--cream);text-decoration:none}
+.foot-grid a:hover{color:var(--gold2)}
+.concept{margin-top:50px;font-size:13px;color:rgba(245,239,227,.45)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .pour-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:20px 30px}
+  .pour-moon{grid-column:1/-1;width:min(300px,70%);margin:0 auto;order:-1}
+  .arches{grid-template-columns:repeat(3,1fr)}
+  .arch:nth-child(n+4){display:none}
+}
+@media (max-width:880px){
+  body{font-size:16px}
+  .wrap{padding:0 22px}
+  .nav-links{display:none}.menu-btn{display:flex}
+  .nav-in{height:58px;padding:0 6px 0 14px}
+  .brand b{font-size:23px}.brand svg{width:34px;height:34px}
+  .hero{padding:104px 0 96px;align-items:flex-start}
+  .hero-grid{grid-template-columns:1fr;gap:6px}
+  .moon-stage{order:-1;width:min(300px,78vw);justify-self:center;margin-bottom:2px}
+  .hero h1{font-size:clamp(40px,11.2vw,60px);margin:16px 0 18px}
+  .hero .lede{margin-bottom:28px}
+  .tonight{margin-top:30px}
+  .scroll-cue{display:none}
+  .meaning .wrap,.menu .wrap,.cart .wrap,.faq .wrap,.inq-grid{grid-template-columns:1fr;gap:44px}
+  .meaning-word{position:static}
+  .facts{grid-template-columns:1fr;gap:10px;margin-top:38px}
+  .fact{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding:18px}
+  .fact svg{grid-row:span 2;margin:0}
+  .frame{width:min(360px,100%)}
+  .frame-in{padding:60px 26px 28px}
+  .frame-in .title{font-size:46px}
+  .steps{grid-template-columns:1fr;margin-top:40px}
+  .step .ph{margin-bottom:24px}
+  .words{grid-template-columns:1fr;gap:18px;text-align:left}
+  .words .q{height:40px}
+  form.inq{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:22px}
+  .cart-art{order:-1}
+}
+/* stacked pours: phones and reduced motion */
+.pours.stacked .pour-pin{height:auto;min-height:0;padding:40px 0 90px}
+.pours.stacked .pour-glow,.pours.stacked .pour-dots,.pours.stacked .pour-moon.main{display:none}
+.pours.stacked .pour-grid{display:block;height:auto}
+.pours.stacked .pour-texts{min-height:0;display:grid;gap:18px}
+.pours.stacked .pour-text{position:relative;inset:auto;opacity:1;visibility:visible;border-radius:24px;padding:28px 24px;background:linear-gradient(180deg,rgba(43,74,139,.3),rgba(21,38,79,.12));box-shadow:0 0 0 1px rgba(232,207,151,.14) inset}
+.pours.stacked .mini-moon{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.pours.stacked .mini-moon svg{width:74px;height:74px}
+.pours.stacked .mini-moon svg.art{width:auto;height:96px;margin-left:auto}
+.pours.stacked .pour-art{display:none}
+@media (max-width:560px){
+  .arches{grid-template-columns:1fr 1fr}
+  .arch:nth-child(3){display:none}
+  .arch:nth-child(4){display:flex}
+  .arch,.arch:nth-child(n){aspect-ratio:.62}
+  .hero-cta .btn{flex:1;justify-content:center;padding:0 18px}
+  .tabs button{padding:10px 16px}
+  .qa .a{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="-1 -1 2 2"><polygon points="0.000,-1.000 0.247,-0.340 0.951,-0.309 0.399,0.130 0.588,0.809 0.000,0.420 -0.588,0.809 -0.399,0.130 -0.951,-0.309 -0.247,-0.340" fill="currentColor"/></symbol>
+    <mask id="cresMask"><rect width="100" height="100" fill="#fff"/><circle cx="57" cy="44" r="21" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#2b4a8b"/>
+      <circle cx="45" cy="53" r="25" fill="#fff" mask="url(#cresMask)"/>
+      <use href="#star" x="53" y="30" width="16" height="16" color="#fff"/>
+    </symbol>
+    <symbol id="cres" viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Chaand home"><svg aria-hidden="true"><use href="#mark"/></svg><b>Chaand</b></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#pours">Pours</a><a href="#menu">Menu</a><a href="#cart">The cart</a><a href="#faq">FAQ</a>
+      <a class="btn btn-gold" href="#inquire">Check your date</a>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <a href="#pours">Pours</a><a href="#menu">Menu</a><a href="#cart">The cart</a><a href="#faq">FAQ</a>
+  <a class="btn btn-gold" href="#inquire">Check your date <svg><use href="#arrow"/></svg></a>
+  <p class="hand">chai · coffee · mocktails</p>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-horizon"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow h-in">Central Florida specialty beverage cart</span>
+      <h1><span class="l"><span>Chai, coffee</span></span><span class="l"><span>&amp; mocktails,</span></span><span class="l"><span><em>poured by moonlight.</em></span></span></h1>
+      <p class="lede h-in">Chaand is a mobile beverage cart from Orlando, Muslim owned, pouring handcrafted mocktails, chai and coffee at weddings and events.</p>
+      <div class="hero-cta h-in">
+        <a class="btn btn-gold" href="#inquire">Check your date <svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-line" href="#menu">See the menu</a>
+      </div>
+      <div class="tonight h-in" aria-live="polite">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="rgba(252,247,234,.08)" stroke="rgba(232,207,151,.4)"/><path id="tinyMoon" fill="#fcf7ea"/></svg>
+        <span><b id="phaseName">Tonight's moon</b><br><span id="phaseInfo">over Orlando</span></span>
+      </div>
+    </div>
+    <div class="moon-stage" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 500 500">
+        <defs><path id="ringPath" d="M250 250m-228 0a228 228 0 1 1 456 0a228 228 0 1 1 -456 0"/></defs>
+        <circle cx="250" cy="250" r="244" fill="none" stroke="rgba(232,207,151,.22)" stroke-dasharray="2 7"/>
+        <text><textPath href="#ringPath">chai · coffee · mocktails · orlando · chai · coffee · mocktails · central florida ·</textPath></text>
+      </svg>
+      <svg class="moon-svg" viewBox="0 0 400 400" id="heroMoon"></svg>
+      <svg class="hero-star"><use href="#star" color="#fcf7ea"/></svg>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Mocktails <svg><use href="#cres"/></svg> Chai <svg><use href="#cres"/></svg> Coffee <svg><use href="#cres"/></svg> <em class="hand">weddings &amp; events</em> <svg><use href="#cres"/></svg> Orlando <svg><use href="#cres"/></svg> Central Florida <svg><use href="#cres"/></svg></span>
+    <span>Mocktails <svg><use href="#cres"/></svg> Chai <svg><use href="#cres"/></svg> Coffee <svg><use href="#cres"/></svg> <em class="hand">weddings &amp; events</em> <svg><use href="#cres"/></svg> Orlando <svg><use href="#cres"/></svg> Central Florida <svg><use href="#cres"/></svg></span>
+  </div>
+</div>
+
+<!-- MEANING -->
+<section class="light pad meaning" id="about">
+  <div class="wrap">
+    <div class="meaning-word rv">
+      <span class="eyebrow">The name</span>
+      <div class="big" style="margin-top:22px">Chaand</div>
+      <div class="pron"><i>noun</i> · Urdu &amp; Hindi</div>
+      <span class="hand">the moon</span>
+    </div>
+    <div class="meaning-text">
+      <p class="statement" id="statement">The moon is the glow over every late wedding night, the light families step outside to look for, the soft lamp above every good conversation. Chaand brings that glow to your table: drinks made by hand, a cart dressed in navy and gold, and a crescent on the cup.</p>
+      <div class="facts">
+        <div class="fact rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><b>Orlando based</b><span>Serving Central Florida</span></div>
+        <div class="fact rv"><svg viewBox="0 0 24 24"><use href="#cres"/></svg><b>Muslim owned</b><span>In their own words</span></div>
+        <div class="fact rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12l-1.6 16H7.6z"/><path d="M6.4 9h11.2"/><circle cx="15.5" cy="5" r="3"/></svg><b>Three pours</b><span>Mocktails, chai &amp; coffee</span></div>
+      </div>
+      <div class="story-card rv">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#a9843f" stroke-dasharray="2 4"/><use href="#cres" x="10" y="10" width="20" height="20" color="#a9843f"/></svg>
+        <span><b>Their story, in their words.</b> This is where the founders tell how Chaand began. Waiting on their own telling.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POURS (signature) -->
+<section class="pours" id="pours">
+  <div class="wrap pours-head">
+    <span class="eyebrow rv">One moon, three pours</span>
+    <h2 class="rv" style="margin-top:18px">Watch the moon <em>fill</em>.</h2>
+    <p class="lede rv">Keep scrolling. From a thin crescent to a full moon, one cart covers the whole night.</p>
+  </div>
+  <div class="pour-pin" id="pourPin">
+    <div class="pour-glow" id="pourGlow"></div>
+    <div class="pour-grid">
+      <div class="pour-texts">
+        <article class="pour-text" data-i="0">
+          <div class="mini-moon"><svg viewBox="0 0 100 100" data-f=".18"></svg><svg class="art" viewBox="0 0 220 260"><use href="#art-chai"/></svg></div>
+          <span class="num">i.</span>
+          <h3>Chai</h3>
+          <p>Warm, spiced chai poured straight from a gold urn at the cart, or over ice in a cup marked with the crescent.</p>
+          <span class="phase"><svg viewBox="0 0 24 24"><use href="#cres"/></svg>Crescent</span>
+        </article>
+        <article class="pour-text" data-i="1">
+          <div class="mini-moon"><svg viewBox="0 0 100 100" data-f=".5"></svg><svg class="art" viewBox="0 0 220 260"><use href="#art-coffee"/></svg></div>
+          <span class="num">ii.</span>
+          <h3>Coffee</h3>
+          <p>Coffee from the cart, plus handcrafted bottled lattes in Chaand's navy label, for guests who want one for the drive home.</p>
+          <span class="phase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Half moon</span>
+        </article>
+        <article class="pour-text" data-i="2">
+          <div class="mini-moon"><svg viewBox="0 0 100 100" data-f="1"></svg><svg class="art" viewBox="0 0 220 260"><use href="#art-mock"/></svg></div>
+          <span class="num">iii.</span>
+          <h3>Mocktails</h3>
+          <p>Bright, handcrafted mocktails like Moonlight, a mango lemonade, and Sparkler, a pomegranate soda, finished with a wheel of dried citrus.</p>
+          <span class="phase"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>Full moon</span>
+        </article>
+      </div>
+      <div class="pour-moon main"><svg viewBox="0 0 400 400" id="pourMoon" aria-hidden="true"></svg></div>
+      <div class="pour-art" aria-hidden="true">
+        <svg class="art" viewBox="0 0 220 260" data-a="0">
+          <g id="art-chai">
+            <path d="M84 52q26-24 52 0"/><circle cx="110" cy="30" r="5"/>
+            <path d="M62 52h96a8 8 0 0 1 8 8v88a30 30 0 0 1-30 30H84a30 30 0 0 1-30-30V60a8 8 0 0 1 8-8z"/>
+            <path d="M62 80h96" opacity=".5"/>
+            <use href="#cres" x="98" y="104" width="24" height="24" color="#cfa968"/>
+            <path d="M166 140h22v8h-6"/><path d="M184 148v8"/>
+            <path class="drip" d="M184 160v34"/>
+            <path d="M166 198h36l-4 34a6 6 0 0 1-6 5h-16a6 6 0 0 1-6-5z"/>
+            <path class="f-chai" d="M168.5 204h31l-2.3 24a5 5 0 0 1-5 4.5h-16.4a5 5 0 0 1-5-4.5z"/>
+            <path d="M80 178l-8 56M140 178l8 56M66 234h88"/>
+          </g>
+        </svg>
+        <svg class="art" viewBox="0 0 220 260" data-a="1">
+          <g id="art-coffee">
+            <rect x="80" y="30" width="44" height="18" rx="3"/>
+            <path d="M84 48h36v16q22 10 22 32v124a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10V96q0-22 22-32z"/>
+            <path class="f-latte" d="M65 112h74v108a7 7 0 0 1-7 7H72a7 7 0 0 1-7-7z"/>
+            <rect class="f-navy" x="62" y="134" width="80" height="62"/>
+            <use href="#cres" x="95" y="140" width="13" height="13" color="#fcf7ea"/>
+            <text class="t" x="102" y="172" text-anchor="middle" font-size="18">Chaand</text>
+            <path d="M78 182h48" stroke="#e8cf97" stroke-width="1" opacity=".8"/>
+            <path d="M158 206h40l-4 20a6 6 0 0 1-6 5h-20a6 6 0 0 1-6-5z"/><path d="M198 210h4a5 5 0 0 1 0 10h-5"/><path d="M150 236h56"/>
+            <path class="steam" d="M170 196q-5-8 0-14t0-14"/><path class="steam" d="M178 196q-5-8 0-14t0-14"/><path class="steam" d="M186 196q-5-8 0-14t0-14"/>
+          </g>
+        </svg>
+        <svg class="art" viewBox="0 0 220 260" data-a="2">
+          <defs><linearGradient id="mockG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c75b"/><stop offset=".55" stop-color="#f0a63a"/><stop offset="1" stop-color="#c8394f"/></linearGradient></defs>
+          <g id="art-mock">
+            <path d="M120 24l-18 190" stroke-width="3"/>
+            <path d="M62 64h96l-12 168a6 6 0 0 1-6 5H80a6 6 0 0 1-6-5z"/>
+            <path d="M66.5 104h87l-9 124a4 4 0 0 1-4 4H79.5a4 4 0 0 1-4-4z" fill="url(#mockG)" stroke="none" opacity=".95"/>
+            <rect x="84" y="114" width="22" height="22" rx="4" transform="rotate(12 95 125)" stroke="rgba(252,247,234,.8)" stroke-width="1.2"/>
+            <rect x="112" y="128" width="20" height="20" rx="4" transform="rotate(-10 122 138)" stroke="rgba(252,247,234,.8)" stroke-width="1.2"/>
+            <circle cx="110" cy="190" r="17" class="f-cream"/><use href="#cres" x="102" y="182" width="16" height="16" color="#2b4a8b"/>
+            <g transform="translate(150 72)"><circle r="24" fill="#e08a2c" stroke="#cfa968"/><circle r="19" fill="#f3b85a" stroke="none"/><path d="M0-19V19M-19 0H19M-13.4-13.4l26.8 26.8M13.4-13.4l-26.8 26.8" stroke="#fbe3b0" stroke-width="1.3"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="pour-dots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="light pad menu" id="menu">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">The menu</span>
+      <h2 class="rv" style="margin-top:18px">Signatures in a <em>gold frame</em>.</h2>
+      <p class="lede rv" style="margin-top:20px">The same gold framed menu that stands at the cart. Pick a pour to see what's on it.</p>
+      <div class="tabs rv" role="tablist" aria-label="Menu">
+        <button role="tab" id="t-mock" aria-selected="true" aria-controls="p-mock">Mocktails</button>
+        <button role="tab" id="t-chai" aria-selected="false" aria-controls="p-chai" tabindex="-1">Chai</button>
+        <button role="tab" id="t-coffee" aria-selected="false" aria-controls="p-coffee" tabindex="-1">Coffee</button>
+      </div>
+      <p class="menu-note rv"><svg viewBox="0 0 24 24"><use href="#cres"/></svg>Full menu and prices to come from Chaand.</p>
+    </div>
+    <div class="frame-wrap rv" aria-live="polite">
+      <span class="bloom" style="width:160px;height:160px;right:2%;top:6%;background:radial-gradient(circle at 40% 40%,#c9d5f2,#8ea4d8);opacity:.55"></span>
+      <span class="bloom" style="width:110px;height:110px;right:-2%;top:28%;background:radial-gradient(circle,#fff,#eef0f6);opacity:.9"></span>
+      <span class="bloom" style="width:34px;height:34px;right:14%;top:30%;background:#1b2a57"></span>
+      <span class="bloom" style="width:26px;height:26px;right:6%;top:46%;background:#1b2a57"></span>
+      <span class="bloom" style="width:130px;height:130px;left:0;bottom:6%;background:radial-gradient(circle,#fff,#e9ecf4);opacity:.85"></span>
+      <span class="bloom" style="width:90px;height:90px;left:9%;bottom:20%;background:radial-gradient(circle at 40% 40%,#c9d5f2,#8ea4d8);opacity:.5"></span>
+      <div class="frame">
+        <div class="frame-in">
+          <div class="title" id="menuTitle">Mocktails</div>
+          <div class="menu-list">
+            <div class="menu-panel" role="tabpanel" id="p-mock" aria-labelledby="t-mock">
+              <div class="item"><b>Moonlight</b><span>mango lemonade</span></div>
+              <div class="item"><b>Sparkler</b><span>pomegranate soda</span></div>
+            </div>
+            <div class="menu-panel" role="tabpanel" id="p-chai" aria-labelledby="t-chai" hidden>
+              <div class="item"><b>Chai</b><span>poured hot from the gold urn</span></div>
+              <div class="item"><b>Iced chai</b><span>over ice, in the crescent cup</span></div>
+            </div>
+            <div class="menu-panel" role="tabpanel" id="p-coffee" aria-labelledby="t-coffee" hidden>
+              <div class="item"><b>Coffee</b><span>from the cart</span></div>
+              <div class="item"><b>Bottled latte</b><span>handcrafted, in the navy label</span></div>
+            </div>
+          </div>
+          <div class="frame-foot"><svg viewBox="0 0 100 100"><use href="#cres" width="100" height="100"/></svg>chaandchai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="dark pad cart" id="cart">
+  <div class="wrap">
+    <div class="cart-art rv" aria-hidden="true">
+      <svg viewBox="0 0 640 470" id="cartSvg">
+        <defs>
+          <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d9a0"/><stop offset=".45" stop-color="#b98f45"/><stop offset="1" stop-color="#e9cc8d"/></linearGradient>
+          <linearGradient id="clothG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2f60"/><stop offset="1" stop-color="#121f45"/></linearGradient>
+          <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(252,247,234,.35)"/><stop offset="1" stop-color="rgba(252,247,234,0)"/></radialGradient>
+          <clipPath id="runnerClip"><rect id="runnerReveal" x="250" y="250" width="140" height="0"/></clipPath>
+        </defs>
+        <g class="c-stars" fill="#fcf7ea">
+          <circle cx="60" cy="50" r="1.4"/><circle cx="140" cy="90" r="1"/><circle cx="220" cy="40" r="1.6"/><circle cx="300" cy="80" r="1"/><circle cx="380" cy="30" r="1.3"/><circle cx="560" cy="60" r="1.5"/><circle cx="600" cy="120" r="1"/><circle cx="40" cy="140" r="1"/><circle cx="470" cy="100" r="1.1"/>
+        </g>
+        <g class="c-moon"><circle cx="520" cy="80" r="70" fill="url(#lamp)"/><path d="M528 52a30 30 0 1 0 20 50 25 25 0 1 1-20-50z" fill="#fcf7ea"/></g>
+        <ellipse cx="320" cy="438" rx="270" ry="14" fill="rgba(0,0,0,.35)"/>
+        <!-- cart body -->
+        <rect x="104" y="252" width="432" height="14" rx="4" fill="#f4efe4"/>
+        <rect x="114" y="266" width="412" height="142" fill="#ece5d6"/>
+        <rect x="114" y="266" width="412" height="142" fill="none" stroke="rgba(21,38,79,.12)"/>
+        <g stroke="#cfa968" stroke-width="2.5" fill="none" class="c-wheels">
+          <circle cx="160" cy="410" r="24" fill="#0f1c3f"/><circle cx="480" cy="410" r="24" fill="#0f1c3f"/>
+          <path d="M160 386v48M136 410h48M143 393l34 34M177 393l-34 34"/><path d="M480 386v48M456 410h48M463 393l34 34M497 393l-34 34"/>
+        </g>
+        <!-- runner -->
+        <g clip-path="url(#runnerClip)">
+          <rect x="250" y="250" width="140" height="176" fill="url(#clothG)"/>
+          <path d="M250 426l10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6V410H250z" fill="url(#clothG)"/>
+          <use href="#cres" x="306" y="286" width="22" height="22" color="#fcf7ea"/>
+          <use href="#star" x="322" y="286" width="9" height="9" color="#fcf7ea"/>
+          <text x="320" y="346" text-anchor="middle" font-family="Alegreya Sans" font-weight="500" font-size="38" fill="#fcf7ea">Chaand</text>
+          <text x="320" y="372" text-anchor="middle" font-family="Caveat" font-size="17" fill="#cfa968">chai · coffee · mocktails</text>
+        </g>
+        <!-- menu frame -->
+        <g class="c-frame">
+          <path d="M140 250V176a40 40 0 0 1 80 0v74z" fill="url(#goldG)"/>
+          <path d="M147 250V178a33 33 0 0 1 66 0v72z" fill="#fbf7ee"/>
+          <text x="180" y="190" text-anchor="middle" font-family="Caveat" font-size="18" fill="#15264f">Mocktails</text>
+          <path d="M160 205h40M165 213h30M160 226h40M165 234h30" stroke="#15264f" stroke-width="1.5" opacity=".45"/>
+        </g>
+        <!-- urn -->
+        <g class="c-urn">
+          <path d="M404 176q20-16 40 0" fill="none" stroke="url(#goldG)" stroke-width="4"/>
+          <rect x="392" y="176" width="64" height="62" rx="12" fill="url(#goldG)"/>
+          <path d="M456 214h12v6h-4v8" fill="none" stroke="#cfa968" stroke-width="3"/>
+          <path d="M398 238h52l-6 14h-40z" fill="#a9843f"/>
+          <use href="#cres" x="414" y="194" width="20" height="20" color="#fbf7ee"/>
+        </g>
+        <!-- cups -->
+        <g class="c-cups">
+          <path d="M236 228h20l-2 24h-16z" fill="rgba(252,247,234,.6)"/><path d="M238 236h16l-1.4 15h-13.2z" fill="#f0a63a"/>
+          <path d="M262 228h20l-2 24h-16z" fill="rgba(252,247,234,.6)"/><path d="M264 236h16l-1.4 15h-13.2z" fill="#c8394f"/>
+          <path d="M360 230h18l-2 22h-14z" fill="rgba(252,247,234,.6)"/><path d="M362 238h14l-1.3 13h-11.4z" fill="#b7784a"/>
+          <circle cx="250" cy="232" r="6" fill="#e59a3a" stroke="#f6cf84"/>
+        </g>
+        <!-- florals -->
+        <g class="c-flo">
+          <circle cx="508" cy="228" r="20" fill="#f7f6f2"/><circle cx="532" cy="238" r="16" fill="#eef0f6"/><circle cx="486" cy="242" r="14" fill="#fbfaf6"/>
+          <circle cx="520" cy="202" r="13" fill="#9fb3e0"/><circle cx="538" cy="188" r="10" fill="#b8c7ec"/><circle cx="504" cy="186" r="9" fill="#8ea4d8"/><circle cx="548" cy="212" r="9" fill="#9fb3e0"/><circle cx="528" cy="170" r="7" fill="#c9d5f2"/>
+          <circle cx="496" cy="214" r="6" fill="#1b2a57"/><circle cx="548" cy="232" r="5" fill="#1b2a57"/><circle cx="516" cy="246" r="5" fill="#1b2a57"/>
+          <path d="M470 250q-6-20 6-34" stroke="#6f8a6a" stroke-width="2" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow rv">The cart</span>
+      <h2 class="rv" style="margin-top:18px">Dressed like the <em>night sky</em>.</h2>
+      <p class="lede rv" style="margin-top:20px">Navy, gold and a crescent, set up to sit beautifully next to your florals.</p>
+      <ul class="expect">
+        <li class="rv"><svg viewBox="0 0 24 24"><use href="#cres"/></svg><div><b>A navy runner with the Chaand wordmark</b><span>Gold lettering: chai · coffee · mocktails</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 21V10a6 6 0 0 1 12 0v11z"/><path d="M9 14h6M9 17h4"/></svg><div><b>A gold framed menu at the cart</b><span>So guests can choose before they reach the front</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12l-1.6 16H7.6z"/><circle cx="12" cy="13" r="3"/></svg><div><b>Cups labelled for your day</b><span>Names and date on the mocktail cups</span></div></li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5v14"/></svg><div><b>Three pours from one cart</b><span>Mocktails, chai and coffee, side by side</span></div></li>
+      </ul>
+      <div class="occasions rv"><span>Weddings</span><span>Celebrations</span><span>Events</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="light pad" id="moments">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <span class="eyebrow rv">From the cart</span>
+        <h2 class="rv" style="margin-top:18px">Nights <em>worth</em> a photo.</h2>
+      </div>
+      <p class="lede rv" style="max-width:380px">These arches are set aside for Chaand's own event photos. Each one is labelled with the shot it's waiting for.</p>
+    </div>
+    <div class="arches">
+      <div class="arch rv"><span class="sheen"></span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 40h28M14 40V24h20v16"/><path d="M24 24v16"/><circle cx="33" cy="15" r="5"/><path d="M30 16a4 4 0 0 0 6-3"/></svg><b>The wedding setup</b><span>Photo to come</span></div>
+      <div class="arch warm rv"><span class="sheen"></span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 12h20l-3 28H17z"/><circle cx="31" cy="12" r="6"/><path d="M31 6v12M25 12h12"/></svg><b>Citrus mocktails</b><span>Photo to come</span></div>
+      <div class="arch blue rv"><span class="sheen"></span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 10h16v10l4 4v16H12V24l4-4z"/><path d="M12 28h24v8H12z"/></svg><b>Bottled lattes</b><span>Photo to come</span></div>
+      <div class="arch rv"><span class="sheen"></span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 12h18l-2.5 28h-13z"/><path d="M16 20h16"/><circle cx="24" cy="29" r="4"/></svg><b>Iced chai</b><span>Photo to come</span></div>
+      <div class="arch warm rv"><span class="sheen"></span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 14h24v20H12z"/><circle cx="24" cy="24" r="6"/><path d="M18 14l2-4h8l2 4"/></svg><b>Behind the cart</b><span>Photo to come</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="dark pad" id="how">
+  <div class="wrap">
+    <span class="eyebrow rv">How it works</span>
+    <h2 class="rv" style="margin-top:18px;max-width:14ch">From first message to <em>last pour</em>.</h2>
+    <div class="steps">
+      <div class="step rv"><span class="n">one</span><svg class="ph" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="rgba(252,247,234,.06)" stroke="rgba(232,207,151,.35)"/><path class="sp" data-f=".15" fill="#fcf7ea"/></svg><h3>Send your date</h3><p>Message Chaand on Instagram or by email with your date, venue and rough guest count.</p></div>
+      <div class="step rv"><span class="n">two</span><svg class="ph" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="rgba(252,247,234,.06)" stroke="rgba(232,207,151,.35)"/><path class="sp" data-f=".55" fill="#fcf7ea"/></svg><h3>Pick your pours</h3><p>Choose chai, coffee, mocktails, or all three, and talk through the menu for your night.</p></div>
+      <div class="step rv"><span class="n">three</span><svg class="ph" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="rgba(252,247,234,.06)" stroke="rgba(232,207,151,.35)"/><path class="sp" data-f="1" fill="#fcf7ea"/></svg><h3>The cart rolls in</h3><p>Chaand arrives dressed in navy and gold, and the pouring begins.</p></div>
+    </div>
+    <div class="words rv">
+      <div class="q">“</div>
+      <p>Kind words from Chaand's couples and hosts will sit right here.<small>Reviews to come from Chaand</small></p>
+      <div class="crescents" aria-hidden="true"><svg><use href="#cres"/></svg><svg><use href="#cres"/></svg><svg><use href="#cres"/></svg><svg><use href="#cres"/></svg><svg><use href="#cres"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="light pad faq" id="faq">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Good to know</span>
+      <h2 class="rv" style="margin-top:18px">Questions, <em>answered</em>.</h2>
+      <p class="lede rv" style="margin-top:20px">Anything else, send a DM and Chaand will reply.</p>
+    </div>
+    <div class="qa">
+      <details class="rv"><summary>What does Chaand serve?<i></i></summary><p class="a">Handcrafted mocktails, chai and coffee, all from one mobile cart. Signatures include Moonlight, a mango lemonade, and Sparkler, a pomegranate soda.</p></details>
+      <details class="rv"><summary>Where is Chaand based?<i></i></summary><p class="a">Orlando, serving events across Central Florida. Send your venue and Chaand will confirm.</p></details>
+      <details class="rv"><summary>How do I book?<i></i></summary><p class="a">Send a DM on Instagram at @chaandchai or an email with your date, venue and guest count. You can also use the form below to put your details together first.</p></details>
+      <details class="rv"><summary>What does it cost?<i></i></summary><p class="a">Packages and rates will be listed here soon. For now, ask by DM and include your date and guest count.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRE -->
+<section class="pad inquire" id="inquire">
+  <div class="wrap inq-grid">
+    <div>
+      <span class="eyebrow rv">Check your date</span>
+      <h2 class="rv" style="margin-top:18px">Let's light up <em>your night</em>.</h2>
+      <p class="lede rv" style="margin-top:20px">Tell Chaand about your event. Inquiries are open by DM or email.</p>
+      <div class="contact-list">
+        <a class="rv" href="https://www.instagram.com/chaandchai/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@chaandchai<em>DM on Instagram</em></a>
+        <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Email address<em>to come</em></div>
+        <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Orlando, Central Florida<em>Base</em></div>
+      </div>
+    </div>
+    <form class="inq rv" id="inqForm" novalidate>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="First and last" required></div>
+      <div class="field"><label for="f-date">Event date</label><input id="f-date" name="date" type="date" required></div>
+      <div class="field"><label for="f-venue">Venue or city</label><input id="f-venue" name="venue" placeholder="Orlando, Winter Park, Kissimmee..."></div>
+      <div class="field"><label for="f-guests">Guests</label><input id="f-guests" name="guests" type="number" inputmode="numeric" min="1" placeholder="About how many"></div>
+      <fieldset class="field full"><legend>The occasion</legend>
+        <div class="chips">
+          <label><input type="radio" name="occasion" value="Wedding" checked><span>Wedding</span></label>
+          <label><input type="radio" name="occasion" value="Engagement"><span>Engagement</span></label>
+          <label><input type="radio" name="occasion" value="Celebration"><span>Celebration</span></label>
+          <label><input type="radio" name="occasion" value="Other event"><span>Other event</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field full"><legend>Pours you'd love</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="pours" value="Mocktails" checked><span>Mocktails</span></label>
+          <label><input type="checkbox" name="pours" value="Chai" checked><span>Chai</span></label>
+          <label><input type="checkbox" name="pours" value="Coffee"><span>Coffee</span></label>
+        </div>
+      </fieldset>
+      <div class="field full"><label for="f-msg">Anything else</label><textarea id="f-msg" name="message" placeholder="Colors, timing, favorite flavors"></textarea></div>
+      <p class="preview-note"><svg viewBox="0 0 24 24"><use href="#cres"/></svg>Design preview: this form doesn't send anything yet.</p>
+      <div class="form-foot"><button class="btn btn-gold" type="submit">Send inquiry <svg><use href="#arrow"/></svg></button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="bigmark rv"><svg aria-hidden="true"><use href="#mark"/></svg><b>Chaand</b></div>
+    <p class="tag rv">chai · coffee · mocktails</p>
+    <div class="foot-grid">
+      <div><h4>Instagram</h4><a href="https://www.instagram.com/chaandchai/" target="_blank" rel="noopener">@chaandchai</a></div>
+      <div><h4>What we pour</h4>Handcrafted mocktails, chai &amp; coffee</div>
+      <div><h4>Where</h4>Orlando based · Central Florida events</div>
+    </div>
+    <p class="concept">Design concept by SteepSites. Not the official website.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS='http://www.w3.org/2000/svg';
+
+  /* ---------- moon geometry ---------- */
+  function moonPath(cx,cy,r,f,wax){
+    if(f<=0.004)return '';
+    if(f>=0.996)return 'M'+cx+','+(cy-r)+'A'+r+','+r+' 0 1 1 '+cx+','+(cy+r)+'A'+r+','+r+' 0 1 1 '+cx+','+(cy-r)+'Z';
+    var rx=r*Math.abs(1-2*f),g=f>0.5;
+    if(wax!==false)return 'M'+cx+','+(cy-r)+'A'+r+','+r+' 0 0 1 '+cx+','+(cy+r)+'A'+rx.toFixed(2)+','+r+' 0 0 '+(g?1:0)+' '+cx+','+(cy-r)+'Z';
+    return 'M'+cx+','+(cy-r)+'A'+r+','+r+' 0 0 0 '+cx+','+(cy+r)+'A'+rx.toFixed(2)+','+r+' 0 0 '+(g?0:1)+' '+cx+','+(cy-r)+'Z';
+  }
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  /* build a detailed moon into an svg (viewBox 0 0 400 400) */
+  function buildMoon(svg,id){
+    var d=el('defs',{},svg);
+    var rg=el('radialGradient',{id:id+'L',cx:'.38',cy:'.34',r:'.75'},d);
+    el('stop',{offset:'0','stop-color':'#fffdf5'},rg);el('stop',{offset:'.6','stop-color':'#f5ecd6'},rg);el('stop',{offset:'1','stop-color':'#e2d2ae'},rg);
+    var gg=el('radialGradient',{id:id+'G',cx:'.5',cy:'.5',r:'.5'},d);
+    el('stop',{offset:'.5','stop-color':'rgba(252,247,234,.55)'},gg);el('stop',{offset:'1','stop-color':'rgba(252,247,234,0)'},gg);
+    var cp=el('clipPath',{id:id+'C'},d);var cpath=el('path',{},cp);
+    var glow=el('circle',{cx:200,cy:200,r:196,fill:'url(#'+id+'G)'},svg);
+    el('circle',{cx:200,cy:200,r:130,fill:'rgba(169,187,230,.07)',stroke:'rgba(232,207,151,.28)','stroke-width':1},svg);
+    var g=el('g',{'clip-path':'url(#'+id+'C)'},svg);
+    el('circle',{cx:200,cy:200,r:130,fill:'url(#'+id+'L)'},g);
+    [[160,160,26,.09],[236,142,16,.08],[226,226,30,.07],[170,246,14,.09],[262,196,10,.1],[196,188,9,.08],[148,206,11,.07],[252,262,12,.06],[208,120,8,.07]].forEach(function(c){
+      el('circle',{cx:c[0],cy:c[1],r:c[2],fill:'rgba(120,98,60,'+c[3]+')'},g);
+      el('circle',{cx:c[0]+c[2]*.18,cy:c[1]+c[2]*.2,r:c[2]*.8,fill:'rgba(255,253,245,'+(c[3]*.9)+')'},g);
+    });
+    return {set:function(f,wax){cpath.setAttribute('d',moonPath(200,200,130,f,wax));glow.setAttribute('opacity',(0.25+f*0.75).toFixed(3))}};
+  }
+
+  /* ---------- tonight's real moon ---------- */
+  var SYN=29.530588853, REF=Date.UTC(2000,0,6,18,14);
+  function phaseAt(t){var a=((t-REF)/864e5)%SYN;if(a<0)a+=SYN;return a}
+  var now=Date.now(), age=phaseAt(now), frac=(1-Math.cos(2*Math.PI*age/SYN))/2, wax=age<SYN/2;
+  var names=[[1.2,'New moon'],[6.4,'Waxing crescent'],[8.4,'First quarter'],[13.8,'Waxing gibbous'],[15.8,'Full moon'],[21.1,'Waning gibbous'],[23.1,'Last quarter'],[28.4,'Waning crescent'],[30,'New moon']];
+  var pname='';for(var i=0;i<names.length;i++){if(age<names[i][0]){pname=names[i][1];break}}
+  var toFull=(SYN/2-age+SYN)%SYN; if(toFull<0.6)toFull+=SYN;
+  var fullDate=new Date(now+toFull*864e5);
+  var fd=fullDate.toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'America/New_York'});
+  document.getElementById('phaseName').textContent="Tonight's moon: "+pname;
+  document.getElementById('phaseInfo').textContent=Math.round(frac*100)+'% lit over Orlando · next full moon '+fd;
+  document.getElementById('tinyMoon').setAttribute('d',moonPath(20,20,17,frac,wax));
+  var hero=buildMoon(document.getElementById('heroMoon'),'hm');
+  hero.set(Math.max(frac,0.06),wax);
+
+  /* small moons */
+  document.querySelectorAll('.mini-moon svg:not(.art)').forEach(function(s,i){
+    el('circle',{cx:50,cy:50,r:44,fill:'rgba(252,247,234,.07)',stroke:'rgba(232,207,151,.35)'},s);
+    el('path',{d:moonPath(50,50,44,parseFloat(s.dataset.f),true),fill:'#fcf7ea'},s);
+  });
+  document.querySelectorAll('.step .sp').forEach(function(p){p.setAttribute('d',moonPath(32,32,28,parseFloat(p.dataset.f),true))});
+
+  /* ---------- starfield ---------- */
+  var cv=document.getElementById('sky'),cx=cv.getContext('2d'),stars=[],W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2),mx=0,my=0,skyOn=true,shoot=null;
+  function sizeSky(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.round(Math.min(220,W*H/6500));stars=[];for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H*0.92,r:Math.random()*1.3+.25,p:Math.random()*6.28,s:.6+Math.random()*1.6,d:Math.random()*.9+.1,g:Math.random()<.12});
+    if(reduce)drawSky(0)}
+  function drawSky(t){cx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i],a=reduce?.7:(.45+.55*Math.sin(s.p+t*.001*s.s));
+      var x=s.x+mx*s.d*14,y=s.y+my*s.d*10;cx.globalAlpha=Math.max(.08,a);cx.fillStyle=s.g?'#e8cf97':'#fcf7ea';cx.beginPath();cx.arc(x,y,s.r,0,6.283);cx.fill()}
+    if(!reduce){
+      if(!shoot&&Math.random()<.0025)shoot={x:W*(.1+Math.random()*.5),y:H*Math.random()*.35,l:0};
+      if(shoot){shoot.l+=14;var gx=shoot.x+shoot.l,gy=shoot.y+shoot.l*.42;var gr=cx.createLinearGradient(gx-120,gy-50,gx,gy);gr.addColorStop(0,'rgba(252,247,234,0)');gr.addColorStop(1,'rgba(252,247,234,.9)');cx.globalAlpha=Math.max(0,1-shoot.l/420);cx.strokeStyle=gr;cx.lineWidth=1.4;cx.beginPath();cx.moveTo(gx-120,gy-50);cx.lineTo(gx,gy);cx.stroke();if(shoot.l>420)shoot=null}
+    }
+    cx.globalAlpha=1}
+  function loop(t){if(skyOn)drawSky(t);requestAnimationFrame(loop)}
+  sizeSky();window.addEventListener('resize',function(){clearTimeout(sizeSky.t);sizeSky.t=setTimeout(sizeSky,150)});
+  if(!reduce){requestAnimationFrame(loop);
+    window.addEventListener('pointermove',function(e){mx=(e.clientX/window.innerWidth-.5);my=(e.clientY/window.innerHeight-.5)},{passive:true});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){skyOn=en[0].isIntersecting}).observe(document.querySelector('.hero'));
+  }
+
+  /* ---------- nav + sheet ---------- */
+  var nav=document.getElementById('nav'),mb=document.querySelector('.menu-btn'),sheet=document.getElementById('sheet');
+  function onScroll(){nav.classList.toggle('scrolled',(window.scrollY||0)>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function setSheet(o){sheet.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');sheet.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''}
+  mb.addEventListener('click',function(){setSheet(!sheet.classList.contains('open'))});
+  sheet.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setSheet(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setSheet(false)});
+
+  /* ---------- menu tabs ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]')),title=document.getElementById('menuTitle');
+  function pick(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});
+    title.textContent=t.textContent;if(focus)t.focus();
+    if(window.gsap&&!reduce){var p=document.getElementById(t.getAttribute('aria-controls'));gsap.fromTo([title].concat([].slice.call(p.children)),{opacity:0,y:12},{opacity:1,y:0,duration:.4,stagger:.05,ease:'power2.out'})}}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();pick(tabs[(i+k+tabs.length)%tabs.length],true)}})});
+
+  /* ---------- preview form ---------- */
+  document.getElementById('inqForm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,st=document.getElementById('status');
+    if(!f.name.value.trim()||!f.date.value){st.textContent='Add your name and event date first.';(f.name.value.trim()?f.date:f.name).focus();return}
+    var first=f.name.value.trim().split(' ')[0];
+    st.textContent='Thank you, '+first+'. This is a design preview, so nothing was sent. For now, Chaand takes inquiries by DM on Instagram.'});
+
+  /* ---------- statement words ---------- */
+  var stEl=document.getElementById('statement');
+  if(!reduce&&window.gsap){stEl.innerHTML=stEl.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ')}
+
+  /* ---------- pours fallback state ---------- */
+  var pours=document.getElementById('pours'),texts=[].slice.call(document.querySelectorAll('.pour-text')),arts=[].slice.call(document.querySelectorAll('.pour-art .art'));
+  var pm=buildMoon(document.getElementById('pourMoon'),'pm');pm.set(.18,true);
+  function showStage(i){texts.forEach(function(t,j){t.style.opacity=j===i?1:0;t.style.visibility=j===i?'visible':'hidden'});arts.forEach(function(a,j){a.style.opacity=j===i?1:0})}
+
+  if(!window.gsap||!window.ScrollTrigger||reduce){
+    pours.classList.add('stacked');
+    document.querySelectorAll('.w').forEach(function(w){w.style.opacity=1});
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero intro: done within ~1s */
+  var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from('.hero h1 .l>span',{yPercent:105,duration:.7,stagger:.08})
+    .from('.h-in',{opacity:0,y:16,duration:.5,stagger:.05},.1)
+    .from('.moon-stage',{opacity:0,y:40,scale:.94,duration:.9},0)
+    .from('.nav-in',{opacity:0,y:-10,duration:.5},.05);
+  gsap.to('.moon-stage',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.2}});
+  gsap.to('.hero-copy',{y:-60,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.2}});
+
+  /* reveals */
+  gsap.utils.toArray('.rv').forEach(function(e){
+    gsap.from(e,{opacity:0,y:26,duration:.45,ease:'power2.out',scrollTrigger:{trigger:e,start:'top 110%',once:true}});
+  });
+  /* statement words light up */
+  gsap.to('#statement .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#statement',start:'top 88%',end:'bottom 55%',scrub:.2}});
+
+  /* cart scene */
+  var cartTl=gsap.timeline({scrollTrigger:{trigger:'#cartSvg',start:'top 95%',once:true}});
+  cartTl.to('#runnerReveal',{attr:{height:180},duration:.8,ease:'power2.inOut'})
+    .from('.c-frame',{y:16,opacity:0,duration:.45,ease:'back.out(1.6)'},.15)
+    .from('.c-urn',{y:16,opacity:0,duration:.45,ease:'back.out(1.6)'},.25)
+    .from('.c-cups>*',{y:10,opacity:0,duration:.35,stagger:.04},.35)
+    .from('.c-flo circle',{scale:0,transformOrigin:'50% 50%',transformBox:'fill-box',duration:.4,stagger:{each:.02,from:'random'},ease:'back.out(1.8)'},.3)
+    .from('.c-moon',{y:20,opacity:0,duration:.6},.1);
+  gsap.to('.c-stars circle',{opacity:.3,duration:1.6,stagger:{each:.3,repeat:-1,yoyo:true}});
+  gsap.to('.c-wheels path',{rotation:360,transformOrigin:'50% 50%',transformBox:'fill-box',duration:16,repeat:-1,ease:'none'});
+
+  /* gallery drift */
+  gsap.utils.toArray('.arch').forEach(function(a,i){gsap.fromTo(a,{y:i%2?30:0},{y:i%2?-20:-10,ease:'none',scrollTrigger:{trigger:'#moments',start:'top bottom',end:'bottom top',scrub:.2}})});
+
+  /* steps moons wax */
+  gsap.utils.toArray('.step .sp').forEach(function(p){var o={f:0},tf=parseFloat(p.dataset.f);
+    gsap.to(o,{f:tf,duration:.8,ease:'power2.out',scrollTrigger:{trigger:p,start:'top 105%',once:true},onUpdate:function(){p.setAttribute('d',moonPath(32,32,28,o.f,true))}})});
+
+  /* ---------- signature pin ---------- */
+  var mm=gsap.matchMedia();
+  mm.add('(min-width:881px)',function(){
+    pours.classList.remove('stacked');
+    showStage(0);
+    var glowCols=['rgba(183,120,74,.42)','rgba(205,162,122,.36)','rgba(240,166,58,.40)'];
+    var bars=document.querySelectorAll('.pour-dots b');
+    var st={p:0},last=-1;
+    var trig=ScrollTrigger.create({trigger:'#pourPin',start:'top top',end:'+=220%',pin:true,scrub:.2,anticipatePin:1,
+      onUpdate:function(s){
+        var p=s.progress,f=.14+p*.86;pm.set(Math.min(1,f),true);
+        var i=p<.34?0:p<.67?1:2;
+        bars.forEach(function(b,j){var v=Math.max(0,Math.min(1,(p-j/3)*3));b.style.transform='scaleX('+v+')'});
+        if(i!==last){last=i;
+          texts.forEach(function(t,j){gsap.to(t,{opacity:j===i?1:0,y:j===i?0:(j<i?-24:24),duration:.4,ease:'power2.out',overwrite:true,onStart:function(){if(j===i)t.style.visibility='visible'},onComplete:function(){if(j!==i)t.style.visibility='hidden'}})});
+          arts.forEach(function(a,j){gsap.to(a,{opacity:j===i?1:0,scale:j===i?1:.92,duration:.45,ease:'power2.out',overwrite:true})});
+          document.getElementById('pourGlow').style.background='radial-gradient(44% 52% at 50% 52%,'+glowCols[i]+',transparent 70%)';
+        }
+      }});
+    return function(){trig.kill();texts.forEach(function(t){t.style.opacity='';t.style.visibility='';t.style.transform=''});arts.forEach(function(a){a.style.opacity='';a.style.transform=''})};
+  });
+  mm.add('(max-width:880px)',function(){
+    pours.classList.add('stacked');
+    var tws=texts.map(function(t){return gsap.from(t,{opacity:0,y:30,duration:.5,ease:'power2.out',scrollTrigger:{trigger:t,start:'top 110%',once:true},clearProps:'opacity,transform'})});
+    return function(){tws.forEach(function(t){t.scrollTrigger&&t.scrollTrigger.kill();t.kill()})};
+  });
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
