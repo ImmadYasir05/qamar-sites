@@ -98,3 +98,5 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `baked-with-blessings-crm/` — Baked with Blessings CRM, "baked." studio (demonstration build, fictional records, one file built from the baked-studio source project)
 - `sweet-eclipse-v3/` — Sweet Eclipse (@sweet_eclipse_cafe, Bay Area coffee cart) one page concept, noindex; dark teal and cream, Inter Tight, eclipse film hero, moon that crosses the statement on scroll, drinks rail, menu with hover pictures, form that writes a message for Instagram and sends nothing; concept renders plus two real photos
 - `sweet-eclipse-crm/` — Sweet Eclipse CRM (demonstration build, fictional records, saves in the visitor's own browser only)
+- `ftra-fitness/` — FTRA Fitness (Fairfax, VA faith-aligned wellness, cinematic desert redesign)
+- `ftra-fitness-crm/` — FTRA Fitness CRM (demo studio with made-up clients, saves nothing)
