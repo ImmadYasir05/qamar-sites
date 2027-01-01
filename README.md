@@ -100,3 +100,4 @@ Client sites built by Qamar Agency. One folder per client; each folder deploys a
 - `sweet-eclipse-crm/` — Sweet Eclipse CRM (demonstration build, fictional records, saves in the visitor's own browser only)
 - `ftra-fitness/` — FTRA Fitness (Fairfax, VA faith-aligned wellness, cinematic desert redesign)
 - `ftra-fitness-crm/` — FTRA Fitness CRM (demo studio with made-up clients, saves nothing)
+- \`barakah-bitez/\` — Barakah Bitez (@barakah.bitez, DMV mini pancake bar by Ayesha) one page concept, noindex; blush pink and cocoa, Fraunces + Onest + Amiri, drawn trays, pinned griddle to tray scene, build your own tray toy, preview only form
