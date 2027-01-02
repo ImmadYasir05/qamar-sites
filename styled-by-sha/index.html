@@ -91,7 +91,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero-meta b{font-weight:500;color:var(--ink);font-family:var(--caps);letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin-right:8px}
 .hero-art{position:relative;width:100%;max-width:620px;justify-self:end}
 .hero-art svg{width:100%;height:auto;overflow:visible}
-.hero-tag{position:absolute;left:2%;bottom:9%;background:rgba(255,253,248,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;max-width:230px;box-shadow:0 20px 40px -24px rgba(43,35,32,.35)}
+.hero-tag{position:absolute;left:0;top:4%;background:rgba(255,253,248,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;max-width:230px;box-shadow:0 20px 40px -24px rgba(43,35,32,.35)}
 .hero-tag .eyebrow{font-size:10px;letter-spacing:.28em}
 .hero-tag p{font-family:var(--serif);font-size:17px;line-height:1.25;margin-top:6px}
 .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--caps);font-size:10px;letter-spacing:.34em;color:var(--muted)}
@@ -108,6 +108,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ===== intro ===== */
 .intro{padding:clamp(90px,13vw,170px) 0 clamp(70px,9vw,120px)}
 .intro .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.intro .wrap.facts-wrap{display:block}
+.seal-spin{width:clamp(130px,14vw,180px);margin-top:34px}
+#sealRing text{font-family:var(--caps);font-size:10px;letter-spacing:.26em;fill:var(--gold-deep)}
 .intro-big{font-family:var(--serif);font-weight:300;font-size:clamp(1.75rem,3.5vw,3rem);line-height:1.18;letter-spacing:-.01em}
 .intro-big em{font-style:italic;color:var(--rose)}
 .intro-big .w{display:inline-block}
@@ -126,7 +129,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .step{display:grid;grid-template-columns:54px 1fr;gap:6px 14px;padding:18px 0;border-bottom:1px solid var(--line);opacity:.38;transition:opacity .45s}
 .step.on{opacity:1}
-.step .n{font-family:var(--caps);font-size:13px;letter-spacing:.2em;color:var(--gold-deep);padding-top:5px}
+.step .n{font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--gold-deep);padding-top:5px}
 .step h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,1.8vw,1.55rem);line-height:1.2}
 .step p{grid-column:2;font-size:15px;color:var(--ink-soft);max-height:0;overflow:hidden;transition:max-height .5s ease}
 .step.on p{max-height:120px}
@@ -196,7 +199,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .proc-line{position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
 .proc-line i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
 .proc-item{position:relative;padding-right:28px}
-.proc-dot{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--caps);font-size:13px;letter-spacing:.1em;color:var(--gold-deep);position:relative}
+.proc-dot{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:var(--gold-deep);position:relative}
 .proc-item h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:26px 0 8px}
 .proc-item p{font-size:15px;color:var(--ink-soft)}
 
@@ -239,7 +242,7 @@ details .ans{padding:0 50px 26px 0;color:var(--ink-soft);font-size:15.5px}
 .crow a{font-family:var(--serif);font-size:1.2rem;transition:color .3s}
 .crow a:hover{color:#E7A9B0}
 .crow .chip{background:transparent;color:var(--gold-soft);border-color:rgba(220,200,162,.4)}
-form{background:rgba(251,247,240,.05);border:1px solid rgba(251,247,240,.14);border-radius:26px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form{color-scheme:dark;background:rgba(251,247,240,.05);border:1px solid rgba(251,247,240,.14);border-radius:26px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field.full{grid-column:1/-1}
 .field label,.field legend{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(251,247,240,.6)}
@@ -417,6 +420,14 @@ footer{background:var(--cream);padding:70px 0 40px}
   <div class="wrap">
     <div>
       <p class="eyebrow" data-r>Styled by Sha</p>
+      <svg class="seal-spin" id="sealSpin" viewBox="0 0 160 160" aria-hidden="true" data-r>
+        <defs><path id="sealPath" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/></defs>
+        <g id="sealRing"><text><textPath href="#sealPath">EVENT DECOR AND RENTALS · LONG ISLAND · </textPath></text></g>
+        <circle cx="80" cy="80" r="44" fill="#FBF7F0" stroke="#B08D57" stroke-width=".8"/>
+        <circle cx="80" cy="80" r="39" fill="none" stroke="#DCC8A2" stroke-width=".5"/>
+        <g id="sealBloom2" transform="translate(64 66)"></g>
+        <text x="82" y="90" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="30" fill="#2B2320" style="letter-spacing:0;font-family:Fraunces,Georgia,serif">S</text>
+      </svg>
     </div>
     <div>
       <h2 class="intro-big" id="intro-title" data-words>Every nikkah deserves a moment that stops the room. We design the arch, the stage and every small detail around it, so the two of you are the <em>first thing</em> everyone sees.</h2>
@@ -425,7 +436,7 @@ footer{background:var(--cream);padding:70px 0 40px}
       </div>
     </div>
   </div>
-  <div class="wrap">
+  <div class="wrap facts-wrap">
     <div class="intro-facts">
       <div class="fact" data-r><p class="k">Known for</p><p class="v">Floral nikkah arches</p></div>
       <div class="fact" data-r><p class="k">Also styling</p><p class="v">Weddings &amp; events</p></div>
@@ -562,7 +573,7 @@ footer{background:var(--cream);padding:70px 0 40px}
     <div>
       <p class="eyebrow" data-r>Where we work</p>
       <h2 class="area-big" id="area-title" data-r>Long Island <em>&amp; beyond.</em></h2>
-      <div class="area-list" data-r><span>Nassau</span><span>Suffolk</span><span>New York</span><span>New Jersey</span><span>Connecticut</span></div>
+      <div class="area-list" data-r><span>Long Island</span><span>New York</span><span>New Jersey</span><span>Connecticut</span></div>
     </div>
     <div>
       <p class="lede" data-r>Based on Long Island and serving the whole Tri-State Area. Tell us where you're celebrating and we'll plan the setup around the room.</p>
@@ -590,7 +601,7 @@ footer{background:var(--cream);padding:70px 0 40px}
       <div class="proc-item" data-r><div class="proc-dot">01</div><h3>Share your date</h3><p>Send your date, venue and the look you love. Screenshots welcome.</p></div>
       <div class="proc-item" data-r><div class="proc-dot">02</div><h3>We plan the setup</h3><p>Arch, flowers, seating and extras, matched to your colours and your room.</p></div>
       <div class="proc-item" data-r><div class="proc-dot">03</div><h3>We build it on the day</h3><p>We arrive ahead of your guests and set everything in place.</p></div>
-      <div class="proc-item" data-r><div class="proc-dot">04</div><h3>You celebrate</h3><p>Say your vows, take the photos, and leave the rest to us.</p></div>
+      <div class="proc-item" data-r><div class="proc-dot">04</div><h3>You celebrate</h3><p>Enjoy every moment, take the photos, and leave the rest to us.</p></div>
     </div>
   </div>
 </section>
@@ -614,6 +625,7 @@ footer{background:var(--cream);padding:70px 0 40px}
     <div>
       <p class="eyebrow" data-r>Questions</p>
       <h2 class="h2" id="faq-title" data-r style="margin-top:14px">Good to <em>know.</em></h2>
+      <p class="lede" data-r style="margin-top:22px">Something else on your mind? Send a message on Instagram at <a href="https://www.instagram.com/styledbyshaevents/" target="_blank" rel="noopener" style="color:var(--rose);border-bottom:1px solid currentColor">@styledbyshaevents</a>.</p>
     </div>
     <div class="faq-list" data-r>
       <details><summary>Which areas do you serve?<span class="pm"></span></summary><p class="ans">Long Island and the Tri-State Area. Share your venue and we'll confirm.</p></details>
@@ -731,13 +743,13 @@ footer{background:var(--cream);padding:70px 0 40px}
     items.forEach(function(p){B+=bloom(p[0],p[1],p[2],p[3],p[4]);});
     return L+B;
   }
-  function strands(R,cx,cy,rad,a0,a1,count,lmin,lmax){
-    var s='';
+  function strands(R,cx,cy,rad,a0,a1,count,lmin,lmax,k){
+    var s='';k=k||1;
     for(var i=0;i<count;i++){
       var a=(a0+(a1-a0)*(i+.5)/count+(R()-.5)*3)*Math.PI/180;
       var x=cx+Math.cos(a)*rad, y=cy+Math.sin(a)*rad, len=lmin+(lmax-lmin)*R();
       s+='<g class="strand" data-x="'+x.toFixed(1)+'" data-y="'+y.toFixed(1)+'"><line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+(y+len).toFixed(1)+'" stroke="#D8CCB6" stroke-width=".6"/>';
-      for(var d=10;d<len;d+=11+R()*5){s+='<circle cx="'+(x+(R()-.5)*2).toFixed(1)+'" cy="'+(y+d).toFixed(1)+'" r="'+(2.1+R()*1.4).toFixed(1)+'" fill="url(#g-ivory)" stroke="#D2C3A8" stroke-width=".35"/>';}
+      for(var d=10*k;d<len;d+=(11+R()*5)*k){s+='<circle cx="'+(x+(R()-.5)*2*k).toFixed(1)+'" cy="'+(y+d).toFixed(1)+'" r="'+((2.1+R()*1.4)*k).toFixed(1)+'" fill="url(#g-ivory)" stroke="#D2C3A8" stroke-width=".35"/>';}
       s+='</g>';
     }
     return s;
@@ -745,13 +757,14 @@ footer{background:var(--cream);padding:70px 0 40px}
 
   /* ---------- draw: seal ---------- */
   document.getElementById('seal-bloom').innerHTML=bloom(0,0,5.2,'blush',20);
+  document.getElementById('sealBloom2').innerHTML=leaf(2,6,14,150)+bloom(0,0,10,'blush',20);
 
   /* ---------- draw: hero arch ---------- */
   var R=rng(1207);
   document.getElementById('heroStrands').innerHTML=strands(R,300,340,226,232,308,17,150,300);
   var hb='';
   hb+=circleCluster(R,300,340,240,118,222,46,12,27,34,.5,.4);
-  hb+=circleCluster(R,300,340,240,318,392,30,11,24,30,.48,.42);
+  hb+=circleCluster(R,300,340,240,312,404,44,11,25,32,.48,.42);
   hb+=circleCluster(R,300,340,240,258,284,10,8,15,22,.35,.5);
   hb+=boxCluster(R,140,210,610,650,9,9,16,.5,.4);
   document.getElementById('heroBlooms').innerHTML=hb;
@@ -776,12 +789,12 @@ footer{background:var(--cream);padding:70px 0 40px}
   /* ---------- draw: collection line drawings ---------- */
   var G='fill="none" stroke="#B08D57" stroke-width="1.1" stroke-linecap="round"';
   var C=rng(31);
-  document.getElementById('dMoon').innerHTML='<g '+G+'><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="68" stroke="#DCC8A2" stroke-width=".8"/><path d="M56 160 V198 M144 160 V198 M40 198 H160"/><path d="M80 184 H120 Q126 184 126 190 V192 H74 V190 Q74 184 80 184Z"/></g>'+strands(C,100,100,68,238,302,8,50,90)+circleCluster(C,100,100,74,125,205,16,5,10,12,.5,.4)+circleCluster(C,100,100,74,330,380,10,4.5,9,10,.5,.4);
+  document.getElementById('dMoon').innerHTML='<g '+G+'><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="68" stroke="#DCC8A2" stroke-width=".8"/><path d="M56 160 V198 M144 160 V198 M40 198 H160"/><path d="M80 184 H120 Q126 184 126 190 V192 H74 V190 Q74 184 80 184Z"/></g>'+strands(C,100,100,68,238,302,10,50,92,.5)+circleCluster(C,100,100,74,125,205,16,5,10,12,.5,.4)+circleCluster(C,100,100,74,330,380,10,4.5,9,10,.5,.4);
   document.getElementById('dStage').innerHTML='<g '+G+'><path d="M46 200 V92 A54 54 0 0 1 154 92 V200"/><path d="M34 200 H166"/><path d="M74 178 C73 160 86 154 100 154 C114 154 127 160 126 178"/><path d="M68 182 Q68 176 74 176 H126 Q132 176 132 182 V190 H68Z M72 190 V200 M128 190 V200"/></g><path d="M58 92 Q70 130 62 200 L54 200 V92Z M142 92 Q130 130 138 200 L146 200 V92Z" fill="url(#g-drape)" stroke="#E6D8C2" stroke-width=".6"/>'+circleCluster(C,100,92,54,180,250,12,4.5,9,12,.5,.42)+boxCluster(C,146,160,160,200,6,4.5,8,.5,.42);
-  var cal='';for(var k=0;k<3;k++){var yy=88+k*26;cal+='<path d="M72 '+yy+' c8 -10 14 6 22 -2 s10 -8 16 2 s8 6 18 -4" stroke="#B08D57" stroke-width="1.3" fill="none" stroke-linecap="round"/>';}
-  document.getElementById('dPanel').innerHTML='<rect x="52" y="36" width="96" height="150" rx="3" fill="rgba(255,255,255,.45)" stroke="#B08D57" stroke-width="1.1"/><rect x="58" y="42" width="84" height="138" rx="2" fill="none" stroke="#DCC8A2" stroke-width=".7"/><path d="M84 58 c10 -6 22 -6 32 0" stroke="#B08D57" stroke-width="1" fill="none"/>'+cal+'<path d="M82 160 H118 M90 168 H110" stroke="#B08D57" stroke-width=".9"/><path d="M60 186 L50 204 M140 186 L150 204 M38 204 H162" '+G+'/><path d="M66 46 L78 58 M134 170 L122 158" stroke="#fff" stroke-width="2" opacity=".8"/>';
+  var cal='<text x="100" y="84" text-anchor="middle" font-family="Amiri, serif" font-size="21" fill="#8F6E3E" direction="rtl">بِسْمِ ٱللَّٰهِ</text><text x="100" y="122" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="22" fill="#B08D57">&amp;</text><path d="M74 104 H126 M74 140 H126" stroke="#B08D57" stroke-width=".9"/>';
+  document.getElementById('dPanel').innerHTML='<rect x="52" y="36" width="96" height="150" rx="3" fill="rgba(255,255,255,.45)" stroke="#B08D57" stroke-width="1.1"/><rect x="58" y="42" width="84" height="138" rx="2" fill="none" stroke="#DCC8A2" stroke-width=".7"/><path d="M88 56 q12 -7 24 0" stroke="#DCC8A2" stroke-width=".8" fill="none"/>'+cal+'<path d="M82 160 H118 M90 168 H110" stroke="#B08D57" stroke-width=".9"/><path d="M60 186 L50 204 M140 186 L150 204 M38 204 H162" '+G+'/><path d="M66 46 L78 58 M134 170 L122 158" stroke="#fff" stroke-width="2" opacity=".8"/>';
   var bl='',B2=rng(913),fills=['#FBF4E8','#E8C48A','#D98A4E','#F3E2C4','#C9A36A'];
-  for(var j=0;j<34;j++){var t=j/33,ang=(200+t*140)*Math.PI/180,rr=70+(B2()-.5)*22,bx=100+Math.cos(ang)*rr,by=150+Math.sin(ang)*rr,r2=5+B2()*11;bl+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+r2.toFixed(1)+'" fill="'+fills[Math.floor(B2()*fills.length)]+'" stroke="#B08D57" stroke-width=".5" stroke-opacity=".6" opacity=".92"/>';}
+  for(var j=0;j<34;j++){var t=j/33,ang=(200+t*140)*Math.PI/180,rr=66+(B2()-.5)*14,bx=100+Math.cos(ang)*rr,by=150+Math.sin(ang)*rr,r2=5+B2()*11;bl+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+r2.toFixed(1)+'" fill="'+fills[Math.floor(B2()*fills.length)]+'" stroke="#B08D57" stroke-width=".5" stroke-opacity=".6" opacity=".92"/>';}
   document.getElementById('dBalloon').innerHTML='<g '+G+'><rect x="66" y="96" width="68" height="96" rx="4" fill="rgba(255,255,255,.55)"/><path d="M78 118 H122 M84 130 H116 M80 146 H120 M88 158 H112" stroke="#DCC8A2"/><path d="M100 192 V204 M76 204 H124"/></g>'+bl;
   function cart(w){
     var s=w/200,o='<g transform="scale('+s+')" '+G+'>';
@@ -789,15 +802,18 @@ footer{background:var(--cream);padding:70px 0 40px}
     o+='<path d="M40 70 L56 44 H144 L160 70"/>';
     var sc='';for(var q=0;q<6;q++){var x0=40+q*20;sc+='<path d="M'+x0+' 70 q10 14 20 0" />';}
     o+=sc+'<path d="M62 44 L56 70 M82 44 L80 70 M100 44 V70 M118 44 L120 70 M138 44 L144 70" stroke="#DCC8A2" stroke-width=".8"/>';
+    o+='<path d="M60 70 L64 44 H76 L80 70 Z M100 70 V44 H112 L118 70 Z M138 70 L132 44 H144 L156 70 Z" fill="#F3D3D2" stroke="none" opacity=".75"/>';
+    o+='<rect x="62" y="128" width="18" height="22" rx="4" fill="#F6E3E1" stroke="none"/><rect x="92" y="124" width="18" height="26" rx="4" fill="#EBC6C6" stroke="none"/><rect x="122" y="130" width="18" height="20" rx="4" fill="#F6E3E1" stroke="none"/>';
     o+='<rect x="44" y="150" width="112" height="34" rx="3"/><path d="M60 150 V132 Q60 126 66 126 H74 Q80 126 80 132 V150 M90 150 V128 Q90 122 96 122 H104 Q110 122 110 128 V150 M120 150 V134 Q120 128 126 128 H134 Q140 128 140 134 V150"/>';
     o+='<circle cx="62" cy="200" r="16"/><circle cx="62" cy="200" r="2"/><path d="M62 184 V216 M46 200 H78 M51 189 L73 211 M73 189 L51 211" stroke-width=".6"/><circle cx="146" cy="204" r="10"/><path d="M156 166 H176 V176"/></g>';
     return o;
   }
-  document.getElementById('dCart').innerHTML=cart(200)+['#EBC6C6','#F6E3E1','#D9A2A8','#FBF4E8'].map(function(c,i){return '<circle cx="'+(40+i*12)+'" cy="'+(34-i*6)+'" r="'+(12-i)+'" fill="'+c+'" stroke="#B08D57" stroke-width=".5" stroke-opacity=".6"/>';}).join('');
-  document.getElementById('dCartBig').innerHTML='<g transform="translate(40 40) scale(1.1)">'+cart(200)+'</g>'+['#EBC6C6','#F6E3E1','#D9A2A8','#FBF4E8','#EBC6C6','#F3D6D6'].map(function(c,i){return '<circle cx="'+(58+i*15)+'" cy="'+(66-i*7+(i%2)*10)+'" r="'+(18-i*1.5)+'" fill="'+c+'" stroke="#B08D57" stroke-width=".5" stroke-opacity=".6"/>';}).join('');
+  function balloons(x,y,n){var o='<path d="M'+x+' '+(y+30)+' Q'+(x+6)+' '+(y+60)+' 52 76" fill="none" stroke="#C9B08A" stroke-width=".6"/>',cs=['#EBC6C6','#F6E3E1','#D9A2A8','#FBF4E8','#F3D3D2'];for(var i=0;i<n;i++){var a=i*2.4,rr=i?9+ (i%3)*3:0;o+='<circle cx="'+(x+Math.cos(a)*rr).toFixed(1)+'" cy="'+(y+Math.sin(a)*rr*.8).toFixed(1)+'" r="'+(10-i*.6).toFixed(1)+'" fill="'+cs[i%5]+'" stroke="#B08D57" stroke-width=".5" stroke-opacity=".6"/>';}return o;}
+  document.getElementById('dCart').innerHTML='<g transform="translate(8 6) scale(.94)">'+balloons(30,40,6)+cart(200)+'</g>';
+  document.getElementById('dCartBig').innerHTML='<g transform="translate(12 -14) scale(1.32)">'+balloons(30,40,7)+cart(200)+'</g>';
 
   /* ---------- verse petals ---------- */
-  var VP=rng(2027),vp='';for(var v=0;v<26;v++){var vx=VP()*1200,vy=VP()*800,vr=4+VP()*7;vp+='<ellipse class="vpet" cx="'+vx.toFixed(0)+'" cy="'+vy.toFixed(0)+'" rx="'+vr.toFixed(1)+'" ry="'+(vr*.55).toFixed(1)+'" fill="'+(VP()<.5?'#C2344A':'#F4E9DA')+'" opacity="'+(.25+VP()*.35).toFixed(2)+'" transform="rotate('+(VP()*180).toFixed(0)+' '+vx.toFixed(0)+' '+vy.toFixed(0)+')"/>';}
+  var VP=rng(2027),vp='';for(var v=0;v<26;v++){var vx=VP()*1200,vy=VP()*800,vr=4+VP()*7;vp+='<ellipse class="vpet" cx="'+vx.toFixed(0)+'" cy="'+vy.toFixed(0)+'" rx="'+vr.toFixed(1)+'" ry="'+(vr*.55).toFixed(1)+'" fill="'+(VP()<.5?'#C2344A':'#E7CF9E')+'" opacity="'+(.25+VP()*.35).toFixed(2)+'" transform="rotate('+(VP()*180).toFixed(0)+' '+vx.toFixed(0)+' '+vy.toFixed(0)+')"/>';}
   document.getElementById('verseP').innerHTML=vp;
 
   /* ---------- words split ---------- */
@@ -863,8 +879,9 @@ footer{background:var(--cream);padding:70px 0 40px}
     gsap.to(el,{opacity:1,y:0,duration:.5,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 110%',once:true}});
   });
   gsap.utils.toArray('[data-words]').forEach(function(el){
-    gsap.from(el.querySelectorAll('.w'),{opacity:0,y:'0.35em',duration:.45,ease:'power2.out',stagger:.018,scrollTrigger:{trigger:el,start:'top 110%',once:true}});
+    gsap.from(el.querySelectorAll('.w'),{opacity:0,y:'0.35em',duration:.4,ease:'power2.out',stagger:.006,scrollTrigger:{trigger:el,start:'top 110%',once:true}});
   });
+  gsap.to('#sealRing',{rotation:220,svgOrigin:'80 80',ease:'none',scrollTrigger:{trigger:'.intro',start:'top bottom',end:'bottom top',scrub:.2}});
   gsap.to('#procLine',{scaleX:1,ease:'none',scrollTrigger:{trigger:'.proc',start:'top 85%',end:'bottom 60%',scrub:.2}});
   gsap.to('.vpet',{y:function(i){return -40-(i%5)*18;},x:function(i){return (i%2?14:-14);},rotation:function(i){return i%2?40:-40;},ease:'none',scrollTrigger:{trigger:'.verse',start:'top bottom',end:'bottom top',scrub:.2}});
   gsap.from('#dMoon .bl-in, #dStage .bl-in',{scale:0,transformOrigin:'50% 50%',duration:.45,ease:'back.out(1.6)',stagger:.01,scrollTrigger:{trigger:'#collection .grid',start:'top 105%',once:true}});
