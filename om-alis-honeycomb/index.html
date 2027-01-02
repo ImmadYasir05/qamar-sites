@@ -186,7 +186,7 @@ h2 em{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:
 .tale .t1{grid-column:7/13;align-self:center}.tale .t2{grid-column:1/8}
 .tale p{font-size:clamp(18px,1.55vw,23px);max-width:36em}.tale p+p{margin-top:1.1em;opacity:.75}
 .tale h2{font-size:clamp(36px,4.5vw,70px);margin-bottom:32px}
-.ar{font-family:"Reem Kufi",sans-serif;font-size:clamp(54px,8vw,124px);line-height:1.1;color:var(--honey);direction:rtl;text-align:left}
+.tale .ar{font-family:"Reem Kufi",sans-serif;font-size:clamp(54px,8vw,124px);line-height:1.1;color:var(--honey);direction:rtl;text-align:left}
 .cu{display:flex;flex-wrap:wrap;gap:.05em .5em;margin-top:20px;font-size:clamp(25px,3vw,46px);line-height:1.08}
 @media(max-width:760px){.tale>*{grid-column:1/-1!important}.tale .b{order:5}}
 </style>
@@ -201,7 +201,7 @@ h2 em{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(18px,2.4vw,40px)}
 .ph{width:min(100%,190px);aspect-ratio:1/1.1547;position:relative;margin-bottom:28px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#1c0f0722}
 .ph::before{content:"";position:absolute;inset:2px;clip-path:inherit;background:var(--cream)}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#f3c462,#c9821f);transform:translateY(calc(100% - var(--m)*1%));transition:transform 1s var(--e);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#f3c462,#c9821f);transform:translateY(calc(100% - var(--m)*1%));transition:transform 1s var(--e);border-radius:40% 45% 0 0/6% 6% 0 0}
 .js .rv:not(.on) .ph::after{transform:translateY(100%)}
 .steps h3{font-size:clamp(22px,2vw,31px);margin-bottom:12px}.steps p{opacity:.75;max-width:30ch}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:78px 1fr;column-gap:20px}.ph{grid-row:1/3;margin:0}.steps h3{align-self:end}}
@@ -290,7 +290,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cal
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 
 /* ---------- reveals: start before the element arrives ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);count(e.target)}}),{rootMargin:'0px 0px 12% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);count(e.target)}}),{rootMargin:'0px 0px 25% 0px'});
 $$('.rv,#giant').forEach(el=>io.observe(el));
 function count(el){const d=el.querySelector('dd[data-n]');if(!d||calm)return;const n=+d.dataset.n,s=d.dataset.s,t0=performance.now();const go=t=>{const k=cl((t-t0)/900),v=Math.round(n*(1-(1-k)**3));d.innerHTML=s?`${Math.max(1,v)}<sup>${s}</sup>`:v;if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
 setTimeout(()=>$$('.rv').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*1.1)e.classList.add('on')}),1200);
