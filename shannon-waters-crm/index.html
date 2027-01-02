@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shannon Waters CRM</title>
+<meta name="claude:search" content="A complete, minimal CRM for a Niagara real estate agent, with a quiet left sidebar. Covers today's agenda, tasks, calendar, client pipeline, contacts, listings, offer comparison, showings, open house sign in, deals with conditions and closings, commission and expenses, messages and group email lists, partners, reports and calculators. White page, hairline rules, small type.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<aside id="side"><div class="who"><img src="img/mark.png" alt="" width="45" height="22"><span>Shannon Waters</span></div><button id="find" data-a="find"><svg class="i" viewBox="0 0 24 24"><path d="M10.500 17a6.500 6.500 0 100-13 6.500 6.500 0 000 13zM20 20l-4.800-4.800"/></svg>Search<kbd>⌘K</kbd></button><nav id="nav" aria-label="Main"></nav><div class="foot"><span id="stat" role="status">Opening</span></div></aside>
+<div><div id="demo" hidden><span><strong>Demo with sample people.</strong> Change anything. Nothing here is saved, and refreshing starts it over.</span></div><main id="main"><p class="dim">Opening your clients.</p></main></div></div>
+<button id="scrim" aria-label="Close menu" data-a="menu"></button><nav id="mob" aria-label="Quick"></nav>
+<dialog id="pane" aria-labelledby="pn"></dialog><dialog id="box" aria-labelledby="bt"></dialog><dialog id="kiosk" aria-label="Open house sign in"></dialog><div id="toast" popover="manual" hidden></div>
+<script src="data.js"></script><script src="app.js"></script><script src="panels.js"></script>
+</body>
+</html>
