@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Om Ali's Honeycomb | Authentic Yemeni honeycomb bread</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bosnian roots meet Yemeni traditions. Authentic Yemeni honeycomb bread across Georgia, New York and Alabama.">
+<meta name="theme-color" content="#0d0704">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Schibsted+Grotesk:wght@400;500;600;700&family=Reem+Kufi:wght@500&display=swap">
+<style>
+/* Night, then golden hour, then night again. Date black, baked crust, honey, cream. */
+:root{--night:#0d0704;--crust:#1f0f07;--comb:#351a0a;--cream:#f6ecd9;--ink:#1c0f07;--honey:#e7a93a;--gold:#f3c462;--g:clamp(16px,5vw,80px);--e:cubic-bezier(.2,.8,.2,1);--serif:"Marcellus",Georgia,serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:72px;background:var(--night)}
+body{color-scheme:dark;background:var(--night);color:var(--cream);font:500 17px/1.45 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}ul,ol{list-style:none;padding:0}
+h2,h3,.caps{font-weight:600;text-transform:uppercase;letter-spacing:-.045em;line-height:.95}
+h2{font-size:clamp(42px,6.4vw,96px);text-wrap:balance}
+h2 em{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:-.02em;color:var(--honey)}
+.day h2 em{color:#a8621c}
+.sub{max-width:36ch;margin-top:18px;opacity:.72}
+.band{padding:clamp(88px,12vw,180px) var(--g)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;margin-bottom:clamp(40px,6vw,88px)}
+.day{background:var(--cream);color:var(--ink);color-scheme:light}
+.btn{display:inline-grid;min-height:48px;padding:0 26px;background:var(--cream);color:var(--ink);border-radius:999px;overflow:hidden;align-content:center;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;text-align:center}
+.btn.h{background:var(--honey);color:var(--ink)}
+.day .btn{background:var(--ink);color:var(--cream)}
+.btn span{display:block;height:1.4em;line-height:1.4em;overflow:hidden}.btn i{display:block;font-style:normal;transition:transform .5s var(--e)}
+@media(hover:hover){.btn:hover i{transform:translateY(-100%)}}
+:focus-visible{outline:2px solid var(--honey);outline-offset:4px}
+.tbc{display:inline-block;font-size:.78em;font-weight:600;letter-spacing:0;text-transform:none;padding:2px 10px;border-radius:999px;border:1px dashed currentColor;color:var(--honey);vertical-align:.08em}
+.day .tbc{color:#9a5716}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .45s var(--e),transform .5s var(--e)}.js .rv.on{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.ln>span{display:block}
+.js .ln>span{transform:translateY(105%);transition:transform .5s var(--e)}.js .on .ln>span{transform:none}.on .ln+.ln>span{transition-delay:.05s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px var(--g);mix-blend-mode:difference;color:#f8f1e4;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:-.03em}
+.nav svg{width:36px;height:36px}.nav a{display:flex;align-items:center;min-height:44px}.nav div{display:flex;gap:clamp(10px,2vw,26px)}
+.nav div a{background:linear-gradient(currentColor,currentColor) 0 calc(50% + .75em)/0 1.5px no-repeat;transition:background-size .45s var(--e)}.nav div a:hover{background-size:calc(100% - .3em) 1.5px}
+@media(max-width:480px){.nav{font-size:13px}.nav div{gap:10px}}
+#top{height:470vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 44%,#140904 0 24vmin,#c98a2e 25vmin,#5a2e0e 33vmin,var(--night) 70vmin)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.mark{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;font-family:var(--serif);font-weight:400;color:var(--cream);pointer-events:none;white-space:nowrap;line-height:1}
+.mark b{display:block;font-weight:400;font-size:calc(var(--r)*.31);letter-spacing:.02em}
+.mark small{display:block;font-size:calc(var(--r)*.095);letter-spacing:.42em;margin:calc(var(--r)*.07) -.42em 0 0}
+.mark i{display:inline-block;font-style:normal}
+.js .mark i{animation:lt .7s var(--e) both;animation-delay:calc(var(--i)*40ms)}
+@keyframes lt{from{opacity:0;filter:blur(14px);transform:translateY(16px)}}
+.mark u{display:block;text-decoration:none;font-family:"Reem Kufi",sans-serif;font-size:calc(var(--r)*.1);color:var(--honey);margin-top:calc(var(--r)*.1);opacity:.9}
+.js .mark u{animation:lt .7s .5s var(--e) both}
+.lead{position:absolute;left:0;right:0;top:calc(44% + var(--r) + clamp(20px,4.5vh,46px));text-align:center;padding:0 var(--g)}
+.lead p{font-size:clamp(17px,1.45vw,21px);letter-spacing:-.025em;margin-bottom:18px}
+.js .lead{animation:up .6s .25s var(--e) both}@keyframes up{from{opacity:0;translate:0 20px}}
+.meta{position:absolute;inset:auto var(--g) 24px;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.duo{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 var(--g) 12vh;opacity:0;pointer-events:none}
+.duo span{font-size:min(calc((50vw - var(--r) - var(--g))/6.6),9vh)}.duo span+span{text-align:right}
+.duo em{font-family:var(--serif);font-style:normal;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--gold)}
+.say{position:absolute;inset:0;display:grid;place-items:center;padding:0 var(--g);pointer-events:none}
+.say p{font-size:clamp(27px,4.1vw,64px);line-height:1.1;letter-spacing:-.045em;max-width:21em;font-weight:500}
+.say b{font-weight:inherit;opacity:0}.say b.s{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;color:var(--gold)}
+@media(max-width:760px){.meta span:nth-child(1),.meta span:nth-child(4){display:none}}
+@media(max-aspect-ratio:5/4){.duo{display:block;padding:0}.duo span{position:absolute;left:var(--g);right:var(--g);bottom:calc(56% + var(--r) + 14px);font-size:min(11.5vw,calc((44vh - var(--r) - 66px)/1.9))}.duo span+span{bottom:auto;top:calc(44% + var(--r) + 18px)}}
+</style>
+<nav class="nav" aria-label="Main"><a href="#top" aria-label="Om Ali's Honeycomb, back to top"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 32a30 30 0 1 0 60 0a30 30 0 1 0-60 0ZM6 32a26 26 0 1 0 52 0a26 26 0 1 0-52 0Z"/><circle cx="32" cy="32" r="6.4"/><circle cx="45.5" cy="32" r="6.4"/><circle cx="18.5" cy="32" r="6.4"/><circle cx="25.25" cy="20.3" r="6.4"/><circle cx="38.75" cy="20.3" r="6.4"/><circle cx="25.25" cy="43.7" r="6.4"/><circle cx="38.75" cy="43.7" r="6.4"/></svg></a><div><a href="#menu">Breads,</a><a href="#events">Occasions,</a><a href="#story">Story,</a><a href="#order">Order</a></div></nav>
+
+<main>
+<header id="top"><div class="stage">
+<canvas id="sky" aria-hidden="true"></canvas>
+<h1 class="mark" aria-label="Om Ali's Honeycomb"><b aria-hidden="true"><i style="--i:0">O</i><i style="--i:1">M</i> <i style="--i:2">A</i><i style="--i:3">L</i><i style="--i:4">I</i><i style="--i:5">’</i><i style="--i:6">S</i></b><small aria-hidden="true"><i style="--i:7">H</i><i style="--i:8">O</i><i style="--i:9">N</i><i style="--i:10">E</i><i style="--i:11">Y</i><i style="--i:12">C</i><i style="--i:13">O</i><i style="--i:14">M</i><i style="--i:15">B</i></small><u aria-hidden="true" lang="ar">خلية النحل</u></h1>
+<div class="lead"><p>Bosnian roots meet Yemeni traditions.</p><a class="btn h" href="#order"><span><i>Order a tray</i><i aria-hidden="true">Order a tray</i></span></a></div>
+<div class="meta"><span>Yemeni honeycomb bread</span><span>Georgia, New York, Alabama</span><span id="clock">Eastern time</span><span>Custom orders</span></div>
+<p class="duo caps"><span><em>Bosnian</em><br>roots,</span><span><em>Yemeni</em><br>traditions.</span></p>
+<div class="say"><p id="say">Honeycomb bread is made to be pulled apart. Soft golden rounds, baked close together like the cells of a hive and finished with honey. Bosnian roots, Yemeni traditions, one tray in the middle of the table.</p></div>
+</div></header>
+
+<style>
+#facts{background:var(--crust);padding:clamp(40px,6vw,90px) var(--g) clamp(80px,9vw,140px)}
+#facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+#facts div{display:flex;flex-direction:column-reverse;border-top:1px solid #f6ecd933;padding-top:18px;gap:8px}
+#facts dd{font-size:clamp(52px,7.6vw,118px);font-weight:600;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+#facts dd sup{font-family:var(--serif);font-weight:400;font-size:.42em;letter-spacing:0;vertical-align:.9em;color:var(--honey)}
+#facts dt{opacity:.72;max-width:24ch}
+@media(max-width:760px){#facts dl{grid-template-columns:1fr 1fr}}
+</style>
+<section id="facts" aria-label="At a glance"><dl>
+<div class="rv"><dt>The first authentic Yemeni honeycomb bread</dt><dd data-n="1" data-s="st">1<sup>st</sup></dd></div>
+<div class="rv"><dt>States we serve: Georgia, New York and Alabama</dt><dd data-n="3">3</dd></div>
+<div class="rv"><dt>Roots in one recipe: Bosnian and Yemeni</dt><dd data-n="2">2</dd></div>
+<div class="rv"><dt>Atlanta festivals: ATL Food Fest and Atl Eid Fest</dt><dd data-n="2">2</dd></div>
+</dl></section>
+
+<style>
+#known{padding-inline:0;overflow:hidden}#known .head{padding-inline:var(--g)}
+.rail{display:flex;gap:clamp(12px,1.4vw,22px);overflow-x:auto;padding-inline:var(--g);scroll-padding-inline:var(--g);scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.card{flex:none;width:clamp(270px,34vw,520px);scroll-snap-align:start}
+.art{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:radial-gradient(circle at 50% 50%,#c98a3c 0 30%,#8c4f1d 31% 36%,#e9dcc6 37%)}
+.art img{position:absolute;inset:0;width:112%;max-width:none;height:100%;object-fit:cover;margin-left:-6%;transform:translateX(var(--x,0));pointer-events:none;opacity:0;transition:opacity .6s var(--e)}.art img.ok{opacity:1}
+.art .tag{position:absolute;left:12px;bottom:12px;z-index:1;font-size:12px;font-weight:600;letter-spacing:.02em;padding:5px 11px;border-radius:999px;background:#1c0f07b8;color:var(--cream);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card h3{font-size:clamp(24px,2.3vw,36px);margin:20px 0 8px}.card p{opacity:.75;max-width:32ch}
+.arr{display:flex;gap:8px}.arr button{width:52px;height:52px;border-radius:50%;border:1px solid #1c0f0755;transition:background .3s,color .3s}.arr button:hover{background:var(--ink);color:var(--cream)}.arr svg{margin:auto;width:20px;fill:none;stroke:currentColor;stroke-width:2}
+</style>
+<section id="known" class="band day">
+<div class="head rv"><div><h2><span class="ln"><span>Fresh from</span></span><span class="ln"><span><em>the</em> tray</span></span></h2><p class="sub">What we're known for. Rounds, trays and towers, made for sharing.</p></div>
+<div class="arr"><button id="prev" aria-label="Previous bread"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="next" aria-label="Next bread"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+<div class="rail" id="rail" tabindex="0" role="group" aria-label="Signature breads">
+<article class="card"><div class="art"><img data-art="classic" alt="Concept art of a round honeycomb bread with golden buns and nigella seeds" draggable="false"><span class="tag">Photo to come</span></div><h3>The Classic</h3><p>Golden rounds, nigella seeds and a glaze of honey.</p></article>
+<article class="card"><div class="art"><img data-art="choc" alt="Concept art of a round honeycomb bread with piped chocolate on every bun" draggable="false"><span class="tag">Photo to come</span></div><h3>Chocolate</h3><p>Piped chocolate over every single round.</p></article>
+<article class="card"><div class="art"><img data-art="smores" alt="Concept art of a tray of honeycomb bread with toasted marshmallow and chocolate drizzle" draggable="false"><span class="tag">Photo to come</span></div><h3>S'mores Tray</h3><p>Toasted marshmallow under a chocolate drizzle, tray style.</p></article>
+<article class="card"><div class="art"><img data-art="half" alt="Concept art of a round honeycomb bread split between chocolate and golden crumb" draggable="false"><span class="tag">Photo to come</span></div><h3>Half and Half</h3><p>Two flavours, one round. Chocolate on one side, golden crumb on the other.</p></article>
+<article class="card"><div class="art"><img data-art="holiday" alt="Concept art of a festive honeycomb bread with gingerbread, sprinkles and chocolate sections" draggable="false"><span class="tag">Photo to come</span></div><h3>Holiday Round</h3><p>Gingerbread, sprinkles and chocolate in one seasonal round.</p></article>
+<article class="card"><div class="art"><img data-art="gold" alt="Concept art of a celebration honeycomb bread dressed with gold pearls" draggable="false"><span class="tag">Photo to come</span></div><h3>Celebration Tower</h3><p>Stacked high and dressed in gold for the big day.</p></article>
+</div></section>
+
+<style>
+#menu{background:var(--comb);padding-bottom:clamp(60px,8vw,120px)}
+.brew{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw}
+.cup{order:2;position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;align-self:start;margin-right:calc(var(--g)*-.6)}
+.cup canvas{width:min(100%,86vh);aspect-ratio:1}
+#list{padding-block:30vh 24vh}
+#list li{border-bottom:1px solid #f6ecd926}
+#list button{display:block;width:100%;text-align:left;padding:clamp(18px,2.1vw,30px) 0;opacity:.42;transition:opacity .35s}
+#list strong{display:block;font-size:clamp(30px,4.1vw,64px)}
+#list small{display:grid;grid-template-rows:0fr;font-size:17px;transition:grid-template-rows .45s var(--e)}#list small span{overflow:hidden;max-width:38ch}#list small em{display:block;font-style:normal;padding-top:12px}#list small u{text-decoration:none;display:block;margin-top:8px}
+#list .on button{opacity:1}#list .on small{grid-template-rows:1fr}
+.note{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;opacity:.8;font-size:15px}
+@media(max-width:760px){.brew{display:block}.cup{height:46svh;margin:0 calc(var(--g)*-1);background:linear-gradient(var(--comb) 88%,#351a0a00);z-index:1;padding-top:52px}.cup canvas{width:min(78vw,38svh)}#list{padding-block:4vh 14vh}#menu .head{margin-bottom:0}}
+</style>
+<section id="menu" class="band">
+<div class="head rv"><div><h2><span class="ln"><span>Pick your</span></span><span class="ln"><span><em>flavour</em></span></span></h2><p class="sub">Every bread is baked to order. Scroll the list and watch the round change.</p></div><a class="btn h" href="#order"><span><i>Ask for a quote</i><i aria-hidden="true">Ask for a quote</i></span></a></div>
+<div class="brew"><div class="cup"><canvas id="cup" role="img" aria-label="Animated view of the selected honeycomb bread from above"></canvas></div><ul id="list"></ul></div>
+<div class="note"><span>Rounds, trays and towers.</span><span>Custom orders welcome.</span><span><span class="tbc">Price list to come</span></span></div>
+</section>
+
+<style>
+#cart{background:var(--comb);position:relative}
+.wide{height:104vh;overflow:clip;background:var(--comb)}.wide div{position:relative;height:100%;overflow:hidden;clip-path:inset(var(--c,0) var(--c,0) 0 round 8px);background:radial-gradient(60% 70% at 50% 50%,#c98a3c,#6b3813 60%,#2a1408)}.wide img{width:100%;height:118%;object-fit:cover;transform:translateY(var(--y,0));opacity:0;transition:opacity .8s}.wide img.ok{opacity:1}
+.wide .tag{position:absolute;left:calc(var(--c,0px) + 18px);bottom:18px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#1c0f07b8;backdrop-filter:blur(6px)}
+#cart .head{padding:clamp(30px,5vw,80px) var(--g) 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,4vw,64px);padding:clamp(48px,6vw,90px) var(--g) clamp(90px,10vw,160px)}
+.trio h3{font-size:clamp(24px,2.3vw,36px);margin-bottom:14px}.trio p{opacity:.78;max-width:36ch}
+.trio svg{width:46px;height:46px;margin-bottom:22px;fill:none;stroke:var(--honey);stroke-width:1.6}
+@media(max-width:760px){.wide{height:82vh}.trio{grid-template-columns:1fr}}
+</style>
+<section id="cart"><div class="head rv"><h2><span class="ln"><span>Made for</span></span><span class="ln"><span><em>the</em> moment</span></span></h2><p class="sub">Tell us what you're celebrating and we'll bake to it.</p></div><div class="wide" id="wide"><div><img data-art="wide" alt="Concept art of a full tray of honeycomb bread with a honey drizzle"><span class="tag">Photo to come</span></div></div>
+<div class="trio">
+<div class="rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41.3 14v20L24 44 6.7 34V14Z"/><path d="M17 24h14M24 17v14"/></svg><h3>Custom orders</h3><p>Your flavours, your size, your colours. Made for your table.</p></div>
+<div class="rv"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="18" width="34" height="24" rx="2"/><path d="M5 12h38v6H5zM24 12v30M24 12c-4-8-12-6-9 0M24 12c4-8 12-6 9 0"/></svg><h3>Gift boxes</h3><p>Wrapped and ready to hand over, for holidays and thank yous.</p></div>
+<div class="rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 42h20M17 42l2-10h10l2 10M19 32l2-10h6l2 10M21 22l2-9h2l2 9"/><circle cx="24" cy="8" r="3"/></svg><h3>Celebration towers</h3><p>Stacked high, dressed in gold and made to be the centre of the room.</p></div>
+</div></section>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr);gap:20px 4vw;padding:clamp(30px,3.6vw,56px) 0;border-top:1px solid #f6ecd92e;position:relative;transition:padding .5s var(--e)}
+.row:last-of-type{border-bottom:1px solid #f6ecd92e}
+.row h3{font-size:clamp(28px,3.5vw,56px)}.row ul{display:flex;flex-wrap:wrap;gap:8px 22px;align-content:start;font-weight:600;text-transform:uppercase;font-size:16px;letter-spacing:-.03em}.row p{opacity:.7}.row .pk{display:none}
+#peek{position:fixed;left:0;top:0;width:min(24vw,330px);aspect-ratio:4/5;z-index:15;pointer-events:none;overflow:hidden;border-radius:6px;opacity:0;scale:.7;transition:opacity .3s,scale .45s var(--e);background:#2a1408}#peek.on{opacity:1;scale:1}#peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0);transition:clip-path .5s var(--e)}#peek img.on{clip-path:inset(0)}
+@media(hover:hover) and (min-width:761px){.row:hover{padding-left:2vw}#rows:hover .row:not(:hover)>*{opacity:.35}.row>*{transition:opacity .3s}}
+@media(max-width:760px),(hover:none){.row{grid-template-columns:minmax(0,1fr)}.row .pk{display:block;aspect-ratio:3/2;overflow:hidden;border-radius:6px;background:radial-gradient(circle,#c98a3c,#4a240c)}.row .pk img{width:100%;height:100%;object-fit:cover}#peek{display:none}}
+.roll{overflow:hidden;padding-block:clamp(50px,6vw,90px);border-bottom:1px solid #f6ecd91f}.roll p{padding:0 var(--g) 24px;opacity:.72}
+.belt{display:flex;width:max-content;animation:belt 40s linear infinite}.belt span{display:flex;align-items:center;white-space:nowrap;font-size:clamp(30px,4.4vw,68px)}.belt svg{width:.5em;fill:var(--honey);margin:0 .55em;flex:none}
+@keyframes belt{to{transform:translateX(-50%)}}
+</style>
+<section id="events" class="band">
+<div class="head rv"><div><h2><span class="ln"><span>Bake it into</span></span><span class="ln"><span><em>the</em> occasion</span></span></h2><p class="sub">From Eid mornings to wedding tables. Follow along on Instagram for where we'll be next.</p></div><a class="btn" href="#order"><span><i>Check your date</i><i aria-hidden="true">Check your date</i></span></a></div>
+<div id="rows">
+<article class="row"><h3>Eid and Ramadan</h3><ul><li>Eid gatherings</li><li>Iftar tables</li><li>Ramadan gifting</li></ul><p>A tray in the middle of the table, and everyone reaching in. You may have met us at Atl Eid Fest.</p><div class="pk"><img data-art="eid" alt="Concept art of a honeycomb bread tray with a honey drizzle" loading="lazy"></div></article>
+<article class="row"><h3>Holidays and gifting</h3><ul><li>Gift boxes</li><li>Holiday rounds</li><li>Thank yous</li></ul><p>Wrapped, ribboned and ready to hand over.</p><div class="pk"><img data-art="holiday2" alt="Concept art of a festive honeycomb bread with sprinkles" loading="lazy"></div></article>
+<article class="row"><h3>Weddings and celebrations</h3><ul><li>Aqd</li><li>Showers</li><li>Birthdays</li><li>Towers</li></ul><p>Stacked into towers and finished in gold for the day everyone remembers.</p><div class="pk"><img data-art="gold2" alt="Concept art of a honeycomb bread dressed in gold pearls" loading="lazy"></div></article>
+</div><div id="peek" aria-hidden="true"><img data-art="eid" alt=""><img data-art="holiday2" alt=""><img data-art="gold2" alt=""></div></section>
+<section class="roll" aria-label="Where to find us"><p>Where to find us</p><div class="belt caps" id="belt"><span>ATL Food Fest<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 6.8v10.4L12 22.4 3 17.2V6.8Z"/></svg>Atl Eid Fest<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 6.8v10.4L12 22.4 3 17.2V6.8Z"/></svg>Georgia<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 6.8v10.4L12 22.4 3 17.2V6.8Z"/></svg>New York<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 6.8v10.4L12 22.4 3 17.2V6.8Z"/></svg>Alabama<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 6.8v10.4L12 22.4 3 17.2V6.8Z"/></svg>Soon at a Yemeni coffee shop near you<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 21 6.8v10.4L12 22.4 3 17.2V6.8Z"/></svg></span></div></section>
+
+<style>
+#story{background:var(--crust)}
+.tale{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,7vw,110px) 2vw;align-items:end}
+.tale figure{position:relative;overflow:hidden;border-radius:6px;background:radial-gradient(circle,#b87a32,#3a1c0a)}.tale img{width:100%;height:112%;object-fit:cover;transform:translateY(var(--y,0));opacity:0;transition:opacity .8s}.tale img.ok{opacity:1}
+.tale figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#1c0f07b8;backdrop-filter:blur(6px)}
+.tale .a{grid-column:1/6;aspect-ratio:4/5}.tale .b{grid-column:9/13;aspect-ratio:1}
+.tale .t1{grid-column:7/13;align-self:center}.tale .t2{grid-column:1/8}
+.tale p{font-size:clamp(18px,1.55vw,23px);max-width:36em}.tale p+p{margin-top:1.1em;opacity:.75}
+.tale h2{font-size:clamp(36px,4.5vw,70px);margin-bottom:32px}
+.ar{font-family:"Reem Kufi",sans-serif;font-size:clamp(54px,8vw,124px);line-height:1.1;color:var(--honey);direction:rtl;text-align:left}
+.cu{display:flex;flex-wrap:wrap;gap:.05em .5em;margin-top:20px;font-size:clamp(25px,3vw,46px);line-height:1.08}
+@media(max-width:760px){.tale>*{grid-column:1/-1!important}.tale .b{order:5}}
+</style>
+<section id="story" class="band"><div class="tale">
+<figure class="a"><img data-par data-art="macro" alt="Concept art close up of golden honeycomb bread buns with seeds and honey"><figcaption>Photo of the kitchen to come</figcaption></figure>
+<div class="t1"><h2 class="rv"><span class="ln"><span>Bosnian roots.</span></span><span class="ln"><span><em>Yemeni</em> traditions.</span></span></h2><p class="rv">Om Ali's Honeycomb brings two heritages to one tray. The bread is Yemeni honeycomb bread: soft rounds baked shoulder to shoulder like the cells of a hive, made to be pulled apart and passed around.</p><p class="rv">We bake it for the moments people gather for. Eid mornings, festival lines, holiday tables and the celebrations that need something golden in the middle.</p></div>
+<div class="t2 rv"><p class="ar" lang="ar">خلية النحل</p><p>Khaliat al nahl, the beehive. It's what honeycomb bread is called in Yemen, and you can see why.</p><ul class="cu caps"><li>Georgia,</li><li>New York,</li><li>Alabama.</li></ul></div>
+<figure class="b"><img data-par data-art="crumb" alt="Concept art of a golden crumb honeycomb bread on a dark plate"><figcaption>Photo to come</figcaption></figure>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(18px,2.4vw,40px)}
+.ph{width:min(100%,190px);aspect-ratio:1/1.1547;position:relative;margin-bottom:28px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#1c0f0722}
+.ph::before{content:"";position:absolute;inset:2px;clip-path:inherit;background:var(--cream)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#f3c462,#c9821f);transform:translateY(calc(100% - var(--m)*1%));transition:transform 1s var(--e);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.js .rv:not(.on) .ph::after{transform:translateY(100%)}
+.steps h3{font-size:clamp(22px,2vw,31px);margin-bottom:12px}.steps p{opacity:.75;max-width:30ch}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:78px 1fr;column-gap:20px}.ph{grid-row:1/3;margin:0}.steps h3{align-self:end}}
+</style>
+<section class="band day" id="how"><div class="head rv"><div><h2><span class="ln"><span>From message</span></span><span class="ln"><span><em>to</em> table</span></span></h2><p class="sub">Ordering takes four simple steps.</p></div></div>
+<ol class="steps">
+<li class="rv"><div class="ph" style="--m:25"></div><h3>Send a message</h3><p>Tell us the occasion, the date and how many people you're feeding.</p></li>
+<li class="rv"><div class="ph" style="--m:50"></div><h3>Pick your flavours</h3><p>Classic, chocolate, crumb and more, as a round, a tray or a tower.</p></li>
+<li class="rv"><div class="ph" style="--m:75"></div><h3>Confirm the details</h3><p>Pricing, timing and pickup are confirmed with you directly.</p></li>
+<li class="rv"><div class="ph" style="--m:100"></div><h3>Pull it apart</h3><p>Set it in the middle of the table and let everyone reach in.</p></li>
+</ol></section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 5vw}
+.faq details{border-bottom:1px solid #f6ecd92e}.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:72px;padding:18px 0;cursor:pointer;list-style:none;font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.03em}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:18px;height:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(var(--honey),var(--honey)) 0 100%/100% 28% no-repeat,#f6ecd92e;transition:background-size .45s var(--e),rotate .45s var(--e)}.faq [open] summary::after{background-size:100% 100%,auto;rotate:180deg}
+.faq details p{padding:0 40px 26px 0;opacity:.8;max-width:52ch}.faq details p a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="faq"><div class="rv"><h2><span class="ln"><span>Good</span></span><span class="ln"><span><em>questions</em></span></span></h2><p class="sub">The ones people ask before they order.</p></div><div>
+<details name="q" open><summary>What is Yemeni honeycomb bread?</summary><p>A soft bread of small round buns baked close together so they look like a honeycomb. In Yemen it's called khaliat al nahl, the beehive. It's made to be pulled apart and shared.</p></details>
+<details name="q"><summary>Where are you based?</summary><p>You'll find us across Georgia, New York and Alabama.</p></details>
+<details name="q"><summary>Do you take custom orders?</summary><p>Yes. Tell us the occasion, the flavours and the size, and we'll make it yours.</p></details>
+<details name="q"><summary>How much is a round or a tray?</summary><p><span class="tbc">Price list to come</span> Send us your date and size and we'll follow up with a quote.</p></details>
+<details name="q"><summary>How far ahead should I order?</summary><p><span class="tbc">Lead time to come</span> For big days and towers, reach out early.</p></details>
+<details name="q"><summary>What about ingredients and allergies?</summary><p><span class="tbc">Ingredient and allergen details to come</span> Please tell us about any allergy when you order.</p></details>
+<details name="q"><summary>Where can I find you next?</summary><p>At festivals like ATL Food Fest and Atl Eid Fest, and soon at a Yemeni coffee shop near you. Dates go up on Instagram, <a href="https://www.instagram.com/omalihoneycomb/">@omalihoneycomb</a>.</p></details>
+</div></div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px 6vw;align-items:start}
+.cal{background:var(--ink);color:var(--cream);border-radius:10px;padding:clamp(16px,2.4vw,36px)}
+.cal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.cal header strong{font-size:clamp(22px,2vw,30px)}.cal header button{width:44px;height:44px;font-size:22px;border-radius:50%}.cal header button:hover:enabled{background:#f6ecd91f}
+.cal button:disabled{opacity:.28;cursor:default}
+.gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-variant-numeric:tabular-nums}.gr>span{opacity:.6;font-size:14px;padding-bottom:8px}
+.gr button{aspect-ratio:1;min-height:40px;border-radius:50%;position:relative;overflow:hidden;isolation:isolate;padding:0;width:100%}
+.gr button::before{content:"";position:absolute;inset:3px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--honey);z-index:-1;scale:0;transition:scale .4s var(--e)}.gr button:hover:enabled{box-shadow:inset 0 0 0 1px #f6ecd955}.gr [aria-pressed=true]{color:var(--ink);font-weight:700}.gr [aria-pressed=true]::before{scale:1}
+#picked{margin-top:18px;min-height:1.5em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}form label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:start}form .f{grid-column:1/-1}
+form input,form select,form textarea{font-family:inherit;font-size:18px;font-weight:500;line-height:1.4;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid #1c0f0759;border-radius:0;padding:10px 0;width:100%;min-height:46px;transition:border-color .3s}form :is(input,select,textarea):focus{outline:0;border-color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}::placeholder{color:#1c0f0799}
+form textarea{resize:vertical}form .btn{border:0;justify-self:start}
+fieldset{border:0;padding:0;grid-column:1/-1}legend{font-weight:600;font-size:15px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{display:block}.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid #1c0f0740;font-weight:600;font-size:15px;transition:background .3s,color .3s,border-color .3s;cursor:pointer}
+.chips input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}.chips input:focus-visible+span{outline:2px solid var(--honey);outline-offset:3px}
+#out{grid-column:1/-1;background:#fff;border-radius:10px;padding:24px}#out pre{white-space:pre-wrap;font:inherit;font-size:16px;margin:12px 0 20px}#out div{display:flex;flex-wrap:wrap;gap:10px}#out small{display:block;margin-top:14px;opacity:.6;font-size:14px}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band day" id="order"><div class="head rv"><div><h2><span class="ln"><span>Let's plan</span></span><span class="ln"><span><em>your</em> tray</span></span></h2><p class="sub">Pick a date and tell us what you're celebrating. We'll write the message for you to send.</p></div></div>
+<div class="plan"><div class="cal"><header><button type="button" id="pm" aria-label="Previous month">←</button><strong class="caps" id="mon" aria-live="polite"></strong><button type="button" id="nm" aria-label="Next month">→</button></header><div class="gr" id="days"></div><p id="picked">Choose the day you have in mind.</p></div>
+<form id="ask"><input type="hidden" id="date" name="date">
+<label class="f">Occasion<select id="type" name="type" required><option value="">Select an occasion</option><option>Eid or Ramadan</option><option>Holiday or gift</option><option>Wedding or Aqd</option><option>Birthday or shower</option><option>Just because</option></select></label>
+<label>Name<input id="who" name="who" autocomplete="name" required></label><label>Email<input id="mail" name="mail" type="email" autocomplete="email" required></label>
+<fieldset><legend>Flavours</legend><div class="chips" id="fl"><label><input type="checkbox" value="Classic"><span>Classic</span></label><label><input type="checkbox" value="Chocolate"><span>Chocolate</span></label><label><input type="checkbox" value="Golden crumb"><span>Golden crumb</span></label><label><input type="checkbox" value="S'mores"><span>S'mores</span></label><label><input type="checkbox" value="Half and half"><span>Half and half</span></label><label><input type="checkbox" value="Seasonal"><span>Seasonal</span></label></div></fieldset>
+<label>Size<select id="size" name="size"><option>Round</option><option>Tray</option><option>Celebration tower</option><option>Gift box</option><option>Not sure yet</option></select></label>
+<label>How many<input id="qty" name="qty" inputmode="numeric" placeholder="e.g. 2 trays"></label>
+<label class="f">Where<select id="place" name="place"><option>Georgia</option><option>New York</option><option>Alabama</option></select></label>
+<label class="f">Anything else<textarea id="more" name="more" rows="3" placeholder="Colours, a message, an allergy we should know about"></textarea></label>
+<button class="btn f"><span><i>Write my order</i><i aria-hidden="true">Write my order</i></span></button>
+<div id="out" hidden tabindex="-1"><strong>Your message is ready. Copy it and send it to @omalihoneycomb on Instagram.</strong><pre id="msg"></pre><div><button type="button" class="btn" id="copy">Copy message</button><a class="btn" href="https://ig.me/m/omalihoneycomb"><span><i>Open Instagram</i><i aria-hidden="true">Open Instagram</i></span></a></div><small>This page only writes the message. Nothing is sent until you send it.</small></div>
+</form></div></section>
+</main>
+
+<style>
+footer{position:relative;overflow:hidden;padding:clamp(90px,12vw,170px) var(--g) 24px;background:radial-gradient(120% 70% at 50% 118%,#f3c462 0,#c27a22 20%,#5a2c0c 44%,var(--night) 75%)}
+.ft{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,.6fr));gap:48px 4vw;align-items:start}
+.ft>div:first-child p{font-size:clamp(30px,3.9vw,60px);line-height:1.04;letter-spacing:-.05em;max-width:15em;margin-bottom:34px;font-weight:500}
+.ft>div:first-child p em{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:-.01em;color:var(--gold)}
+.ft h3{font-size:15px;letter-spacing:-.02em;margin-bottom:10px;opacity:.7}.ft li a{display:inline-flex;min-height:40px;align-items:center;font-weight:600}.ft li a:hover{color:var(--gold)}
+.giant{font-family:var(--serif);font-weight:400;color:var(--cream);font-size:clamp(64px,19.5vw,330px);line-height:.8;letter-spacing:-.01em;white-space:nowrap;text-align:center;margin-top:clamp(60px,9vw,130px);overflow:hidden;padding-top:.06em}
+.giant i{display:inline-block;font-style:normal}.js .giant i{transform:translateY(105%);transition:transform .55s var(--e);transition-delay:calc(var(--i)*30ms)}.js .giant.on i{transform:none}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:36px;font-size:14px;font-weight:500}
+@media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="ft"><div><p>Ready to bring <em>Om Ali's</em> to your table?</p><a class="btn h" href="#order"><span><i>Start an order</i><i aria-hidden="true">Start an order</i></span></a></div>
+<div><h3>Explore</h3><ul><li><a href="#menu">Breads</a></li><li><a href="#events">Occasions</a></li><li><a href="#story">Story</a></li><li><a href="#faq">Questions</a></li></ul></div>
+<div><h3>Find us</h3><ul><li><a href="https://www.instagram.com/omalihoneycomb/">Instagram</a></li><li><a href="#faq">Georgia</a></li><li><a href="#faq">New York</a></li><li><a href="#faq">Alabama</a></li></ul></div></div>
+<p class="giant" id="giant" aria-label="Om Ali's"><i style="--i:0">O</i><i style="--i:1">M</i> <i style="--i:2">A</i><i style="--i:3">L</i><i style="--i:4">I</i><i style="--i:5">’</i><i style="--i:6">S</i></p>
+<div class="end"><span>© 2027 Om Ali's Honeycomb</span><span>Design concept by SteepSites. Not the official website.</span></div></footer>
+
+<script src="lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
