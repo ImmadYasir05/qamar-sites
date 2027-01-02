@@ -124,7 +124,7 @@ h2 em{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:
 #menu{background:var(--comb);padding-bottom:clamp(60px,8vw,120px)}
 .brew{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw}
 .cup{order:2;position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;align-self:start;margin-right:calc(var(--g)*-.6)}
-.cup canvas{width:min(100%,86vh);aspect-ratio:1}
+.cup canvas,.cup .fb{width:min(100%,86vh);aspect-ratio:1}.cup .fb{transition:opacity .25s}
 #list{padding-block:30vh 24vh}
 #list li{border-bottom:1px solid #f6ecd926}
 #list button{display:block;width:100%;text-align:left;padding:clamp(18px,2.1vw,30px) 0;opacity:.42;transition:opacity .35s}
@@ -132,7 +132,7 @@ h2 em{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:
 #list small{display:grid;grid-template-rows:0fr;font-size:17px;transition:grid-template-rows .45s var(--e)}#list small span{overflow:hidden;max-width:38ch}#list small em{display:block;font-style:normal;padding-top:12px}#list small u{text-decoration:none;display:block;margin-top:8px}
 #list .on button{opacity:1}#list .on small{grid-template-rows:1fr}
 .note{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;opacity:.8;font-size:15px}
-@media(max-width:760px){.brew{display:block}.cup{height:46svh;margin:0 calc(var(--g)*-1);background:linear-gradient(var(--comb) 88%,#351a0a00);z-index:1;padding-top:52px}.cup canvas{width:min(78vw,38svh)}#list{padding-block:4vh 14vh}#menu .head{margin-bottom:0}}
+@media(max-width:760px){.brew{display:block}.cup{height:46svh;margin:0 calc(var(--g)*-1);background:linear-gradient(var(--comb) 88%,#351a0a00);z-index:1;padding-top:52px}.cup canvas,.cup .fb{width:min(78vw,38svh)}#list{padding-block:4vh 14vh}#menu .head{margin-bottom:0}}
 </style>
 <section id="menu" class="band">
 <div class="head rv"><div><h2><span class="ln"><span>Pick your</span></span><span class="ln"><span><em>flavour</em></span></span></h2><p class="sub">Every bread is baked to order. Scroll the list and watch the round change.</p></div><a class="btn h" href="#order"><span><i>Ask for a quote</i><i aria-hidden="true">Ask for a quote</i></span></a></div>
@@ -404,7 +404,8 @@ const D=[
 ['Celebration','Gold pearls, florals.','Dressed in gold for weddings, Aqd and big birthdays.',{TP:[7,1,7],WS:2,WA:1.2,DZ:0,DC:HONEY}]];
 const list=$('#list');list.innerHTML=D.map((d,i)=>`<li><button type="button" aria-pressed="false"><strong class="caps">${d[0]}</strong><small><span><em>${d[1]} ${d[2]}</em><u><span class="tbc">Price to come</span></u></span></small></button></li>`).join('');
 const li=[...list.children];let cur=0,prev=0,S=1,lastPick=0,ly=-1;
-function pick(i,user){if(i===cur&&S>=1){li[i].classList.add('on');return}if(i!==cur){prev=cur;cur=i;S=0}li.forEach((l,j)=>{l.classList.toggle('on',j===i);l.firstChild.setAttribute('aria-pressed',j===i)});if(user)lastPick=performance.now()}
+function pick(i,user){if(i===cur&&S>=1&&li[i].classList.contains('on'))return;if(i!==cur){prev=cur;cur=i;S=0}li.forEach((l,j)=>{l.classList.toggle('on',j===i);l.firstChild.setAttribute('aria-pressed',j===i)});if(fb){fb.style.opacity=0;setTimeout(()=>{fb.src=`img/m${i}.webp`;fb.style.opacity=1},180)}if(user)lastPick=performance.now()}
+let fb=null;if(!cupGl){fb=document.createElement('img');fb.className='fb';fb.alt='';$('#cup').replaceWith(fb);D.forEach((d,i)=>{const x=new Image();x.src=`img/m${i}.webp`})}
 li.forEach((l,i)=>l.firstChild.onclick=()=>pick(i,1));pick(0);
 
 /* ---------- hero words ---------- */
@@ -430,7 +431,7 @@ const mouse=[0,0],ms=[0,0];addEventListener('pointermove',e=>{pos[2]=e.clientX;p
 const top0=$('#top'),stage=$('.stage'),mark=$('.mark'),lead=$('.lead'),meta=$('.meta'),duo=$('.duo'),wide=$('#wide'),wimg=$('#wide img'),par=$$('[data-par]'),cards=$$('.art img');
 let rad=200,vh=innerHeight;
 const size=()=>{vh=stage.clientHeight;rad=Math.min(stage.clientWidth*.385,vh*.29);stage.style.setProperty('--r',rad+'px');sky?.size();cupGl?.size()};
-const ro=new ResizeObserver(size);ro.observe(stage);ro.observe($('#cup'));size();
+const ro=new ResizeObserver(size);ro.observe(stage);if(cupGl)ro.observe($('#cup'));size();
 let len;try{if(!calm&&window.Lenis){len=new Lenis({lerp:.14,anchors:true})}}catch{}
 let P=-1,lt=0,lw=-1;const t00=performance.now();
 function frame(t){requestAnimationFrame(frame);len?.raf(t);const dt=Math.min(50,t-lt);lt=t;const T=calm?8:8+(t-t00)/1000,y=scrollY;
