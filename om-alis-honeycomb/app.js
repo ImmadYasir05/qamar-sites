@@ -91,13 +91,14 @@ void main(){vec2 s=gl_FragCoord.xy;float r=min(R.x,R.y)*.4*Z;vec2 q=(s-R*.5)/r-O
  vec4 b=bread(q,px,S<.5?5.:5.4,S,TP,WS,WA,DZ,DC,GL);o=mix(o,b.rgb,b.a);
  o+=(h(s)-.5)*.02;gl_FragColor=vec4(o,1.);}`;
 
-function gl(cv,fs,cap,keep){const g=cv.getContext('webgl',{alpha:true,antialias:false,preserveDrawingBuffer:!!keep,premultipliedAlpha:true});if(!g)return null;
- const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0,1);}'],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){const m=g.getShaderInfoLog(o);console.error(m);if(/debug/.test(location.search)){const e=document.createElement('pre');e.id='glerr';e.textContent=m;document.body.prepend(e)}return null}g.attachShader(p,o)}
- g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const at=g.getAttribLocation(p,'v');g.enableVertexAttribArray(at);g.vertexAttribPointer(at,2,g.FLOAT,false,0,0);
+function dbg(m){console.error(m);if(/debug/.test(location.search)){const e=document.createElement('pre');e.className='glerr';e.style.cssText='position:fixed;z-index:99;top:60px;left:10px;right:10px;background:#000;color:#0f0;font:11px monospace;white-space:pre-wrap;max-height:40vh;overflow:auto';e.textContent=m;document.body.append(e)}}
+function gl(cv,fs,cap,keep){const g=cv.getContext('webgl',{alpha:true,antialias:false,preserveDrawingBuffer:!!keep,premultipliedAlpha:true});if(!g){dbg('no context');return null}
+ const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0,1);}'],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS)){dbg('compile '+g.getShaderInfoLog(o));return null}g.attachShader(p,o)}
+ g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS)){dbg('link '+g.getProgramInfoLog(p));return null}g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const at=g.getAttribLocation(p,'v');g.enableVertexAttribArray(at);g.vertexAttribPointer(at,2,g.FLOAT,false,0,0);
  const U={},o={g,k:1,on:false,w:0,h:0,size(w,h){o.k=Math.min(devicePixelRatio||1,cap);o.w=w??cv.clientWidth;o.h=h??cv.clientHeight;cv.width=Math.round(o.w*o.k);cv.height=Math.round(o.h*o.k);g.viewport(0,0,cv.width,cv.height)},
  draw(u){for(const n in u){const l=U[n]??=g.getUniformLocation(p,n),x=u[n];if(l===null)continue;x.length?g['uniform'+x.length+'fv'](l,x):g.uniform1f(l,x)}g.drawArrays(g.TRIANGLES,0,3)}};
  if(!keep)new IntersectionObserver(e=>o.on=e[0].isIntersecting).observe(cv);return o}
-const small=innerWidth<760,sky=gl($('#sky'),SKY,small?1.5:1.25),cupGl=gl($('#cup'),MENU,1.5);
+const small=innerWidth<760,sky=gl($('#sky'),SKY,small?1.5:1.25),cupGl=gl($('#cup'),MENU,1.5);dbg('sky '+!!sky+' cup '+!!cupGl);
 
 /* ---------- menu ---------- */
 const HONEY=[.88,.56,.13],CHOC=[.2,.09,.05];
