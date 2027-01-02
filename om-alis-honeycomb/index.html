@@ -336,7 +336,7 @@ vec4 bread(vec2 q,float px,float sc,float S,vec3 TP,float WS,float WA,float DZ,v
   float wd=.0105*(.55+.9*n(vec2(w.x*2.2,bk*3.7)))*(DC.r<.3?1.8:1.);float ins=step(shp(q,S),-.03)*cov;
   o*=1.-.32*smoothstep(wd*1.8,0.,bsh)*vsh*cov;
   float ln=smoothstep(wd,wd-px*1.5,best)*vis*ins;float pr=clamp(1.-best/wd,0.,1.);
-  vec3 dcol=mix(o*DC*1.5,DC*(.5+.5*pr),.55)+vec3(1.,.95,.82)*pow(pr,7.)*.6;o=mix(o,dcol,ln*.9);cov=max(cov,ln);}
+  vec3 dcol=mix(o*vec3(1.1,.85,.55),DC*(.55+.45*pr),.5)+vec3(1.,.95,.85)*pow(pr,8.)*.45;o=mix(o,dcol,ln*.85);cov=max(cov,ln);}
  return vec4(o,cov);}
 `;
 /* hero: the honey sun behind a dark disc, then the dive */
@@ -351,7 +351,7 @@ void main(){vec2 s=gl_FragCoord.xy;float mn=min(R.x,R.y),rv=smoothstep(0.,.3,P),
  o+=co*mix(vec3(.62,.3,.06),vec3(1.,.9,.62),exp(-x*3.6))*mix(.2,1.2,cov);
  o+=vec3(1.,.86,.55)*exp(-x*22.)*.7*cov;
  float ro=T*.015;vec2 qb=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*q;
- vec4 b=bread(qb,px,4.3,0.,vec3(0.),1.,0.,smoothstep(.28,.62,P)*1.02,vec3(.8,.44,.07),.75);
+ vec4 b=bread(qb,px,4.3,0.,vec3(0.),1.,0.,smoothstep(.28,.62,P)*1.02,vec3(.72,.44,.14),.75);
  float md=length(q-mo);vec3 k=b.rgb*mix(.14,1.,smoothstep(.98,1.5,md+rv*.35));k=mix(k,k*.2+vec3(.05,.025,.01),cov*.9);
  o=mix(o,k,b.a);
  vec2 fl=q-mo-normalize(vec2(-.55,-.42))*1.02;float fd=length(fl);float pk=cov*(.5+1.3*smoothstep(0.,.05,rv));
@@ -392,7 +392,7 @@ function gl(cv,fs,cap,keep){const g=cv.getContext('webgl',{alpha:true,antialias:
 const small=innerWidth<760,sky=gl($('#sky'),SKY,small?1.5:1.25),cupGl=gl($('#cup'),MENU,1.5);
 
 /* ---------- menu ---------- */
-const HONEY=[.8,.44,.07],CHOC=[.2,.09,.05];
+const HONEY=[.72,.44,.14],CHOC=[.2,.09,.05];
 const D=[
 ['The Classic','Honey, nigella seed.','Golden rounds baked close together and glazed with honey.',{TP:[0,0,0],WS:1,WA:0,DZ:1.02,DC:HONEY}],
 ['Chocolate','Piped chocolate.','A swirl of chocolate over every round.',{TP:[1,1,1],WS:1,WA:0,DZ:0,DC:CHOC}],
@@ -441,8 +441,8 @@ function frame(t){requestAnimationFrame(frame);len?.raf(t);const dt=Math.min(50,
    const w=cl((p-.6)/.3)*(wd.length+6);wd.forEach((b,i)=>b.style.opacity=ss(.52,.6,p)*(.16+.84*cl((w-i)/5)))}
   for(const i of[0,1])ms[i]+=(mouse[i]-ms[i])*.06;
   if(sky?.on)sky.draw({R:[sky.w*sky.k,sky.h*sky.k],T,P:Math.max(0,P),C:[sky.w*sky.k*.5,sky.h*sky.k*.56],A:rad*sky.k,M:ms})}
- if(cupGl?.on){S=Math.min(1,S+dt/900);const e=S<.5?2*S*S:1-2*(1-S)**2,A=D[prev][3],B=D[cur][3];cupGl.draw({R:[cupGl.w*cupGl.k,cupGl.h*cupGl.k],T,S:e,TP:A.TP,WS:A.WS,WA:A.WA,DZ:A.DZ,DC:A.DC,TP2:B.TP,WS2:B.WS,WA2:B.WA,DZ2:B.DZ,DC2:B.DC});
-  if(t-lastPick>900&&y!==ly){ly=y;const mid=innerWidth<761?innerHeight*.66:innerHeight*.5;let bi=0,bd=1e9;li.forEach((l,i)=>{const r=l.firstChild.firstChild.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;bi=i}});pick(bi)}}
+ if(cupGl?.on){S=Math.min(1,S+dt/900);const e=S<.5?2*S*S:1-2*(1-S)**2,A=D[prev][3],B=D[cur][3];cupGl.draw({R:[cupGl.w*cupGl.k,cupGl.h*cupGl.k],T,S:e,TP:A.TP,WS:A.WS,WA:A.WA,DZ:A.DZ,DC:A.DC,TP2:B.TP,WS2:B.WS,WA2:B.WA,DZ2:B.DZ,DC2:B.DC})}
+ if((cupGl?.on||fb)&&t-lastPick>900&&y!==ly){ly=y;const mid=innerWidth<761?innerHeight*.66:innerHeight*.5;let bi=0,bd=1e9;li.forEach((l,i)=>{const r=l.firstChild.firstChild.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;bi=i}});pick(bi)}
  if(y!==lw){lw=y;const w=wide.getBoundingClientRect();if(w.top<innerHeight&&w.bottom>0){wide.style.setProperty('--c',(1-ss(innerHeight,innerHeight*.15,w.top))*9+'vw');const k=cl((innerHeight-w.top)/(innerHeight+w.height));if(!calm)wimg.style.transform=`translateY(${-15*k}%)`}
   if(!calm)par.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)m.style.transform=`translateY(${-10.7*cl((innerHeight-r.top)/(innerHeight+r.height))}%)`})}
  if(!calm){const w=innerWidth;cards.forEach(m=>{const r=m.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&r.right>0&&r.left<w)m.style.setProperty('--x',cl((r.left+r.width/2)/w-.5,-1,1)*-8+'%')})}
