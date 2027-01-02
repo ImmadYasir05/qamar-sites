@@ -348,8 +348,8 @@ void main(){vec2 s=gl_FragCoord.xy;float mn=min(R.x,R.y),rv=smoothstep(0.,.3,P),
  vec2 g=s/(mn/40.);g.y-=T*.35;vec2 gi=floor(g);float st=h(gi);if(st>.955){vec2 e=fract(g)-.5+vec2(sin(T*.6+st*40.)*.2,0.);o+=vec3(1.,.78,.42)*smoothstep(.12,0.,length(e))*(st-.945)*12.*(.6+.4*sin(T*1.3+st*900.))*smoothstep(1.1,2.2,d);}
  float s1=f(dir*1.7+vec2(3.1,T*.025)),s2=f(dir*6.+vec2(d*.35-T*.02,1.)),x=max(d-1.,0.);
  float co=exp(-x*mix(8.,1.5,smoothstep(.25,.75,s1)))*(.18+1.05*s1)*(.55+.9*s2);
- o+=co*mix(vec3(.62,.3,.06),vec3(1.,.9,.62),exp(-x*3.6))*mix(.2,1.2,cov);
- o+=vec3(1.,.86,.55)*exp(-x*22.)*.7*cov;
+ o+=co*mix(vec3(.7,.34,.06),vec3(1.,.88,.58),exp(-x*3.2))*mix(.25,1.6,cov);
+ o+=vec3(1.,.8,.45)*exp(-x*13.)*.85*cov+vec3(.5,.22,.04)*exp(-x*2.2)*.35*cov;
  float ro=T*.015;vec2 qb=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*q;
  vec4 b=bread(qb,px,4.3,0.,vec3(0.),1.,0.,smoothstep(.28,.62,P)*1.02,vec3(.72,.44,.14),.75);
  float md=length(q-mo);vec3 k=b.rgb*mix(.14,1.,smoothstep(.98,1.5,md+rv*.35));k=mix(k,k*.2+vec3(.05,.025,.01),cov*.9);
